@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+:root {
+  --background: #070D1A;
+  --foreground: #E6ECF5;
+  
+  /* Union Era Enterprises palette: midnight navy + signal orange */
+  --accent: #F2552C;
+  --accent-light: #FF8A5C;
+  --steel: #2E4A7A;
+  --navy: #132038;
+  --midnight: #070D1A;
+  --ice: #E6ECF5;
+  --slate: #1F2F4F;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  
+  --color-gold: #F2552C;
+  --color-gold-light: #FF8A5C;
+  --color-gold-bronze: #2E4A7A;
+  --color-leather-charcoal: #132038;
+  --color-obsidian: #070D1A;
+  --color-ivory: #E6ECF5;
+  --color-ash: #1F2F4F;
+
+  /* Union Era semantic aliases (gold/leather names above kept for legacy classes) */
+  --color-accent: #F2552C;
+  --color-accent-light: #FF8A5C;
+  --color-steel: #2E4A7A;
+  --color-navy: #132038;
+  --color-midnight: #070D1A;
+  --color-ice: #E6ECF5;
+
+  --font-serif: var(--font-display), sans-serif;
+  --font-serif-italic: var(--font-display), sans-serif;
+  --font-sans: var(--font-body), sans-serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), sans-serif;
+  overflow-x: hidden;
+}
+
+/* Union Era signature Button Animation */
+.btn-union {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+              background 0.3s ease, 
+              border-color 0.3s ease;
+}
+
+.btn-union::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 70%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  transform: skewX(-25deg);
+  transition: left 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.btn-union:hover::after {
+  left: 160%;
+}
+
+.btn-union:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(242,85,44, 0.42);
+}
+
+.btn-union:active {
+  transform: translateY(1px) scale(0.98);
+  box-shadow: 0 4px 14px rgba(242,85,44, 0.25);
+}
+
+/* Scroll-Triggered Reveal: Blur / Fade / Slide-Up Animation
+   Targeted at [data-reveal]; driven by RevealObserver.tsx which toggles
+   the `is-revealed` state and staggers siblings via --reveal-transition-delay */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(40px);
+  filter: blur(6px);
+  will-change: transform, opacity, filter;
+  transition-property: opacity, transform, filter;
+  transition-duration: 0.8s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-transition-delay, 0ms);
+}
+
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+}
+
+/* Hide scrollbar utility across Chrome, Safari, Edge, Firefox */
+.no-scrollbar::-webkit-scrollbar,
+.no-scrollbar::-webkit-scrollbar-track,
+.no-scrollbar::-webkit-scrollbar-thumb {
+  display: none;
+  width: 0;
+  height: 0;
+  background: transparent;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Ultra-thin (2-3px) accent scrollbar */
+.custom-gold-scrollbar::-webkit-scrollbar {
+  height: 3px;
+  width: 3px;
+}
+.custom-gold-scrollbar::-webkit-scrollbar-track {
+  background: #0D1628;
+  border-radius: 9999px;
+}
+.custom-gold-scrollbar::-webkit-scrollbar-thumb {
+  background: #2E4A7A;
+  border-radius: 9999px;
+}
+.custom-gold-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #F2552C;
+}
+.custom-gold-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #2E4A7A #0D1628;
+}
+
+/* Category Dropdown & Staggered Micro Animations */
+@keyframes unionDropdownEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes unionItemStagger {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) translateX(-4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) translateX(0);
+  }
+}
+
+.animate-union-dropdown {
+  animation: unionDropdownEnter 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transform-origin: top;
+}
+
+.animate-union-item {
+  animation: unionItemStagger 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+

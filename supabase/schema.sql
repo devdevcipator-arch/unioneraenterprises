@@ -1,21 +1,17 @@
 -- ============================================================
--- The Spartan Leather — product catalogue schema + seed
--- Run this whole file in the Supabase SQL Editor (dashboard).
+-- Union Era Enterprises — product catalogue schema + seed
+-- Applied to Supabase project yukggqemqkkcfxdqmdep (Union Era account).
+-- Run this whole file once on an EMPTY database, then migrations/002.
 --
 -- Scope: wires ONLY what already exists in the platform UI:
 --   - Add/Edit Product popups: name, category, description, visuals
 --   - Product table: image, name + sku, category
 --   - Shop cards: image, name, category, badge, description
 -- No price/stock/inventory fields — none exist in the UI.
---
--- NOTE: the existing `products` table (id/created_at/owner_id) is a leftover
--- auth-demo table that no page reads. It is replaced below. It renders as
--- empty through the public API, i.e. it holds no visible platform data.
+-- Seed data below is DEMO content: replace with real products later.
 -- ============================================================
 
--- 1) Replace the leftover test `products` table --------------------------
-DROP TABLE IF EXISTS products CASCADE;
-
+-- 1) Products table -------------------------------------------------------
 CREATE TABLE products (
   id          uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   name        text        NOT NULL,
@@ -59,6 +55,10 @@ create policy "signed-in users can update categories"
 create policy "signed-in users can delete categories"
   on categories for delete to authenticated using (true);
 
+-- 3b) Table privileges (newer Supabase projects no longer auto-grant) ----
+grant select on products, categories to anon, authenticated;
+grant insert, update, delete on products, categories to authenticated;
+
 -- 4) Storage bucket for the Product Visuals upload zone ------------------
 insert into storage.buckets (id, name, public)
 values ('product-visuals', 'product-visuals', true)
@@ -75,102 +75,41 @@ create policy "signed-in users can update product visuals"
 create policy "signed-in users can delete product visuals"
   on storage.objects for delete to authenticated using (bucket_id = 'product-visuals');
 
--- 5) Seed categories — the exact set already visible across the platform
---    (Manage Categories initial list + popup dropdown + category constants)
+-- 5) Seed categories (demo) ----------------------------------------------
 INSERT INTO categories (name) VALUES
-  ('Heavy Duty Gear'),
-  ('Leather Jackets'),
-  ('Leather Gloves'),
-  ('Leather Bags'),
-  ('Leather Wallets'),
-  ('Leather Belts'),
-  ('Leather Aprons'),
-  ('Horse Riding Equipment'),
-  ('Accessories'),
-  ('Equestrian & Saddlery'),
-  ('Vests & Armor'),
-  ('Small Accessories');
+  ('Team Uniforms'),
+  ('Activewear'),
+  ('Fitness Apparel'),
+  ('Streetwear'),
+  ('Sports Gloves'),
+  ('Sports Goods');
 
--- 6) Seed products — the exact catalogue already displayed in the platform
---    (Admin table rows + Shop page cards), using the existing image assets.
+-- 6) Seed products (demo) -------------------------------------------------
 INSERT INTO products (name, category, description, badge, sku, images, created_at) VALUES
-  -- Admin dashboard table fixtures
-  ('Spartan Elite Biker',
-   'Leather Jackets',
-   'Full-grain cowhide biker jacket with reinforced shoulders.',
-   NULL, 'SP-001-BLK',
-   '["/images/shop/jacket.jpg"]'::jsonb,
-   now() - interval '12 days'),
-  ('Atelier Equine Saddle',
-   'Horse Riding Equipment',
-   'Hand-stitched English saddle in vegetable-tanned leather.',
-   NULL, 'SP-EQ-042',
-   '["/images/shop/saddle.jpg"]'::jsonb,
-   now() - interval '20 days'),
-  ('Executive Briefcase',
-   'Accessories',
-   'Structured briefcase in pebbled leather with brass fittings.',
-   NULL, 'SP-ACC-98',
-   '["/images/shop/duffle.jpg"]'::jsonb,
-   now() - interval '25 days'),
-  ('Heritage Riding Gloves',
-   'Horse Riding Equipment',
-   'Deerskin riding gloves with suede grip panels.',
-   NULL, 'SP-EQ-102',
-   '["/images/shop/gloves.jpg"]'::jsonb,
-   now() - interval '15 days'),
-  -- Shop page card fixtures
-  ('SPARTAN VANGUARD JACKET',
-   'Leather Jackets',
-   'Hand-burnished full-grain cowhide leather with reinforced double stitching.',
-   'BEST SELLER', NULL,
-   '["/images/shop/jacket.jpg"]'::jsonb,
-   now() - interval '2 days'),
-  ('THE ODYSSEY DUFFLE',
-   'Leather Bags',
-   'Spacious, rugged, and refined. Designed for the modern-day conqueror.',
-   'LIMITED EDITION', NULL,
-   '["/images/shop/duffle.jpg"]'::jsonb,
-   now() - interval '4 days'),
-  ('CENTURION SADDLE BELT',
-   'Leather Belts',
-   'Full-grain vegetable-tanned steerhide fitted with an antiqued solid brass Spartan crest buckle.',
-   'LIMITED EDITION', NULL,
-   '["/images/shop/belt.jpg"]'::jsonb,
-   now() - interval '9 days'),
-  ('CRAFTSMAN ARMOR APRON',
-   'Leather Aprons',
-   'Maximum protection and utility for professional artisans and metalworkers.',
-   NULL, NULL,
-   '["/images/shop/apron.jpg"]'::jsonb,
-   now() - interval '11 days'),
-  ('ROYAL EQUESTRIAN SADDLE',
-   'Equestrian & Saddlery',
-   'Engineered for comfort and control. The pinnacle of horse riding equipment.',
-   NULL, NULL,
-   '["/images/shop/saddle.jpg"]'::jsonb,
-   now() - interval '14 days'),
-  ('PHALANX BIFOLD WALLET',
-   'Leather Wallets',
-   'Slim silhouette, maximum security. Crafted from premium Italian calfskin.',
-   NULL, NULL,
-   '["/images/shop/wallet.jpg"]'::jsonb,
-   now() - interval '18 days'),
-  ('GOLIATH WORK GLOVES',
-   'Leather Gloves',
-   'Double-reinforced palms and heat-resistant thread for extreme durability.',
-   NULL, NULL,
-   '["/images/shop/gloves.jpg"]'::jsonb,
-   now() - interval '21 days'),
-  ('ARES REINFORCED VEST',
-   'Vests & Armor',
-   'Heavy-gauge tactical cowhide vest with reinforced dual-stitch panels and concealed carry pockets.',
-   NULL, NULL,
-   '["/images/shop/jacket.jpg"]'::jsonb,
-   now() - interval '26 days'),
-  ('SPARTAN ARTISAN ROLL',
-   'Small Accessories',
-   'Dedicated full-grain roll-up tool case engineered for master craftsmen, mechanics, and barbers.',
-   NULL, NULL,
-   '["/images/shop/wallet.jpg"]'::jsonb,
-   now() - interval '30 days');
+  ('PRO SUBLIMATED FOOTBALL KIT', 'Team Uniforms',
+   'Full-sublimated jersey and shorts set in breathable mesh. Any design, names and numbers included.',
+   'BEST SELLER', 'UE-TU-001', '["/images/placeholders/jersey.svg"]'::jsonb, now() - interval '1 day'),
+  ('CHEERLEADING UNIFORM', 'Team Uniforms',
+   'Available in all colours and sizes. Fabric, design and branding fully customisable.',
+   'CUSTOM', 'UE-TU-002', '["/images/placeholders/cheer-uniform.svg"]'::jsonb, now() - interval '2 days'),
+  ('ELITE TRACK JACKET', 'Activewear',
+   'Lightweight full-zip track jacket with contrast panels and embroidered logo.',
+   'NEW', 'UE-AW-001', '["/images/placeholders/track-jacket.svg"]'::jsonb, now() - interval '3 days'),
+  ('PERFORMANCE TRAINING SHORTS', 'Activewear',
+   'Quick-dry four-way stretch shorts with elastic waistband and zip pocket.',
+   NULL, 'UE-AW-002', '["/images/placeholders/shorts.svg"]'::jsonb, now() - interval '5 days'),
+  ('COMPRESSION LONG SLEEVE', 'Fitness Apparel',
+   'Second-skin compression top with flatlock seams for gym and match day.',
+   NULL, 'UE-FA-001', '["/images/placeholders/compression.svg"]'::jsonb, now() - interval '7 days'),
+  ('HEAVYWEIGHT FLEECE HOODIE', 'Streetwear',
+   '400 GSM brushed fleece hoodie, ready for screen print, puff print or chenille patches.',
+   'PRIVATE LABEL', 'UE-SW-001', '["/images/placeholders/hoodie.svg"]'::jsonb, now() - interval '9 days'),
+  ('OVERSIZED GRAPHIC TEE', 'Streetwear',
+   'Drop-shoulder cotton tee with DTG / DTF printing for detailed artwork.',
+   NULL, 'UE-SW-002', '["/images/placeholders/jersey.svg"]'::jsonb, now() - interval '11 days'),
+  ('PRO GOALKEEPER GLOVES', 'Sports Gloves',
+   'Latex palm with negative cut and custom-branded backhand.',
+   NULL, 'UE-SG-001', '["/images/placeholders/goalkeeper-gloves.svg"]'::jsonb, now() - interval '13 days'),
+  ('MATCH FOOTBALL', 'Sports Goods',
+   'Thermo-bonded match ball, size 5, custom printed with your club crest.',
+   NULL, 'UE-GD-001', '["/images/placeholders/match-ball.svg"]'::jsonb, now() - interval '15 days');

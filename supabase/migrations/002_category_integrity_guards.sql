@@ -1,5 +1,5 @@
 -- ============================================================
--- The Spartan Leather — category integrity guards (migration 002)
+-- Union Era Enterprises — category integrity guards (migration 002)
 -- Run this whole file in the Supabase SQL Editor (dashboard).
 --
 -- Purpose: the app currently maintains product↔category consistency in

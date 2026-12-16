@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F6F0E6"/>
+      <stop offset="0.55" stop-color="#F3EBDD"/>
+      <stop offset="1" stop-color="#E4D6BF"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.74" cy="0.42" r="0.42">
+      <stop offset="0" stop-color="#E8793A" stop-opacity="0.22"/>
+      <stop offset="0.55" stop-color="#9A3F22" stop-opacity="0.07"/>
+      <stop offset="1" stop-color="#9A3F22" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fadeRight" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0.35" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="0.75" stop-color="#fff" stop-opacity="1"/>
+    </linearGradient>
+    <mask id="rightOnly"><rect width="1920" height="1080" fill="url(#fadeRight)"/></mask>
+
+    <!-- Fine twill weave -->
+    <pattern id="weave" width="14" height="14" patternUnits="userSpaceOnUse">
+      <path d="M0 14 L14 0 M-3.5 3.5 L3.5 -3.5 M10.5 17.5 L17.5 10.5" stroke="#9A3F22" stroke-width="1" opacity="0.5"/>
+    </pattern>
+
+    <!-- Paper grain -->
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 0.12  0 0 0 0 0.10  0 0 0 0 0.08  0 0 0 0.55 0"/>
+    </filter>
+
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="14"/>
+      <feOffset dy="18"/>
+      <feColorMatrix values="0 0 0 0 0.24  0 0 0 0 0.16  0 0 0 0 0.10  0 0 0 0.22 0"/>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+
+    <linearGradient id="jersey" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#B04A28"/>
+      <stop offset="1" stop-color="#7A2F17"/>
+    </linearGradient>
+    <linearGradient id="rollInk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3A322B"/><stop offset="1" stop-color="#1F1A16"/>
+    </linearGradient>
+    <linearGradient id="rollRaw" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D8C8AE"/><stop offset="1" stop-color="#B9A585"/>
+    </linearGradient>
+    <linearGradient id="rollIron" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#A9472A"/><stop offset="1" stop-color="#7A2F17"/>
+    </linearGradient>
+
+    <path id="ringText" d="M1450 520 m-372 0 a372 372 0 1 1 744 0 a372 372 0 1 1 -744 0"/>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <rect width="1920" height="1080" fill="url(#weave)" opacity="0.10" mask="url(#rightOnly)"/>
+  <rect width="1920" height="1080" fill="url(#glow)"/>
+
+  <!-- Measuring tape across the lower edge -->
+  <g>
+    <path d="M900 1010 C1150 930 1380 905 1600 925 S1880 975 1960 950" fill="none" stroke="#E9D9A8" stroke-width="34" stroke-linecap="round" opacity="0.9"/>
+    <path d="M900 1010 C1150 930 1380 905 1600 925 S1880 975 1960 950" fill="none" stroke="#1F1A16" stroke-width="14" stroke-dasharray="1.6 11" transform="translate(0 -8)" opacity="0.55"/>
+    <path d="M900 1010 C1150 930 1380 905 1600 925 S1880 975 1960 950" fill="none" stroke="#1F1A16" stroke-width="22" stroke-dasharray="2 62" transform="translate(0 -4)" opacity="0.6"/>
+  </g>
+
+  <!-- Grain over everything -->
+  <rect width="1920" height="1080" filter="url(#grain)" opacity="0.18"/>
+</svg>

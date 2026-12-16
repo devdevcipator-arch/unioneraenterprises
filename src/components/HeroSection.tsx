@@ -4,57 +4,69 @@ import React from "react";
 import Image from "next/image";
 import Button from "@/components/ui/Button";
 
+/** Headline size: scales with viewport width and height so the hero fits one screen. */
+const HEADLINE_SIZE =
+  "text-[40px] sm:text-6xl md:text-7xl lg:text-[clamp(44px,min(4.2vw,8.4vh),88px)] lg:whitespace-nowrap";
+
 export default function HeroSection() {
   return (
     <section className="relative w-full min-h-[calc(100svh-72px)] sm:min-h-[calc(100svh-80px)] lg:min-h-0 lg:h-[calc(100svh-80px)] flex items-center overflow-hidden bg-[#F6F0E6]">
-      {/* Background art: stitched jersey, spool, fabric rolls and tape in the site palette */}
+      {/* Background texture: cream, fine weave, warm glow and measuring tape */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/images/hero-atelier.svg"
-          alt="Union Era Enterprises sportswear"
+          src="/images/hero-bg.svg"
+          alt=""
+          aria-hidden
           fill
           priority
           sizes="100vw"
-          className="object-cover object-right md:object-center select-none"
+          className="object-cover object-center select-none"
         />
-        {/* Cinematic Gradient Overlays to preserve deep contrast on left while keeping the right side vivid */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#F6F0E6] from-20% via-[#F6F0E6]/80 via-45% to-transparent to-70% md:via-[#F6F0E6]/40" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#F6F0E6] via-transparent via-25% to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#F6F0E6] from-15% via-[#F6F0E6]/50 via-45% to-transparent to-75%" />
       </div>
 
-      {/* Content Container aligned with exact 48px padding */}
-      <div className="relative z-10 w-full px-4 sm:px-8 md:px-[48px] py-16 sm:py-24 lg:py-[clamp(24px,6vh,72px)]">
+      {/* Two columns on desktop: copy on the left, illustration + CTAs on the right */}
+      <div className="relative z-10 w-full px-4 sm:px-8 md:px-[48px] py-16 sm:py-24 lg:py-[clamp(24px,6vh,72px)] grid grid-cols-1 lg:grid-cols-[1.08fr_1fr] items-center gap-10 lg:gap-[clamp(32px,4vw,88px)]">
+        {/* Left: copy */}
         <div className="w-full max-w-2xl lg:max-w-none">
-          {/* Accent rule */}
-          <div className="w-14 sm:w-16 h-[3px] bg-[#9A3F22] mb-6 sm:mb-8 lg:mb-[clamp(16px,3.5vh,32px)] rounded-full" />
+          <div className="w-14 sm:w-16 h-[3px] bg-[#9A3F22] mb-6 sm:mb-8 lg:mb-[clamp(18px,4vh,36px)] rounded-full" />
 
-          {/* Main Headline: big grotesque with an italic serif accent line */}
           <h1 className="flex flex-col select-none break-words max-w-full">
-            <span className="font-serif font-semibold text-[40px] sm:text-6xl md:text-7xl lg:text-[clamp(44px,min(4.6vw,8.6vh),92px)] lg:whitespace-nowrap lg:leading-[1.04] text-[#1F1A16]">
+            <span className={`font-serif font-semibold ${HEADLINE_SIZE} lg:leading-[1.04] text-[#1F1A16]`}>
               Custom sportswear
             </span>
-            <span className="font-serif font-semibold text-[40px] sm:text-6xl md:text-7xl lg:text-[clamp(44px,min(4.6vw,8.6vh),92px)] lg:whitespace-nowrap lg:leading-[1.04] text-[#1F1A16]">
+            <span className={`font-serif font-semibold ${HEADLINE_SIZE} lg:leading-[1.04] text-[#1F1A16]`}>
               manufacturing,
             </span>
             <span
               style={{ fontFamily: "var(--font-accent), serif" }}
-              className="italic font-normal text-[40px] sm:text-6xl md:text-7xl lg:text-[clamp(44px,min(4.6vw,8.6vh),92px)] lg:whitespace-nowrap text-[#9A3F22] leading-[1.02] lg:leading-[1.1] mt-1 break-words"
+              className={`italic font-normal ${HEADLINE_SIZE} text-[#9A3F22] leading-[1.02] lg:leading-[1.1] mt-1 break-words`}
             >
               from design to delivery
             </span>
           </h1>
-        </div>
 
-        {/* Subtext + CTAs: side by side on desktop (buttons across from the
-            paragraph, on the right), stacked on phones and tablets */}
-        <div className="mt-6 sm:mt-8 lg:mt-[clamp(16px,3.5vh,32px)] flex flex-col gap-8 sm:gap-10 lg:flex-row lg:items-center lg:justify-between">
-          <p className="max-w-xl text-base sm:text-lg text-[#5A5048] leading-relaxed">
+          <p className="mt-6 sm:mt-8 lg:mt-[clamp(18px,4vh,36px)] max-w-xl text-base sm:text-lg text-[#5A5048] leading-relaxed">
             Team uniforms, activewear and streetwear made to your spec in
             Sialkot. Sublimation, screen printing, embroidery and private-label
             finishing, shipped worldwide.
           </p>
+        </div>
 
-          <div className="flex flex-wrap gap-3 sm:gap-4 lg:shrink-0 lg:justify-end">
+        {/* Right: illustration with the CTAs centred beneath it (CTAs only on phones/tablets) */}
+        <div className="flex flex-col items-start lg:items-center gap-[clamp(16px,3vh,32px)]">
+          <div className="relative hidden lg:block w-full max-w-[min(100%,72vh,720px)] aspect-[1000/860]">
+            <Image
+              src="/images/hero-illustration.svg"
+              alt="Stitched Union Era jersey on a hanger with thread spool and fabric rolls"
+              fill
+              priority
+              sizes="(min-width: 1024px) 45vw, 0px"
+              className="object-contain select-none"
+            />
+          </div>
+
+          <div className="flex flex-wrap gap-3 sm:gap-4 lg:justify-center">
             <Button href="/shop" variant="primary">
               EXPLORE CATALOGUE
             </Button>

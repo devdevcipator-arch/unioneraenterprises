@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="950 90 1000 860">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F6F0E6"/>
+      <stop offset="0.55" stop-color="#F3EBDD"/>
+      <stop offset="1" stop-color="#E4D6BF"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.74" cy="0.42" r="0.42">
+      <stop offset="0" stop-color="#E8793A" stop-opacity="0.22"/>
+      <stop offset="0.55" stop-color="#9A3F22" stop-opacity="0.07"/>
+      <stop offset="1" stop-color="#9A3F22" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fadeRight" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0.35" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="0.75" stop-color="#fff" stop-opacity="1"/>
+    </linearGradient>
+    <mask id="rightOnly"><rect width="1920" height="1080" fill="url(#fadeRight)"/></mask>
+
+    <!-- Fine twill weave -->
+    <pattern id="weave" width="14" height="14" patternUnits="userSpaceOnUse">
+      <path d="M0 14 L14 0 M-3.5 3.5 L3.5 -3.5 M10.5 17.5 L17.5 10.5" stroke="#9A3F22" stroke-width="1" opacity="0.5"/>
+    </pattern>
+
+    <!-- Paper grain -->
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 0.12  0 0 0 0 0.10  0 0 0 0 0.08  0 0 0 0.55 0"/>
+    </filter>
+
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="14"/>
+      <feOffset dy="18"/>
+      <feColorMatrix values="0 0 0 0 0.24  0 0 0 0 0.16  0 0 0 0 0.10  0 0 0 0.22 0"/>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+
+    <linearGradient id="jersey" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#B04A28"/>
+      <stop offset="1" stop-color="#7A2F17"/>
+    </linearGradient>
+    <linearGradient id="rollInk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3A322B"/><stop offset="1" stop-color="#1F1A16"/>
+    </linearGradient>
+    <linearGradient id="rollRaw" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D8C8AE"/><stop offset="1" stop-color="#B9A585"/>
+    </linearGradient>
+    <linearGradient id="rollIron" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#A9472A"/><stop offset="1" stop-color="#7A2F17"/>
+    </linearGradient>
+
+    <path id="ringText" d="M1450 520 m-372 0 a372 372 0 1 1 744 0 a372 372 0 1 1 -744 0"/>
+
+    <pattern id="mesh" width="8" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.6" fill="#1F1A16" opacity="0.35"/>
+    </pattern>
+    <pattern id="rib" width="6" height="10" patternUnits="userSpaceOnUse">
+      <path d="M3 0 V10" stroke="#000" stroke-width="1.6" opacity="0.25"/>
+    </pattern>
+    <linearGradient id="hoodie" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4A3F36"/><stop offset="1" stop-color="#1F1A16"/>
+    </linearGradient>
+    <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D8C8AE"/><stop offset="1" stop-color="#B9A585"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Crest ring (echoes the logo badge) -->
+  <g fill="none" stroke="#9A3F22">
+    <circle cx="1450" cy="520" r="405" stroke-width="2" opacity="0.16"/>
+    <circle cx="1450" cy="520" r="340" stroke-width="2.5" stroke-dasharray="12 12" opacity="0.28"/>
+  </g>
+  <text font-family="Arial Narrow, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="9" fill="#9A3F22" opacity="0.38">
+    <textPath xlink:href="#ringText" startOffset="0">CASUAL WEAR · FLEECE · COTTON · SCREEN PRINT · EMBROIDERY · PRIVATE LABEL · SIALKOT ·</textPath>
+  </text>
+
+  <!-- Laurel sprigs flanking the ring -->
+  <g fill="#9A3F22" opacity="0.22">
+    <g transform="translate(1020 600) rotate(-12)">
+      <path d="M0 0 C-10 -60 -10 -130 10 -200" fill="none" stroke="#9A3F22" stroke-width="5"/>
+      <ellipse cx="-14" cy="-40" rx="10" ry="24" transform="rotate(-30 -14 -40)"/>
+      <ellipse cx="12" cy="-70" rx="10" ry="24" transform="rotate(30 12 -70)"/>
+      <ellipse cx="-12" cy="-105" rx="10" ry="24" transform="rotate(-30 -12 -105)"/>
+      <ellipse cx="14" cy="-135" rx="10" ry="24" transform="rotate(30 14 -135)"/>
+      <ellipse cx="-4" cy="-172" rx="9" ry="22" transform="rotate(-20 -4 -172)"/>
+    </g>
+    <g transform="translate(1862 600) rotate(12) scale(-1 1)">
+      <path d="M0 0 C-10 -60 -10 -130 10 -200" fill="none" stroke="#9A3F22" stroke-width="5"/>
+      <ellipse cx="-14" cy="-40" rx="10" ry="24" transform="rotate(-30 -14 -40)"/>
+      <ellipse cx="12" cy="-70" rx="10" ry="24" transform="rotate(30 12 -70)"/>
+      <ellipse cx="-12" cy="-105" rx="10" ry="24" transform="rotate(-30 -12 -105)"/>
+      <ellipse cx="14" cy="-135" rx="10" ry="24" transform="rotate(30 14 -135)"/>
+      <ellipse cx="-4" cy="-172" rx="9" ry="22" transform="rotate(-20 -4 -172)"/>
+    </g>
+  </g>
+
+
+  <!-- Hoodie on hanger -->
+  <g transform="translate(1150 175) scale(1.5)" filter="url(#soft)">
+    <path d="M118 74 L200 50 L282 74" fill="none" stroke="#1F1A16" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- hood (behind) -->
+    <path d="M138 84 C132 44 168 26 200 26 C232 26 268 44 262 84 Z" fill="#3A322B"/>
+    <!-- body + sleeves -->
+    <path d="M134 80 L96 96 L58 190 L46 326 L82 332 L102 214 L110 340 L290 340 L298 214 L318 332 L354 326 L342 190 L304 96 L266 80 C250 98 226 106 200 106 C174 106 150 98 134 80 Z" fill="url(#hoodie)"/>
+    <!-- hood opening -->
+    <path d="M160 82 C162 54 182 44 200 44 C218 44 238 54 240 82 C226 96 174 96 160 82 Z" fill="#1F1A16"/>
+    <path d="M138 84 C150 100 176 108 200 108 C224 108 250 100 262 84" fill="none" stroke="#5A5048" stroke-width="3"/>
+    <!-- hook on top of hood -->
+    <path d="M200 40 L200 30 C200 12 222 10 224 26" fill="none" stroke="#1F1A16" stroke-width="4" stroke-linecap="round"/>
+    <!-- drawstrings -->
+    <g stroke="#F6F0E6" stroke-width="3" stroke-linecap="round">
+      <path d="M186 104 C184 124 182 140 182 156"/><path d="M214 104 C216 124 218 140 218 156"/>
+    </g>
+    <rect x="179" y="154" width="6" height="12" rx="2" fill="#C9B79C"/><rect x="215" y="154" width="6" height="12" rx="2" fill="#C9B79C"/>
+    <!-- chest print -->
+    <text x="200" y="200" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="20" font-weight="700" letter-spacing="3" fill="#E8793A" opacity="0.95">UNION ERA</text>
+    <text x="200" y="220" text-anchor="middle" font-family="Arial Narrow, Helvetica, Arial, sans-serif" font-size="10" letter-spacing="5" fill="#F6F0E6" opacity="0.7">EST. SIALKOT</text>
+    <!-- kangaroo pocket -->
+    <path d="M148 252 L252 252 L268 314 L132 314 Z" fill="#000" opacity="0.18"/>
+    <g fill="none" stroke="#C9B79C" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.7">
+      <path d="M152 256 L248 256 L262 310 L138 310 Z"/>
+    </g>
+    <!-- ribbed hem + cuffs -->
+    <rect x="110" y="320" width="180" height="20" fill="url(#rib)"/>
+    <path d="M46 326 L82 332 L80 314 L48 308 Z M354 326 L318 332 L320 314 L352 308 Z" fill="#000" opacity="0.2"/>
+    <path d="M46 326 L82 332 L80 314 L48 308 Z M354 326 L318 332 L320 314 L352 308 Z" fill="url(#rib)"/>
+    <path d="M262 76 L280 112" stroke="#1F1A16" stroke-width="1.5"/>
+    <g transform="translate(270 110) rotate(-14)">
+      <rect x="0" y="0" width="34" height="50" rx="4" fill="#FCF9F3" stroke="#C9B79C"/>
+      <circle cx="17" cy="8" r="3" fill="#C9B79C"/>
+      <path d="M7 22 H27 M7 30 H23 M7 38 H25" stroke="#9A3F22" stroke-width="2"/>
+    </g>
+  </g>
+
+  <!-- Folded tees -->
+  <g transform="translate(1010 610)" filter="url(#soft)">
+    <rect x="0" y="80" width="160" height="40" rx="5" fill="url(#rollInk)"/>
+    <rect x="0" y="40" width="160" height="40" rx="5" fill="url(#sand)"/>
+    <rect x="0" y="0" width="160" height="40" rx="5" fill="url(#rollIron)"/>
+    <path d="M58 0 C62 16 98 16 102 0" fill="none" stroke="#F6F0E6" stroke-width="3" opacity="0.8"/>
+    <g fill="none" stroke="#F6F0E6" stroke-width="1.4" stroke-dasharray="4 4" opacity="0.6">
+      <path d="M8 34 H152"/><path d="M8 74 H152" stroke="#7A2F17"/><path d="M8 114 H152"/>
+    </g>
+    <rect x="132" y="8" width="18" height="10" rx="2" fill="#FCF9F3" opacity="0.9"/>
+  </g>
+
+  <!-- Cap -->
+  <g transform="translate(1606 480) scale(0.82)" filter="url(#soft)">
+    <path d="M20 130 C20 56 70 14 130 14 C190 14 232 60 232 126 Z" fill="url(#rollIron)"/>
+    <path d="M206 118 C252 114 300 124 336 146 C296 160 244 156 204 142 Z" fill="#7A2F17"/>
+    <path d="M20 130 C80 120 170 118 232 126 L232 136 C170 128 80 130 20 140 Z" fill="#1F1A16" opacity="0.55"/>
+    <g fill="none" stroke="#F6F0E6" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.6">
+      <path d="M130 16 C112 56 106 92 108 124"/><path d="M130 16 C158 54 172 90 176 124"/>
+    </g>
+    <circle cx="130" cy="16" r="8" fill="#7A2F17"/>
+    <rect x="58" y="64" width="44" height="30" rx="4" fill="#F6F0E6" opacity="0.92"/>
+    <text x="80" y="86" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#9A3F22">UE</text>
+  </g>
+</svg>

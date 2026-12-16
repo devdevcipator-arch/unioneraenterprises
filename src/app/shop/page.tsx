@@ -27,7 +27,7 @@ const FIXTURE_CATALOGUE: Product[] = [
     badge: "BEST SELLER",
     description:
       "Full-sublimated jersey and shorts set in breathable mesh. Any design, names and numbers included.",
-    image: "/images/placeholders/jersey.svg",
+    image: "/images/products/football-kit.jpg",
   },
   {
     id: "cheerleading-uniform",
@@ -36,7 +36,7 @@ const FIXTURE_CATALOGUE: Product[] = [
     badge: "CUSTOM",
     description:
       "Available in all colours and sizes. Fabric, design and branding fully customisable.",
-    image: "/images/placeholders/cheer-uniform.svg",
+    image: "/images/products/cheer-uniform.jpg",
   },
   {
     id: "elite-track-jacket",
@@ -45,7 +45,7 @@ const FIXTURE_CATALOGUE: Product[] = [
     badge: "NEW",
     description:
       "Lightweight full-zip track jacket with contrast panels and embroidered logo.",
-    image: "/images/placeholders/track-jacket.svg",
+    image: "/images/products/track-jacket.jpg",
   },
   {
     id: "training-shorts",
@@ -53,7 +53,7 @@ const FIXTURE_CATALOGUE: Product[] = [
     category: "Activewear",
     description:
       "Quick-dry four-way stretch shorts with elastic waistband and zip pocket.",
-    image: "/images/placeholders/shorts.svg",
+    image: "/images/products/training-shorts.jpg",
   },
   {
     id: "compression-long-sleeve",
@@ -61,7 +61,7 @@ const FIXTURE_CATALOGUE: Product[] = [
     category: "Fitness Apparel",
     description:
       "Second-skin compression top with flatlock seams for gym and match day.",
-    image: "/images/placeholders/compression.svg",
+    image: "/images/products/compression-top.jpg",
   },
   {
     id: "heavyweight-hoodie",
@@ -70,7 +70,7 @@ const FIXTURE_CATALOGUE: Product[] = [
     badge: "PRIVATE LABEL",
     description:
       "400 GSM brushed fleece hoodie, ready for screen print, puff print or chenille patches.",
-    image: "/images/placeholders/hoodie.svg",
+    image: "/images/products/fleece-hoodie.jpg",
   },
   {
     id: "oversized-graphic-tee",
@@ -78,7 +78,7 @@ const FIXTURE_CATALOGUE: Product[] = [
     category: "Streetwear",
     description:
       "Drop-shoulder cotton tee with DTG / DTF printing for detailed artwork.",
-    image: "/images/placeholders/jersey.svg",
+    image: "/images/products/graphic-tee.jpg",
   },
   {
     id: "goalkeeper-gloves",
@@ -86,7 +86,7 @@ const FIXTURE_CATALOGUE: Product[] = [
     category: "Sports Gloves",
     description:
       "Latex palm with negative cut and custom-branded backhand.",
-    image: "/images/placeholders/goalkeeper-gloves.svg",
+    image: "/images/products/goalkeeper-gloves.jpg",
   },
   {
     id: "match-football",
@@ -94,7 +94,7 @@ const FIXTURE_CATALOGUE: Product[] = [
     category: "Sports Goods",
     description:
       "Thermo-bonded match ball, size 5, custom printed with your club crest.",
-    image: "/images/placeholders/match-ball.svg",
+    image: "/images/products/match-football.jpg",
   },
 ];
 

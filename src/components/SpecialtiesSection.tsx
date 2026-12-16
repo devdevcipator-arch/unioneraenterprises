@@ -9,25 +9,25 @@ export default function SpecialtiesSection() {
     {
       id: "team-uniforms",
       title: "Team uniforms",
-      image: "/images/placeholders/team-uniforms.svg",
+      image: "/images/products/team-uniforms.jpg",
       href: "/shop?category=Team%20Uniforms",
     },
     {
       id: "activewear",
       title: "Activewear",
-      image: "/images/placeholders/activewear.svg",
+      image: "/images/products/activewear.jpg",
       href: "/shop?category=Activewear",
     },
     {
       id: "streetwear",
       title: "Streetwear",
-      image: "/images/placeholders/streetwear.svg",
+      image: "/images/products/streetwear.jpg",
       href: "/shop?category=Streetwear",
     },
     {
       id: "gloves",
       title: "Sports gloves",
-      image: "/images/placeholders/sports-gloves.svg",
+      image: "/images/products/sports-gloves.jpg",
       href: "/shop?category=Sports%20Gloves",
     },
   ];

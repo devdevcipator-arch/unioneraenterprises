@@ -121,7 +121,7 @@ export default function HeroSection() {
         <div className="absolute inset-0 bg-gradient-to-r from-[#F6F0E6] from-15% via-[#F6F0E6]/50 via-45% to-transparent to-75%" />
       </div>
 
-      {/* Two columns on desktop: copy + tabs on the left, illustration + CTAs on the right */}
+      {/* Two columns on desktop: copy + CTAs on the left, illustration + tabs on the right */}
       <div className="relative z-10 w-full px-4 sm:px-8 md:px-[48px] py-14 sm:py-20 lg:py-[clamp(20px,5vh,64px)] grid grid-cols-1 lg:grid-cols-[1.08fr_1fr] items-center gap-10 lg:gap-[clamp(32px,4vw,88px)]">
         {/* Left: copy */}
         <div className="w-full max-w-2xl lg:max-w-none">
@@ -148,11 +148,41 @@ export default function HeroSection() {
             </p>
           </div>
 
+          {/* CTAs */}
+          <div className="mt-7 sm:mt-9 lg:mt-[clamp(16px,3.6vh,36px)] flex flex-wrap gap-3 sm:gap-4">
+            <Button href={slide.catalogueHref} variant="primary">
+              EXPLORE CATALOGUE
+            </Button>
+            <Button href="/contact" variant="outline">
+              REQUEST A QUOTE
+            </Button>
+          </div>
+        </div>
+
+        {/* Right: illustration with the category tabs centred beneath it (tabs only on phones/tablets) */}
+        <div className="flex flex-col items-start lg:items-center gap-[clamp(16px,3vh,32px)]">
+          <div className="relative hidden lg:block h-[clamp(280px,calc(100svh-215px-10vh),760px)] max-w-full aspect-[970/850]">
+            {SLIDES.map((s, i) => (
+              <Image
+                key={s.id}
+                src={s.illustration.src}
+                alt={i === active ? s.illustration.alt : ""}
+                aria-hidden={i !== active}
+                fill
+                priority={i === 0}
+                sizes="(min-width: 1024px) 45vw, 0px"
+                className={`object-contain select-none transition-all duration-700 ease-out ${
+                  i === active ? "opacity-100 scale-100" : "opacity-0 scale-[0.97]"
+                }`}
+              />
+            ))}
+          </div>
+
           {/* Category tabs */}
           <div
             role="tablist"
             aria-label="Product ranges"
-            className="mt-7 sm:mt-9 lg:mt-[clamp(16px,3.6vh,36px)] grid grid-cols-3 gap-2.5 sm:gap-3 max-w-[640px]"
+            className="w-full grid grid-cols-3 gap-2.5 sm:gap-3 max-w-[640px]"
           >
             {SLIDES.map((s, i) => {
               const isActive = i === active;
@@ -200,35 +230,6 @@ export default function HeroSection() {
                 </button>
               );
             })}
-          </div>
-        </div>
-
-        {/* Right: illustration with the CTAs centred beneath it (CTAs only on phones/tablets) */}
-        <div className="flex flex-col items-start lg:items-center gap-[clamp(16px,3vh,32px)]">
-          <div className="relative hidden lg:block h-[clamp(300px,calc(100svh-180px-10vh),780px)] max-w-full aspect-[970/850]">
-            {SLIDES.map((s, i) => (
-              <Image
-                key={s.id}
-                src={s.illustration.src}
-                alt={i === active ? s.illustration.alt : ""}
-                aria-hidden={i !== active}
-                fill
-                priority={i === 0}
-                sizes="(min-width: 1024px) 45vw, 0px"
-                className={`object-contain select-none transition-all duration-700 ease-out ${
-                  i === active ? "opacity-100 scale-100" : "opacity-0 scale-[0.97]"
-                }`}
-              />
-            ))}
-          </div>
-
-          <div className="flex flex-wrap gap-3 sm:gap-4 lg:justify-center">
-            <Button href={slide.catalogueHref} variant="primary">
-              EXPLORE CATALOGUE
-            </Button>
-            <Button href="/contact" variant="outline">
-              REQUEST A QUOTE
-            </Button>
           </div>
         </div>
       </div>

@@ -205,7 +205,7 @@ export default function HeroSection() {
 
         {/* Right: illustration with the CTAs centred beneath it (CTAs only on phones/tablets) */}
         <div className="flex flex-col items-start lg:items-center gap-[clamp(16px,3vh,32px)]">
-          <div className="relative hidden lg:block w-full max-w-[min(100%,66vh,700px)] aspect-[1000/860]">
+          <div className="relative hidden lg:block h-[clamp(300px,calc(100svh-180px-10vh),780px)] max-w-full aspect-[970/850]">
             {SLIDES.map((s, i) => (
               <Image
                 key={s.id}

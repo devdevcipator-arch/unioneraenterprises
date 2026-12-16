@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="950 90 1000 860">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="955 95 970 850">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#F6F0E6"/>
@@ -95,7 +95,7 @@
 
 
   <!-- Hoodie on hanger -->
-  <g transform="translate(1150 175) scale(1.5)" filter="url(#soft)">
+  <g transform="translate(1120 205) scale(1.65)" filter="url(#soft)">
     <path d="M118 74 L200 50 L282 74" fill="none" stroke="#1F1A16" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
     <!-- hood (behind) -->
     <path d="M138 84 C132 44 168 26 200 26 C232 26 268 44 262 84 Z" fill="#3A322B"/>
@@ -132,7 +132,7 @@
   </g>
 
   <!-- Folded tees -->
-  <g transform="translate(1010 610)" filter="url(#soft)">
+  <g transform="translate(995 650)" filter="url(#soft)">
     <rect x="0" y="80" width="160" height="40" rx="5" fill="url(#rollInk)"/>
     <rect x="0" y="40" width="160" height="40" rx="5" fill="url(#sand)"/>
     <rect x="0" y="0" width="160" height="40" rx="5" fill="url(#rollIron)"/>
@@ -144,7 +144,7 @@
   </g>
 
   <!-- Cap -->
-  <g transform="translate(1606 480) scale(0.82)" filter="url(#soft)">
+  <g transform="translate(1615 690) scale(0.82)" filter="url(#soft)">
     <path d="M20 130 C20 56 70 14 130 14 C190 14 232 60 232 126 Z" fill="url(#rollIron)"/>
     <path d="M206 118 C252 114 300 124 336 146 C296 160 244 156 204 142 Z" fill="#7A2F17"/>
     <path d="M20 130 C80 120 170 118 232 126 L232 136 C170 128 80 130 20 140 Z" fill="#1F1A16" opacity="0.55"/>

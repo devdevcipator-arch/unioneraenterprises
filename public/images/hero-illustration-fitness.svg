@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="950 90 1000 860">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="955 95 970 850">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#F6F0E6"/>
@@ -95,7 +95,7 @@
 
 
   <!-- Racerback tank on hanger -->
-  <g transform="translate(1150 175) scale(1.5)" filter="url(#soft)">
+  <g transform="translate(1120 205) scale(1.65)" filter="url(#soft)">
     <path d="M200 52 L200 30 C200 12 222 10 224 26" fill="none" stroke="#1F1A16" stroke-width="4" stroke-linecap="round"/>
     <path d="M118 74 L200 50 L282 74" fill="none" stroke="#1F1A16" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M148 62 L170 60 C176 96 224 96 230 60 L252 62 C256 108 282 128 292 150 L292 340 L108 340 L108 150 C118 128 144 108 148 62 Z" fill="url(#jersey)"/>
@@ -123,7 +123,7 @@
   </g>
 
   <!-- Dumbbell -->
-  <g transform="translate(1050 600) rotate(-18) scale(1.2)" filter="url(#soft)">
+  <g transform="translate(1030 690) rotate(-18) scale(1.2)" filter="url(#soft)">
     <rect x="44" y="70" width="92" height="18" rx="4" fill="#5A5048"/>
     <path d="M58 70 V88 M66 70 V88 M74 70 V88 M106 70 V88 M114 70 V88 M122 70 V88" stroke="#3A322B" stroke-width="2"/>
     <rect x="20" y="30" width="26" height="98" rx="7" fill="url(#rollInk)"/>
@@ -134,7 +134,7 @@
   </g>
 
   <!-- Rolled yoga mats with strap -->
-  <g transform="translate(1660 470) scale(0.82)" filter="url(#soft)">
+  <g transform="translate(1700 560) scale(0.82)" filter="url(#soft)">
     <g>
       <rect x="0" y="100" width="250" height="96" rx="8" fill="url(#rollIron)"/>
       <ellipse cx="0" cy="148" rx="24" ry="48" fill="#B04A28"/>

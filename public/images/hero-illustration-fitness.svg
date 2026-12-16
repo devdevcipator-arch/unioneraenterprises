@@ -63,15 +63,54 @@
       <stop offset="0" stop-color="#D8C8AE"/><stop offset="1" stop-color="#B9A585"/>
     </linearGradient>
   </defs>
+  <style>
+    /* Seamless ambient loop. Every motion returns exactly to its start. */
+    .ring-cw, .ring-ccw { transform-box: fill-box; transform-origin: 50% 50%; }
+    .ring-cw  { animation: ue-spin 90s linear infinite; }
+    .ring-ccw { animation: ue-spin 36s linear infinite reverse; }
+    @keyframes ue-spin { to { transform: rotate(360deg); } }
+
+    /* Tag pivots on the top of its string */
+    .tag { transform-box: fill-box; transform-origin: 0 0; animation: ue-swing 1.8s cubic-bezier(.45,0,.55,1) infinite alternate; }
+    @keyframes ue-swing { from { transform: rotate(-8deg); } to { transform: rotate(7deg); } }
+
+    /* Mats slide out to the right one at a time: top (light) first, then lower (rust) */
+    .mat { animation: ue-mat 6s cubic-bezier(.45,0,.25,1) infinite both; }
+    .mat-top { animation-delay: 0s; }
+    .mat-bot { animation-delay: 3s; }
+    @keyframes ue-mat {
+      0%, 37%, 100% { transform: translateX(0); }
+      12%, 25% { transform: translateX(30px); }
+    }
+
+    /* Dumbbell pivots on its lower-left plate: held raised, drops under gravity,
+       heavy impact with a micro-bounce, rests, then eases back up */
+    .dumbbell { transform-box: fill-box; transform-origin: 0% 100%; animation: ue-drop 4s infinite; }
+    @keyframes ue-drop {
+      0%   { transform: rotate(0deg); animation-timing-function: linear; }
+      34%  { transform: rotate(0deg); animation-timing-function: cubic-bezier(.6,0,1,.6); }
+      46%  { transform: rotate(18deg); animation-timing-function: cubic-bezier(0,.5,.5,1); }
+      50%  { transform: rotate(15deg); animation-timing-function: cubic-bezier(.5,0,1,.5); }
+      54%  { transform: rotate(18deg); animation-timing-function: cubic-bezier(0,.5,.5,1); }
+      56.5% { transform: rotate(17.2deg); animation-timing-function: cubic-bezier(.5,0,1,.5); }
+      59%  { transform: rotate(18deg); animation-timing-function: linear; }
+      76%  { transform: rotate(18deg); animation-timing-function: cubic-bezier(.45,0,.55,1); }
+      100% { transform: rotate(0deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
 
   <!-- Crest ring (echoes the logo badge) -->
-  <g fill="none" stroke="#9A3F22">
-    <circle cx="1450" cy="520" r="405" stroke-width="2" opacity="0.16"/>
-    <circle cx="1450" cy="520" r="340" stroke-width="2.5" stroke-dasharray="12 12" opacity="0.28"/>
-  </g>
+  <circle class="ring-ccw" cx="1450" cy="520" r="340" fill="none" stroke="#9A3F22" stroke-width="2.5" stroke-dasharray="12 12" opacity="0.28"/>
+  <g class="ring-cw">
+  <circle cx="1450" cy="520" r="405" fill="none" stroke="#9A3F22" stroke-width="2" opacity="0.16"/>
   <text font-family="Arial Narrow, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="9" fill="#9A3F22" opacity="0.38">
     <textPath xlink:href="#ringText" startOffset="0">PERFORMANCE WEAR · FOUR-WAY STRETCH · MOISTURE WICKING · FLATLOCK SEAMS · SIALKOT ·</textPath>
   </text>
+  </g>
 
   <!-- Laurel sprigs flanking the ring -->
   <g fill="#9A3F22" opacity="0.22">
@@ -114,16 +153,19 @@
       <path d="M114 330 L286 330"/>
       <path d="M150 70 C150 140 141 220 138 330 M250 70 C250 140 259 220 262 330"/>
     </g>
+    <g class="tag">
     <path d="M262 76 L280 112" stroke="#1F1A16" stroke-width="1.5"/>
     <g transform="translate(270 110) rotate(-14)">
       <rect x="0" y="0" width="34" height="50" rx="4" fill="#FCF9F3" stroke="#C9B79C"/>
       <circle cx="17" cy="8" r="3" fill="#C9B79C"/>
       <path d="M7 22 H27 M7 30 H23 M7 38 H25" stroke="#9A3F22" stroke-width="2"/>
     </g>
+    </g>
   </g>
 
   <!-- Dumbbell -->
   <g transform="translate(1030 690) rotate(-18) scale(1.2)" filter="url(#soft)">
+    <g class="dumbbell">
     <rect x="44" y="70" width="92" height="18" rx="4" fill="#5A5048"/>
     <path d="M58 70 V88 M66 70 V88 M74 70 V88 M106 70 V88 M114 70 V88 M122 70 V88" stroke="#3A322B" stroke-width="2"/>
     <rect x="20" y="30" width="26" height="98" rx="7" fill="url(#rollInk)"/>
@@ -131,18 +173,19 @@
     <rect x="134" y="30" width="26" height="98" rx="7" fill="url(#rollInk)"/>
     <rect x="158" y="44" width="16" height="70" rx="5" fill="#3A322B"/>
     <rect x="24" y="34" width="6" height="90" rx="3" fill="#FCF9F3" opacity="0.12"/>
+    </g>
   </g>
 
   <!-- Rolled yoga mats with strap -->
-  <g transform="translate(1700 560) scale(0.82)" filter="url(#soft)">
-    <g>
+  <g transform="translate(1685 560) scale(0.82)" filter="url(#soft)">
+    <g class="mat mat-bot">
       <rect x="0" y="100" width="250" height="96" rx="8" fill="url(#rollIron)"/>
       <ellipse cx="0" cy="148" rx="24" ry="48" fill="#B04A28"/>
       <path d="M0 148 m-6 0 a6 12 0 1 1 12 0 a12 24 0 1 1 -24 0 a18 36 0 1 1 36 0" fill="none" stroke="#7A2F17" stroke-width="2.5"/>
       <rect x="70" y="96" width="14" height="104" rx="3" fill="#1F1A16" opacity="0.85"/>
       <rect x="176" y="96" width="14" height="104" rx="3" fill="#1F1A16" opacity="0.85"/>
     </g>
-    <g>
+    <g class="mat mat-top">
       <rect x="40" y="10" width="220" height="92" rx="8" fill="url(#rollRaw)"/>
       <ellipse cx="40" cy="56" rx="23" ry="46" fill="#E4D6BF"/>
       <path d="M40 56 m-6 0 a6 12 0 1 1 12 0 a12 24 0 1 1 -24 0 a18 34 0 1 1 36 0" fill="none" stroke="#B9A585" stroke-width="2.5"/>

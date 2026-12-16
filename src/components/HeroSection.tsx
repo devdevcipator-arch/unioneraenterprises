@@ -119,6 +119,18 @@ export default function HeroSection() {
           className="object-cover object-center select-none"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#F6F0E6] from-15% via-[#F6F0E6]/50 via-45% to-transparent to-75%" />
+
+        {/* Measuring tape pinned to the bottom-left edge (animated SVG) */}
+        <div className="pointer-events-none absolute bottom-0 left-0 w-[min(46vw,880px)] aspect-[1060/120]">
+          <Image
+            src="/images/hero-tape.svg"
+            alt=""
+            aria-hidden
+            fill
+            sizes="46vw"
+            className="object-contain object-left-bottom select-none"
+          />
+        </div>
       </div>
 
       {/* Two columns on desktop: copy + CTAs on the left, illustration + tabs on the right */}

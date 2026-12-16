@@ -50,23 +50,11 @@
 
     <path id="ringText" d="M1450 520 m-372 0 a372 372 0 1 1 744 0 a372 372 0 1 1 -744 0"/>
   </defs>
-  <style>
-    /* Ticks travel left to right; 64 = one big-tick period = 5 small-tick periods, so the loop is seamless */
-    .ticks { animation: ue-ticks 6s linear infinite; }
-    @keyframes ue-ticks { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -64; } }
-    @media (prefers-reduced-motion: reduce) { .ticks { animation: none; } }
-  </style>
 
   <rect width="1920" height="1080" fill="url(#bg)"/>
   <rect width="1920" height="1080" fill="url(#weave)" opacity="0.10" mask="url(#rightOnly)"/>
   <rect width="1920" height="1080" fill="url(#glow)"/>
 
-  <!-- Measuring tape across the lower edge -->
-  <g>
-    <path d="M900 1010 C1150 930 1380 905 1600 925 S1880 975 1960 950" fill="none" stroke="#E9D9A8" stroke-width="34" stroke-linecap="round" opacity="0.9"><animate attributeName="d" dur="9s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.33;0.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="M900 1010 C1150 930 1380 905 1600 925 S1880 975 1960 950;M900 1002 C1150 948 1380 888 1600 936 S1880 958 1960 960;M900 1016 C1150 916 1380 926 1600 910 S1880 988 1960 942;M900 1010 C1150 930 1380 905 1600 925 S1880 975 1960 950"/></path>
-    <path class="ticks" d="M900 1010 C1150 930 1380 905 1600 925 S1880 975 1960 950" fill="none" stroke="#1F1A16" stroke-width="14" stroke-dasharray="1.6 11.2" transform="translate(0 -8)" opacity="0.55"><animate attributeName="d" dur="9s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.33;0.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="M900 1010 C1150 930 1380 905 1600 925 S1880 975 1960 950;M900 1002 C1150 948 1380 888 1600 936 S1880 958 1960 960;M900 1016 C1150 916 1380 926 1600 910 S1880 988 1960 942;M900 1010 C1150 930 1380 905 1600 925 S1880 975 1960 950"/></path>
-    <path class="ticks" d="M900 1010 C1150 930 1380 905 1600 925 S1880 975 1960 950" fill="none" stroke="#1F1A16" stroke-width="22" stroke-dasharray="2 62" transform="translate(0 -4)" opacity="0.6"><animate attributeName="d" dur="9s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.33;0.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="M900 1010 C1150 930 1380 905 1600 925 S1880 975 1960 950;M900 1002 C1150 948 1380 888 1600 936 S1880 958 1960 960;M900 1016 C1150 916 1380 926 1600 910 S1880 988 1960 942;M900 1010 C1150 930 1380 905 1600 925 S1880 975 1960 950"/></path>
-  </g>
 
   <!-- Grain over everything -->
   <rect width="1920" height="1080" filter="url(#grain)" opacity="0.18"/>

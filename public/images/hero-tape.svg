@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 925 1060 120" width="1060" height="120">
+  <style>
+    /* Ticks travel left to right; 64 = one big-tick period = 5 small-tick periods, so the loop is seamless */
+    .ticks { animation: ue-ticks 6s linear infinite; }
+    @keyframes ue-ticks { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -64; } }
+    @media (prefers-reduced-motion: reduce) { .ticks { animation: none; } }
+  </style>
+  <path d="M-40 990 C200 962 420 958 620 978 S900 1012 1040 992" fill="none" stroke="#E9D9A8" stroke-width="34" stroke-linecap="round" opacity="0.9"><animate attributeName="d" dur="9s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.33;0.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="M-40 990 C200 962 420 958 620 978 S900 1012 1040 992;M-40 980 C200 975 420 950 620 984 S900 1000 1040 1000;M-40 996 C200 952 420 966 620 970 S900 1018 1040 986;M-40 990 C200 962 420 958 620 978 S900 1012 1040 992"/></path>
+  <path class="ticks" d="M-40 990 C200 962 420 958 620 978 S900 1012 1040 992" fill="none" stroke="#1F1A16" stroke-width="14" stroke-dasharray="1.6 11.2" transform="translate(0 -8)" opacity="0.55"><animate attributeName="d" dur="9s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.33;0.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="M-40 990 C200 962 420 958 620 978 S900 1012 1040 992;M-40 980 C200 975 420 950 620 984 S900 1000 1040 1000;M-40 996 C200 952 420 966 620 970 S900 1018 1040 986;M-40 990 C200 962 420 958 620 978 S900 1012 1040 992"/></path>
+  <path class="ticks" d="M-40 990 C200 962 420 958 620 978 S900 1012 1040 992" fill="none" stroke="#1F1A16" stroke-width="22" stroke-dasharray="2 62" transform="translate(0 -4)" opacity="0.6"><animate attributeName="d" dur="9s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.33;0.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="M-40 990 C200 962 420 958 620 978 S900 1012 1040 992;M-40 980 C200 975 420 950 620 984 S900 1000 1040 1000;M-40 996 C200 952 420 966 620 970 S900 1018 1040 986;M-40 990 C200 962 420 958 620 978 S900 1012 1040 992"/></path>
+</svg>

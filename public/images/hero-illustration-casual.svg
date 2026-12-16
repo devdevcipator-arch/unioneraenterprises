@@ -63,15 +63,59 @@
       <stop offset="0" stop-color="#D8C8AE"/><stop offset="1" stop-color="#B9A585"/>
     </linearGradient>
   </defs>
+  <style>
+    /* Seamless ambient loop. Every motion returns exactly to its start. */
+    .ring-cw, .ring-ccw { transform-box: fill-box; transform-origin: 50% 50%; }
+    .ring-cw  { animation: ue-spin 90s linear infinite; }
+    .ring-ccw { animation: ue-spin 36s linear infinite reverse; }
+    @keyframes ue-spin { to { transform: rotate(360deg); } }
+
+    /* Tag pivots on the top of its string */
+    .tag { transform-box: fill-box; transform-origin: 0 0; animation: ue-swing 1.8s cubic-bezier(.45,0,.55,1) infinite alternate; }
+    @keyframes ue-swing { from { transform: rotate(-8deg); } to { transform: rotate(7deg); } }
+
+    /* Drawstrings sway from their collar holes, slightly out of step */
+    .cord { transform-box: fill-box; transform-origin: 50% 0%; animation: ue-cord 2.6s cubic-bezier(.45,0,.55,1) infinite alternate; }
+    .cord-r { animation-duration: 2.9s; animation-delay: -1.1s; }
+    @keyframes ue-cord { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+
+    /* Folded tees slide out to the left one at a time: top, middle, bottom */
+    .tee { animation: ue-tee 9s cubic-bezier(.45,0,.25,1) infinite both; }
+    .tee-top { animation-delay: 0s; }
+    .tee-mid { animation-delay: 3s; }
+    .tee-bot { animation-delay: 6s; }
+    @keyframes ue-tee {
+      0%, 25%, 100% { transform: translateX(0); }
+      8%, 17% { transform: translateX(-32px); }
+    }
+
+    /* Cap tips forward on its brim edge (back crown lifts), then drops back
+       with a small bounce and settles */
+    .cap { transform-box: fill-box; transform-origin: 100% 91%; animation: ue-cap 4.5s infinite; }
+    @keyframes ue-cap {
+      0%   { transform: rotate(0deg); animation-timing-function: linear; }
+      30%  { transform: rotate(0deg); animation-timing-function: cubic-bezier(.2,.7,.3,1); }
+      42%  { transform: rotate(9deg); animation-timing-function: linear; }
+      50%  { transform: rotate(9deg); animation-timing-function: cubic-bezier(.6,0,1,.6); }
+      58%  { transform: rotate(-1.6deg); animation-timing-function: cubic-bezier(0,.5,.5,1); }
+      63%  { transform: rotate(1deg); animation-timing-function: cubic-bezier(.5,0,1,.5); }
+      67%  { transform: rotate(0deg); animation-timing-function: linear; }
+      100% { transform: rotate(0deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
 
   <!-- Crest ring (echoes the logo badge) -->
-  <g fill="none" stroke="#9A3F22">
-    <circle cx="1450" cy="520" r="405" stroke-width="2" opacity="0.16"/>
-    <circle cx="1450" cy="520" r="340" stroke-width="2.5" stroke-dasharray="12 12" opacity="0.28"/>
-  </g>
+  <circle class="ring-ccw" cx="1450" cy="520" r="340" fill="none" stroke="#9A3F22" stroke-width="2.5" stroke-dasharray="12 12" opacity="0.28"/>
+  <g class="ring-cw">
+  <circle cx="1450" cy="520" r="405" fill="none" stroke="#9A3F22" stroke-width="2" opacity="0.16"/>
   <text font-family="Arial Narrow, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="9" fill="#9A3F22" opacity="0.38">
     <textPath xlink:href="#ringText" startOffset="0">CASUAL WEAR · FLEECE · COTTON · SCREEN PRINT · EMBROIDERY · PRIVATE LABEL · SIALKOT ·</textPath>
   </text>
+  </g>
 
   <!-- Laurel sprigs flanking the ring -->
   <g fill="#9A3F22" opacity="0.22">
@@ -107,10 +151,14 @@
     <!-- hook on top of hood -->
     <path d="M200 40 L200 30 C200 12 222 10 224 26" fill="none" stroke="#1F1A16" stroke-width="4" stroke-linecap="round"/>
     <!-- drawstrings -->
-    <g stroke="#F6F0E6" stroke-width="3" stroke-linecap="round">
-      <path d="M186 104 C184 124 182 140 182 156"/><path d="M214 104 C216 124 218 140 218 156"/>
+    <g class="cord cord-l">
+      <path d="M186 104 C184 124 182 140 182 156" fill="none" stroke="#F6F0E6" stroke-width="3" stroke-linecap="round"/>
+      <rect x="179" y="154" width="6" height="12" rx="2" fill="#C9B79C"/>
     </g>
-    <rect x="179" y="154" width="6" height="12" rx="2" fill="#C9B79C"/><rect x="215" y="154" width="6" height="12" rx="2" fill="#C9B79C"/>
+    <g class="cord cord-r">
+      <path d="M214 104 C216 124 218 140 218 156" fill="none" stroke="#F6F0E6" stroke-width="3" stroke-linecap="round"/>
+      <rect x="215" y="154" width="6" height="12" rx="2" fill="#C9B79C"/>
+    </g>
     <!-- chest print -->
     <text x="200" y="200" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="20" font-weight="700" letter-spacing="3" fill="#E8793A" opacity="0.95">UNION ERA</text>
     <text x="200" y="220" text-anchor="middle" font-family="Arial Narrow, Helvetica, Arial, sans-serif" font-size="10" letter-spacing="5" fill="#F6F0E6" opacity="0.7">EST. SIALKOT</text>
@@ -123,28 +171,37 @@
     <rect x="110" y="320" width="180" height="20" fill="url(#rib)"/>
     <path d="M46 326 L82 332 L80 314 L48 308 Z M354 326 L318 332 L320 314 L352 308 Z" fill="#000" opacity="0.2"/>
     <path d="M46 326 L82 332 L80 314 L48 308 Z M354 326 L318 332 L320 314 L352 308 Z" fill="url(#rib)"/>
+    <g class="tag">
     <path d="M262 76 L280 112" stroke="#1F1A16" stroke-width="1.5"/>
     <g transform="translate(270 110) rotate(-14)">
       <rect x="0" y="0" width="34" height="50" rx="4" fill="#FCF9F3" stroke="#C9B79C"/>
       <circle cx="17" cy="8" r="3" fill="#C9B79C"/>
       <path d="M7 22 H27 M7 30 H23 M7 38 H25" stroke="#9A3F22" stroke-width="2"/>
     </g>
+    </g>
   </g>
 
   <!-- Folded tees -->
   <g transform="translate(995 650)" filter="url(#soft)">
-    <rect x="0" y="80" width="160" height="40" rx="5" fill="url(#rollInk)"/>
-    <rect x="0" y="40" width="160" height="40" rx="5" fill="url(#sand)"/>
-    <rect x="0" y="0" width="160" height="40" rx="5" fill="url(#rollIron)"/>
-    <path d="M58 0 C62 16 98 16 102 0" fill="none" stroke="#F6F0E6" stroke-width="3" opacity="0.8"/>
-    <g fill="none" stroke="#F6F0E6" stroke-width="1.4" stroke-dasharray="4 4" opacity="0.6">
-      <path d="M8 34 H152"/><path d="M8 74 H152" stroke="#7A2F17"/><path d="M8 114 H152"/>
+    <g class="tee tee-bot">
+      <rect x="0" y="80" width="160" height="40" rx="5" fill="url(#rollInk)"/>
+      <path d="M8 114 H152" fill="none" stroke="#F6F0E6" stroke-width="1.4" stroke-dasharray="4 4" opacity="0.6"/>
     </g>
-    <rect x="132" y="8" width="18" height="10" rx="2" fill="#FCF9F3" opacity="0.9"/>
+    <g class="tee tee-mid">
+      <rect x="0" y="40" width="160" height="40" rx="5" fill="url(#sand)"/>
+      <path d="M8 74 H152" fill="none" stroke="#7A2F17" stroke-width="1.4" stroke-dasharray="4 4" opacity="0.6"/>
+    </g>
+    <g class="tee tee-top">
+      <rect x="0" y="0" width="160" height="40" rx="5" fill="url(#rollIron)"/>
+      <path d="M58 0 C62 16 98 16 102 0" fill="none" stroke="#F6F0E6" stroke-width="3" opacity="0.8"/>
+      <path d="M8 34 H152" fill="none" stroke="#F6F0E6" stroke-width="1.4" stroke-dasharray="4 4" opacity="0.6"/>
+      <rect x="132" y="8" width="18" height="10" rx="2" fill="#FCF9F3" opacity="0.9"/>
+    </g>
   </g>
 
   <!-- Cap -->
   <g transform="translate(1615 690) scale(0.82)" filter="url(#soft)">
+    <g class="cap">
     <path d="M20 130 C20 56 70 14 130 14 C190 14 232 60 232 126 Z" fill="url(#rollIron)"/>
     <path d="M206 118 C252 114 300 124 336 146 C296 160 244 156 204 142 Z" fill="#7A2F17"/>
     <path d="M20 130 C80 120 170 118 232 126 L232 136 C170 128 80 130 20 140 Z" fill="#1F1A16" opacity="0.55"/>
@@ -154,5 +211,6 @@
     <circle cx="130" cy="16" r="8" fill="#7A2F17"/>
     <rect x="58" y="64" width="44" height="30" rx="4" fill="#F6F0E6" opacity="0.92"/>
     <text x="80" y="86" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#9A3F22">UE</text>
+    </g>
   </g>
 </svg>

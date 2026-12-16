@@ -31,6 +31,29 @@ export const CATEGORIES = [
   "Team Uniforms",
 ] as const;
 
+/**
+ * The seeded demo products were stored with vector placeholder paths that no
+ * longer exist. Point them at the real product photos instead.
+ */
+const LEGACY_VISUALS: Record<string, string> = {
+  "/images/placeholders/jersey.svg": "/images/products/football-kit.jpg",
+  "/images/placeholders/cheer-uniform.svg": "/images/products/cheer-uniform.jpg",
+  "/images/placeholders/track-jacket.svg": "/images/products/track-jacket.jpg",
+  "/images/placeholders/shorts.svg": "/images/products/training-shorts.jpg",
+  "/images/placeholders/compression.svg": "/images/products/compression-top.jpg",
+  "/images/placeholders/hoodie.svg": "/images/products/fleece-hoodie.jpg",
+  "/images/placeholders/goalkeeper-gloves.svg": "/images/products/goalkeeper-gloves.jpg",
+  "/images/placeholders/match-ball.svg": "/images/products/match-football.jpg",
+};
+
+function upgradeLegacyVisual(src: string, sku?: string | null): string {
+  // The oversized tee (UE-SW-002) reused the jersey placeholder.
+  if (src === "/images/placeholders/jersey.svg" && sku === "UE-SW-002") {
+    return "/images/products/graphic-tee.jpg";
+  }
+  return LEGACY_VISUALS[src] ?? src;
+}
+
 /** Map a `products` database row onto the shared Product shape. */
 export function mapDbProduct(row: {
   id: string;
@@ -42,7 +65,9 @@ export function mapDbProduct(row: {
   images?: string[] | null;
   created_at?: string | null;
 }): Product {
-  const images = Array.isArray(row.images) ? row.images : [];
+  const images = (Array.isArray(row.images) ? row.images : []).map((src) =>
+    upgradeLegacyVisual(src, row.sku),
+  );
   return {
     id: row.id,
     name: row.name,

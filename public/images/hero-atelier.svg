@@ -56,6 +56,7 @@
   <rect width="1920" height="1080" fill="url(#weave)" opacity="0.10" mask="url(#rightOnly)"/>
   <rect width="1920" height="1080" fill="url(#glow)"/>
 
+  <g transform="translate(0 -100)">
   <!-- Crest ring (echoes the logo badge) -->
   <g fill="none" stroke="#9A3F22">
     <circle cx="1450" cy="520" r="405" stroke-width="2" opacity="0.16"/>
@@ -86,7 +87,7 @@
   </g>
 
   <!-- Thread running from the spool up to the hanger -->
-  <path d="M1128 590 C1150 470 1230 360 1300 300 S1420 200 1450 165" fill="none" stroke="#9A3F22" stroke-width="2.5" stroke-dasharray="3 7" opacity="0.55"/>
+  <path d="M1100 770 C1110 600 1230 360 1300 300 S1420 200 1450 165" fill="none" stroke="#9A3F22" stroke-width="2.5" stroke-dasharray="3 7" opacity="0.55"/>
 
   <!-- Jersey on hanger -->
   <g transform="translate(1150 175) scale(1.5)" filter="url(#soft)">
@@ -122,7 +123,7 @@
   </g>
 
   <!-- Thread spool -->
-  <g transform="translate(1070 585)" filter="url(#soft)">
+  <g transform="translate(1040 770)" filter="url(#soft)">
     <rect x="0" y="0" width="120" height="20" rx="6" fill="#C9B79C"/>
     <rect x="12" y="20" width="96" height="120" fill="#9A3F22"/>
     <g stroke="#7A2F17" stroke-width="2" opacity="0.7">
@@ -154,6 +155,8 @@
       <ellipse cx="60" cy="8" rx="19" ry="38" fill="#E4D6BF"/>
       <g fill="none" stroke="#B9A585" stroke-width="2"><ellipse cx="60" cy="8" rx="13" ry="27"/><ellipse cx="60" cy="8" rx="7" ry="15"/></g>
     </g>
+  </g>
+
   </g>
 
   <!-- Measuring tape across the lower edge -->

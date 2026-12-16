@@ -43,23 +43,25 @@ export default function HeroSection() {
               from design to delivery
             </span>
           </h1>
+        </div>
 
-          {/* Subtext Paragraph */}
-          <p className="mt-6 sm:mt-8 max-w-xl text-base sm:text-lg text-[#5A5048] leading-relaxed">
+        {/* Subtext + CTAs: side by side on desktop (buttons across from the
+            paragraph, on the right), stacked on phones and tablets */}
+        <div className="mt-6 sm:mt-8 flex flex-col gap-8 sm:gap-10 lg:flex-row lg:items-center lg:justify-between">
+          <p className="max-w-xl text-base sm:text-lg text-[#5A5048] leading-relaxed">
             Team uniforms, activewear and streetwear made to your spec in
             Sialkot. Sublimation, screen printing, embroidery and private-label
             finishing, shipped worldwide.
           </p>
-        </div>
 
-        {/* CTA Buttons: right-aligned from tablet up, left on phones */}
-        <div className="mt-8 sm:mt-10 flex flex-wrap gap-3 sm:gap-4 md:justify-end">
-          <Button href="/shop" variant="primary">
-            EXPLORE CATALOGUE
-          </Button>
-          <Button href="/contact" variant="outline">
-            REQUEST A QUOTE
-          </Button>
+          <div className="flex flex-wrap gap-3 sm:gap-4 lg:shrink-0 lg:justify-end">
+            <Button href="/shop" variant="primary">
+              EXPLORE CATALOGUE
+            </Button>
+            <Button href="/contact" variant="outline">
+              REQUEST A QUOTE
+            </Button>
+          </div>
         </div>
       </div>
     </section>

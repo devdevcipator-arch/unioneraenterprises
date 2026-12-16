@@ -30,7 +30,7 @@ const GRID_COL_CLASSES =
   "grid grid-cols-[159fr_286fr_309fr_174fr] items-center";
 
 const statLabelClasses =
-  "text-[10px] font-semibold uppercase leading-none tracking-[0.08em] text-[#C7431F] select-none";
+  "text-[10px] font-semibold uppercase leading-none tracking-[0.08em] text-[#7A2F17] select-none";
 
 /**
  * Products management view.
@@ -147,11 +147,11 @@ export default function AdminProductManagement() {
   return (
     <main className="min-w-0 flex-1 lg:ml-[248px]">
       {/* Mobile brand bar (the desktop rail is hidden below lg) */}
-      <div className="flex h-16 shrink-0 items-center justify-between border-b border-[#1F3358] bg-[#132038] px-6 lg:hidden">
+      <div className="flex h-16 shrink-0 items-center justify-between border-b border-[#D6C7AE] bg-[#EADFCC] px-6 lg:hidden">
         <div className="flex items-center gap-3">
           <BrandCrest size={32} className="h-8 w-8 object-contain" />
           <div className="flex flex-col">
-            <span className="font-serif text-[15px] font-bold uppercase leading-none tracking-[0.18em] text-[#FF8A5C] select-none">
+            <span className="font-serif text-[15px] font-bold uppercase leading-none tracking-[0.18em] text-[#9A3F22] select-none">
               Union Era Enterprises
             </span>
           </div>
@@ -159,18 +159,18 @@ export default function AdminProductManagement() {
         <button
           type="button"
           aria-label="Sign out"
-          className="flex h-9 w-9 cursor-pointer items-center justify-center rounded transition-colors hover:bg-[#1A2946]"
+          className="flex h-9 w-9 cursor-pointer items-center justify-center rounded transition-colors hover:bg-[#E2D5BF]"
         >
           <LogOut
             aria-hidden="true"
-            className="h-[18px] w-[18px] text-[#606C84]"
+            className="h-[18px] w-[18px] text-[#6E6359]"
           />
         </button>
       </div>
 
       {/* Page title — no divider below, per the reference */}
       <header className="flex h-20 items-center px-10">
-        <h1 className="font-serif text-[18px] uppercase leading-none tracking-[0.11em] text-[#C9D2E0] select-none">
+        <h1 className="font-serif text-[18px] uppercase leading-none tracking-[0.11em] text-[#2E2620] select-none">
           Product Management
         </h1>
       </header>
@@ -179,32 +179,32 @@ export default function AdminProductManagement() {
       <div className="px-10 pb-16 pt-[40px]">
         {/* Inventory summary — live counts from the products table */}
         <section className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-          <div className="border border-[#1F3358] bg-[#132038] px-[26px] pb-[28px] pt-[27px]">
+          <div className="border border-[#D6C7AE] bg-[#EADFCC] px-[26px] pb-[28px] pt-[27px]">
             <span className={statLabelClasses}>Total Inventory</span>
             <div className="mt-[6px] flex items-baseline gap-[14px]">
-              <span className="text-[40px] leading-none text-[#E6ECF5] lining-nums select-none [font-family:var(--font-display)]">
+              <span className="text-[40px] leading-none text-[#1F1A16] lining-nums select-none [font-family:var(--font-display)]">
                 {loading ? "—" : totalInventory}
               </span>
-              <span className="text-[12px] text-[#606C84] select-none">Active Products</span>
+              <span className="text-[12px] text-[#6E6359] select-none">Active Products</span>
             </div>
           </div>
-          <div className="border border-[#1F3358] bg-[#132038] px-[26px] pb-[28px] pt-[27px]">
+          <div className="border border-[#D6C7AE] bg-[#EADFCC] px-[26px] pb-[28px] pt-[27px]">
             <span className={statLabelClasses}>New Stock</span>
             <div className="mt-[6px] flex items-baseline gap-[14px]">
-              <span className="text-[40px] leading-none text-[#E6ECF5] lining-nums select-none [font-family:var(--font-display)]">
+              <span className="text-[40px] leading-none text-[#1F1A16] lining-nums select-none [font-family:var(--font-display)]">
                 {loading ? "—" : newStock}
               </span>
-              <span className="text-[12px] text-[#606C84] select-none">Last 7 Days</span>
+              <span className="text-[12px] text-[#6E6359] select-none">Last 7 Days</span>
             </div>
           </div>
         </section>
 
         {/* Collection search & catalogue actions */}
         <div className="mt-[33px] flex flex-col gap-4 xl:flex-row xl:items-center xl:gap-[40px]">
-          <label className="relative flex h-[46px] w-full items-center rounded-full border border-[#2E4A7A]/55 bg-[#0D1628] pl-4 pr-2 shadow-[0_4px_25px_rgba(0,0,0,0.7)] transition-colors focus-within:border-[#F2552C]/60">
+          <label className="relative flex h-[46px] w-full items-center rounded-full border border-[#C9B79C]/55 bg-[#FCF9F3] pl-4 pr-2 shadow-[0_4px_25px_rgba(60,40,25,0.10)] transition-colors focus-within:border-[#9A3F22]/60">
             <Search
               aria-hidden="true"
-              className="h-4 w-4 shrink-0 text-[#F2552C]"
+              className="h-4 w-4 shrink-0 text-[#9A3F22]"
             />
             <span className="sr-only">Search product collection</span>
             <input
@@ -212,14 +212,14 @@ export default function AdminProductManagement() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search collection..."
-              className="mx-[10px] h-full w-full min-w-0 bg-transparent text-[13px] text-[#E6ECF5] placeholder-[#E6ECF5]/40 focus:outline-none"
+              className="mx-[10px] h-full w-full min-w-0 bg-transparent text-[13px] text-[#1F1A16] placeholder-[#1F1A16]/40 focus:outline-none"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery("")}
                 aria-label="Clear search"
-                className="cursor-pointer px-1 text-xs text-[#E6ECF5]/50 transition-colors hover:text-[#FF8A5C]"
+                className="cursor-pointer px-1 text-xs text-[#1F1A16]/50 transition-colors hover:text-[#9A3F22]"
               >
                 ×
               </button>
@@ -228,7 +228,7 @@ export default function AdminProductManagement() {
           <button
             type="button"
             onClick={() => setManageCategoriesOpen(true)}
-            className="inline-flex h-[44px] w-full shrink-0 cursor-pointer items-center justify-center gap-[14px] whitespace-nowrap bg-[radial-gradient(ellipse_at_center,#FF7046_0%,#D5B255_92%)] px-6 text-[13px] font-bold tracking-[0.08em] text-[#0D1628] uppercase transition-opacity hover:opacity-90 xl:w-[262px]"
+            className="inline-flex h-[44px] w-full shrink-0 cursor-pointer items-center justify-center gap-[14px] whitespace-nowrap bg-[radial-gradient(ellipse_at_center,#8A3820_0%,#D5B255_92%)] px-6 text-[13px] font-bold tracking-[0.08em] text-[#FCF9F3] uppercase transition-opacity hover:opacity-90 xl:w-[262px]"
           >
             <SquarePen aria-hidden="true" className="h-[17px] w-[17px] shrink-0" />
             <span>Manage Category</span>
@@ -236,7 +236,7 @@ export default function AdminProductManagement() {
           <button
             type="button"
             onClick={() => setNewProductOpen(true)}
-            className="inline-flex h-[44px] w-full shrink-0 cursor-pointer items-center justify-center gap-[14px] whitespace-nowrap bg-[radial-gradient(ellipse_at_center,#FF7046_0%,#D5B255_92%)] px-6 text-[12px] font-bold tracking-[0.02em] text-[#0D1628] uppercase transition-opacity hover:opacity-90 xl:w-[236px]"
+            className="inline-flex h-[44px] w-full shrink-0 cursor-pointer items-center justify-center gap-[14px] whitespace-nowrap bg-[radial-gradient(ellipse_at_center,#8A3820_0%,#D5B255_92%)] px-6 text-[12px] font-bold tracking-[0.02em] text-[#FCF9F3] uppercase transition-opacity hover:opacity-90 xl:w-[236px]"
           >
             <Plus aria-hidden="true" className="h-[13px] w-[13px] shrink-0" />
             <span>Add New Product</span>
@@ -289,8 +289,8 @@ export default function AdminProductManagement() {
                     }}
                     className={`flex-shrink-0 cursor-pointer whitespace-nowrap rounded-full px-5 py-2 text-[13px] transition-all duration-200 ${
                       isActive
-                        ? "border border-transparent bg-[#F2552C] font-semibold text-[#0D1628] shadow-[0_0_14px_rgba(242,85,44,0.35)]"
-                        : "border border-[#2E4A7A]/45 bg-[#101A2E]/70 text-[#E6ECF5] hover:border-[#F2552C] hover:text-[#FF8A5C]"
+                        ? "border border-transparent bg-[#9A3F22] font-semibold text-[#FCF9F3] shadow-[0_0_14px_rgba(154,63,34,0.35)]"
+                        : "border border-[#C9B79C]/45 bg-[#FCF9F3]/70 text-[#1F1A16] hover:border-[#9A3F22] hover:text-[#9A3F22]"
                     }`}
                   >
                     {category}
@@ -309,8 +309,8 @@ export default function AdminProductManagement() {
                 onClick={() => setDropdownOpen(!dropdownOpen)}
                 className={`flex flex-shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-5 py-2 text-[13px] transition-all duration-200 ${
                   isRemainingCategorySelected
-                    ? "border border-transparent bg-[#F2552C] font-semibold text-[#0D1628] shadow-[0_0_14px_rgba(242,85,44,0.35)]"
-                    : "border border-[#2E4A7A]/45 bg-[#101A2E]/70 text-[#E6ECF5] hover:border-[#F2552C] hover:text-[#FF8A5C]"
+                    ? "border border-transparent bg-[#9A3F22] font-semibold text-[#FCF9F3] shadow-[0_0_14px_rgba(154,63,34,0.35)]"
+                    : "border border-[#C9B79C]/45 bg-[#FCF9F3]/70 text-[#1F1A16] hover:border-[#9A3F22] hover:text-[#9A3F22]"
                 }`}
               >
                 <span>
@@ -326,12 +326,12 @@ export default function AdminProductManagement() {
               </button>
 
               {dropdownOpen && (
-                <div className="animate-union-dropdown no-scrollbar absolute left-auto right-0 top-full z-50 mt-2.5 w-60 max-w-[calc(100vw-3rem)] rounded-2xl border border-[#2E4A7A]/60 bg-[#0D1628] px-1.5 py-2 shadow-[0_20px_50px_rgba(0,0,0,0.95),0_0_20px_rgba(242,85,44,0.12)] backdrop-blur-md">
-                  <div className="mb-1 flex items-center justify-between border-b border-[#2E4A7A]/25 px-3 py-1.5">
-                    <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#F2552C]">
+                <div className="animate-union-dropdown no-scrollbar absolute left-auto right-0 top-full z-50 mt-2.5 w-60 max-w-[calc(100vw-3rem)] rounded-2xl border border-[#C9B79C]/60 bg-[#FCF9F3] px-1.5 py-2 shadow-[0_20px_50px_rgba(60,40,25,0.10),0_0_20px_rgba(154,63,34,0.12)] backdrop-blur-md">
+                  <div className="mb-1 flex items-center justify-between border-b border-[#C9B79C]/25 px-3 py-1.5">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#9A3F22]">
                       More Categories
                     </span>
-                    <span className="font-mono text-[9px] uppercase tracking-[0.1em] text-[#E6ECF5]/40">
+                    <span className="font-mono text-[9px] uppercase tracking-[0.1em] text-[#1F1A16]/40">
                       {remainingCategories.length} Items
                     </span>
                   </div>
@@ -349,13 +349,13 @@ export default function AdminProductManagement() {
                           }}
                           className={`animate-union-item flex w-full cursor-pointer items-center justify-between rounded-xl px-3 py-2.5 text-left text-[13px] transition-all duration-200 ${
                             isSelected
-                              ? "border border-[#F2552C]/40 bg-[#162440] font-semibold text-[#FF8A5C] shadow-[0_0_12px_rgba(242,85,44,0.2)]"
-                              : "text-[#E6ECF5]/85 hover:translate-x-1 hover:bg-[#132038] hover:text-[#FF8A5C]"
+                              ? "border border-[#9A3F22]/40 bg-[#EADFCC] font-semibold text-[#9A3F22] shadow-[0_0_12px_rgba(154,63,34,0.2)]"
+                              : "text-[#1F1A16]/85 hover:translate-x-1 hover:bg-[#EADFCC] hover:text-[#9A3F22]"
                           }`}
                         >
                           <span className="tracking-wide">{category}</span>
                           {isSelected && (
-                            <Check className="h-3.5 w-3.5 text-[#F2552C]" />
+                            <Check className="h-3.5 w-3.5 text-[#9A3F22]" />
                           )}
                         </button>
                       );
@@ -368,12 +368,12 @@ export default function AdminProductManagement() {
         </div>
 
         {/* Product table */}
-        <section className="mt-[33px] overflow-hidden border border-[#1F3358] bg-[#132038]">
+        <section className="mt-[33px] overflow-hidden border border-[#D6C7AE] bg-[#EADFCC]">
           <div className="overflow-x-auto">
             <div className="min-w-[760px]">
               {/* Column headers spanning full table width */}
               <div
-                className={`${GRID_COL_CLASSES} h-[55px] border-b border-[#1F3358] px-[41px]`}
+                className={`${GRID_COL_CLASSES} h-[55px] border-b border-[#D6C7AE] px-[41px]`}
               >
                 {["Image", "Product Name", "Category"].map((label) => (
                   <span key={label} className={statLabelClasses}>
@@ -387,12 +387,12 @@ export default function AdminProductManagement() {
 
               {/* Rows */}
               {loading ? (
-                <div className="py-16 text-center text-[13px] text-[#5B6780]">
-                  <Loader2 aria-hidden="true" className="mx-auto mb-3 h-6 w-6 animate-spin text-[#F2552C]" />
+                <div className="py-16 text-center text-[13px] text-[#7D7166]">
+                  <Loader2 aria-hidden="true" className="mx-auto mb-3 h-6 w-6 animate-spin text-[#9A3F22]" />
                   Loading the product collection...
                 </div>
               ) : filteredProducts.length === 0 ? (
-                <div className="py-16 text-center text-[13px] text-[#5B6780]">
+                <div className="py-16 text-center text-[13px] text-[#7D7166]">
                   {products.length === 0
                     ? "No products in the collection yet. Use Add New Product to begin."
                     : "No products match the current filters."}
@@ -401,7 +401,7 @@ export default function AdminProductManagement() {
                 filteredProducts.map((product) => (
                   <div
                     key={product.id}
-                    className={`${GRID_COL_CLASSES} border-b border-[#1A2946] py-[18px] pl-[41px] pr-[41px] transition-colors last:border-b-0 hover:bg-[#162440]`}
+                    className={`${GRID_COL_CLASSES} border-b border-[#E2D5BF] py-[18px] pl-[41px] pr-[41px] transition-colors last:border-b-0 hover:bg-[#EADFCC]`}
                   >
                     {/* Thumbnail */}
                     {product.image ? (
@@ -413,25 +413,25 @@ export default function AdminProductManagement() {
                         className="h-[60px] w-[60px] object-cover"
                       />
                     ) : (
-                      <div className="flex h-[60px] w-[60px] items-center justify-center border border-[#1F3358] bg-[#1A2946]">
+                      <div className="flex h-[60px] w-[60px] items-center justify-center border border-[#D6C7AE] bg-[#E2D5BF]">
                         <BrandCrest size={28} className="h-7 w-7 object-contain opacity-70" />
                       </div>
                     )}
 
                     {/* Name + SKU */}
                     <div className="min-w-0">
-                      <p className="truncate text-[15px] font-semibold leading-tight text-[#E6ECF5] select-none">
+                      <p className="truncate text-[15px] font-semibold leading-tight text-[#1F1A16] select-none">
                         {product.name}
                       </p>
                       {product.sku && (
-                        <p className="mt-[2px] truncate text-[10px] leading-none text-[#5B6780] select-none">
+                        <p className="mt-[2px] truncate text-[10px] leading-none text-[#7D7166] select-none">
                           SKU: {product.sku}
                         </p>
                       )}
                     </div>
 
                     {/* Category chip */}
-                    <span className="inline-flex w-fit items-center rounded-full bg-[#1F2F4F] px-[13px] py-[4px] text-[10px] font-medium tracking-[0.05em] text-[#8F9BB2] uppercase select-none">
+                    <span className="inline-flex w-fit items-center rounded-full bg-[#DDD0B9] px-[13px] py-[4px] text-[10px] font-medium tracking-[0.05em] text-[#5A5048] uppercase select-none">
                       {product.category}
                     </span>
 
@@ -441,7 +441,7 @@ export default function AdminProductManagement() {
                         type="button"
                         aria-label={`Edit ${product.name}`}
                         onClick={() => setEditingProduct(product)}
-                        className="flex cursor-pointer items-center justify-center rounded p-[3px] text-[#F2552C] transition-colors hover:bg-[#1A2946] hover:text-[#FF8A5C]"
+                        className="flex cursor-pointer items-center justify-center rounded p-[3px] text-[#9A3F22] transition-colors hover:bg-[#E2D5BF] hover:text-[#9A3F22]"
                       >
                         <SquarePen
                           aria-hidden="true"
@@ -454,7 +454,7 @@ export default function AdminProductManagement() {
                         aria-label={`Delete ${product.name}`}
                         onClick={() => void handleDelete(product)}
                         disabled={deletingId !== null}
-                        className="flex cursor-pointer items-center justify-center rounded p-[3px] text-[#F2552C] transition-colors hover:bg-[#1A2946] hover:text-[#FF8A5C] disabled:cursor-not-allowed disabled:opacity-50"
+                        className="flex cursor-pointer items-center justify-center rounded p-[3px] text-[#9A3F22] transition-colors hover:bg-[#E2D5BF] hover:text-[#9A3F22] disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         {deletingId === product.id ? (
                           <Loader2

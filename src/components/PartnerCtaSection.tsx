@@ -29,24 +29,24 @@ export default function PartnerCtaSection({
           className="object-cover object-center select-none"
         />
         {/* Dark overlay for text contrast */}
-        <div className="absolute inset-0 bg-[#070D1A]/60" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#070D1A] via-transparent to-[#070D1A]" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#070D1A]/40 via-transparent to-[#070D1A]/40" />
+        <div className="absolute inset-0 bg-[#F6F0E6]/60" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#F6F0E6] via-transparent to-[#F6F0E6]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#F6F0E6]/40 via-transparent to-[#F6F0E6]/40" />
       </div>
 
       {/* Central Floating Callout Card */}
       <div
         data-reveal
-        className="relative z-10 max-w-4xl mx-auto border border-[#2E4A7A]/70 bg-[#101A2E]/95 px-6 py-12 sm:px-14 sm:py-16 text-center shadow-[0_25px_60px_rgba(0,0,0,0.95)]"
+        className="relative z-10 max-w-4xl mx-auto rounded-[28px] border border-[#C9B79C]/70 bg-[#FCF9F3]/95 px-6 py-12 sm:px-14 sm:py-16 text-center shadow-[0_25px_60px_rgba(60,40,25,0.10)]"
       >
         {/* Main Headline */}
-        <h2 className="font-serif text-2xl sm:text-3xl lg:text-[36px] font-bold uppercase tracking-[0.06em] text-[#FF8A5C] leading-tight sm:leading-[1.25]">
+        <h2 className="font-serif text-2xl sm:text-3xl lg:text-[36px] font-bold uppercase tracking-[0.06em] text-[#1F1A16] leading-tight sm:leading-[1.25]">
           Ready To Kit Out Your <br className="hidden sm:inline" />
           Team Or Brand?
         </h2>
 
         {/* Subtitle / Description */}
-        <p className="mt-4 sm:mt-5 max-w-xl mx-auto text-xs sm:text-sm text-[#E6ECF5]/80 leading-relaxed font-light">
+        <p className="mt-4 sm:mt-5 max-w-xl mx-auto text-xs sm:text-sm text-[#1F1A16]/80 leading-relaxed font-light">
           Share your design and get a free mockup. Clubs, brands and wholesalers
           worldwide trust our Sialkot production line, from first sample to bulk delivery.
         </p>

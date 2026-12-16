@@ -1,8 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
 import BrandCrest from "@/components/BrandCrest";
 import { BRAND } from "@/lib/brand";
 
@@ -10,106 +9,162 @@ interface HeaderProps {
   activePath?: string;
 }
 
+const navLinks = [
+  { name: "Home", href: "/" },
+  { name: "Shop", href: "/shop" },
+  { name: "About us", href: "/about" },
+  { name: "Contact us", href: "/contact" },
+];
+
+/**
+ * Site navigation in the Kilnhouse style: a light slip bar with the logo
+ * on the left, mono links in the middle, an arrow pill CTA on the right,
+ * and a "Menu +" toggle that opens a full-width panel on small screens.
+ */
 export default function Header({ activePath = "/" }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-  const navLinks = [
-    { name: "HOME", href: "/" },
-    { name: "SHOP", href: "/shop" },
-    { name: "ABOUT US", href: "/about" },
-    { name: "CONTACT US", href: "/contact" },
-  ];
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-[#070D1A]/95 backdrop-blur-md border-b border-[#2E4A7A]/30 transition-all duration-300">
-      <div className="w-full px-6 sm:px-8 md:px-[48px] h-20 sm:h-24 flex items-center justify-between">
-        {/* Brand Logo & Title */}
+    <header
+      className={`sticky top-0 z-50 w-full transition-all duration-300 ${
+        scrolled || mobileMenuOpen
+          ? "bg-[#F6F0E6]/92 backdrop-blur-md border-b border-[#C9B79C]/70"
+          : "bg-[#F6F0E6] border-b border-transparent"
+      }`}
+    >
+      <div className="w-full px-5 sm:px-8 md:px-[48px] h-[72px] sm:h-20 flex items-center justify-between gap-6">
+        {/* Logo */}
         <Link
           href="/"
-          className="group flex items-center gap-3.5 sm:gap-4 select-none"
+          onClick={() => setMobileMenuOpen(false)}
+          className="group flex items-center gap-3 select-none shrink-0"
         >
-          {/* Circular Badge Emblem */}
-          <div className="relative flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 transition-transform duration-300 group-hover:scale-105">
+          <span className="relative flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 transition-transform duration-500 group-hover:rotate-[-8deg]">
             <BrandCrest
-              size={48}
+              size={44}
               preload
               className="w-full h-full object-contain select-none"
             />
-          </div>
-
-          {/* Brand Typography */}
-          <div className="flex flex-col justify-center leading-none">
-            <span className="font-serif text-xl sm:text-2xl lg:text-[26px] font-extrabold italic uppercase tracking-[0.08em] text-[#E6ECF5] transition-colors duration-200 group-hover:text-white">
-              {BRAND.wordmarkTop}
+          </span>
+          <span className="flex flex-col leading-none">
+            <span className="text-[20px] sm:text-[22px] font-bold tracking-[-0.03em] text-[#1F1A16]">
+              {BRAND.shortName}
             </span>
-            <span className="mt-0.5 font-serif text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.42em] text-[#F2552C]">
-              {BRAND.wordmarkBottom}
+            <span className="mt-1 font-label text-[9px] sm:text-[10px] uppercase tracking-[0.08em] text-[#5A5048]">
+              Enterprises
             </span>
-          </div>
+          </span>
         </Link>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center space-x-8 lg:space-x-12">
+        {/* Desktop links */}
+        <nav
+          aria-label="Main"
+          className="hidden md:flex items-center gap-1 lg:gap-2"
+        >
           {navLinks.map((link) => {
             const isActive = activePath === link.href;
             return (
               <Link
-                key={link.name}
+                key={link.href}
                 href={link.href}
-                className={`relative text-xs sm:text-[13px] uppercase font-medium tracking-[0.2em] transition-all duration-200 py-2 ${
+                aria-current={isActive ? "page" : undefined}
+                className={`relative inline-flex items-center gap-2 rounded-full px-3.5 lg:px-4 py-2 font-label text-[11px] lg:text-xs uppercase transition-colors duration-200 ${
                   isActive
-                    ? "text-[#FF8A5C] font-semibold"
-                    : "text-[#E6ECF5]/80 hover:text-[#FF8A5C]"
+                    ? "bg-[#EADFCC] text-[#1F1A16]"
+                    : "text-[#5A5048] hover:text-[#1F1A16] hover:bg-[#EADFCC]/60"
                 }`}
               >
+                {isActive && <span className="ember-dot !w-1.5 !h-1.5" />}
                 {link.name}
-                {isActive && (
-                  <span className="absolute bottom-0 left-0 w-full h-[1.5px] bg-[#F2552C] rounded-full shadow-[0_0_8px_#F2552C]" />
-                )}
               </Link>
             );
           })}
         </nav>
 
-        {/* Mobile Menu Button */}
-        <div className="flex md:hidden">
+        {/* CTA + mobile toggle */}
+        <div className="flex items-center gap-2">
+          <Link
+            href="/contact"
+            className="btn-union group hidden sm:inline-flex gap-2 rounded-full bg-[#9A3F22] hover:bg-[#7A2F17] text-[#FCF9F3] font-label text-[11px] lg:text-xs uppercase px-5 py-3"
+          >
+            Request a quote
+            <span aria-hidden="true" className="btn-arrow">
+              →
+            </span>
+          </Link>
+
           <button
             type="button"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 rounded-md text-[#FF8A5C] hover:text-[#FFB08F] hover:bg-[#132038] transition-colors focus:outline-none"
+            onClick={() => setMobileMenuOpen((open) => !open)}
+            className="md:hidden inline-flex items-center gap-2 rounded-full border border-[#1F1A16] px-4 py-2.5 font-label text-[11px] uppercase text-[#1F1A16] transition-colors hover:bg-[#1F1A16] hover:text-[#F6F0E6]"
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-menu"
             aria-label="Toggle navigation menu"
           >
-            {mobileMenuOpen ? (
-              <X className="w-6 h-6" />
-            ) : (
-              <Menu className="w-6 h-6" />
-            )}
+            Menu
+            <span
+              aria-hidden="true"
+              className={`inline-block text-base leading-none transition-transform duration-300 ${
+                mobileMenuOpen ? "rotate-45" : ""
+              }`}
+            >
+              +
+            </span>
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer Navigation */}
+      {/* Mobile panel */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-[#2E4A7A]/30 bg-[#0A1222]/98 px-6 py-6 transition-all duration-300 shadow-2xl">
-          <nav className="flex flex-col space-y-4">
-            {navLinks.map((link) => {
+        <div
+          id="mobile-menu"
+          className="md:hidden animate-union-dropdown border-t border-[#C9B79C]/70 bg-[#F6F0E6] px-5 sm:px-8 pt-4 pb-8"
+        >
+          <nav aria-label="Mobile" className="flex flex-col">
+            {navLinks.map((link, i) => {
               const isActive = activePath === link.href;
               return (
                 <Link
-                  key={link.name}
+                  key={link.href}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`text-sm uppercase tracking-[0.2em] py-2 px-3 rounded transition-colors ${
-                    isActive
-                      ? "text-[#FF8A5C] font-semibold bg-[#132038]"
-                      : "text-[#E6ECF5]/85 hover:text-[#FF8A5C] hover:bg-[#132038]/60"
-                  }`}
+                  aria-current={isActive ? "page" : undefined}
+                  className="animate-union-item group flex items-baseline justify-between border-b border-[#C9B79C]/60 py-4"
+                  style={{ animationDelay: `${i * 50}ms` }}
                 >
-                  {link.name}
+                  <span
+                    className={`text-[30px] font-semibold tracking-[-0.035em] leading-none transition-colors ${
+                      isActive ? "text-[#9A3F22]" : "text-[#1F1A16] group-hover:text-[#9A3F22]"
+                    }`}
+                  >
+                    {link.name}
+                  </span>
+                  <span className="font-label text-[10px] text-[#5A5048]">
+                    0{i + 1}
+                  </span>
                 </Link>
               );
             })}
           </nav>
+
+          <Link
+            href="/contact"
+            onClick={() => setMobileMenuOpen(false)}
+            className="btn-union group mt-6 flex w-full gap-2 rounded-full bg-[#9A3F22] hover:bg-[#7A2F17] text-[#FCF9F3] font-label text-xs uppercase px-6 py-4"
+          >
+            Request a quote
+            <span aria-hidden="true" className="btn-arrow">
+              →
+            </span>
+          </Link>
         </div>
       )}
     </header>

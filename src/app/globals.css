@@ -1,48 +1,76 @@
 @import "tailwindcss";
 
+/* Union Era Enterprises — design language adapted from the Kilnhouse template:
+   warm daylight tones (slip / bisque / paper), iron-oxide accent, cobalt focus,
+   big grotesque headings with italic serif accents and mono labels. */
 :root {
-  --background: #070D1A;
-  --foreground: #E6ECF5;
-  
-  /* Union Era Enterprises palette: midnight navy + signal orange */
-  --accent: #F2552C;
-  --accent-light: #FF8A5C;
-  --steel: #2E4A7A;
-  --navy: #132038;
-  --midnight: #070D1A;
-  --ice: #E6ECF5;
-  --slate: #1F2F4F;
+  --c-slip: #F6F0E6;      /* page background */
+  --c-bisque: #EADFCC;    /* cards and bands */
+  --c-raw: #C9B79C;       /* lines and borders */
+  --c-paper: #FCF9F3;     /* raised cards, inputs */
+  --c-iron: #9A3F22;      /* primary, buttons, links */
+  --c-iron-deep: #7A2F17; /* primary hover */
+  --c-cobalt: #2A45B0;    /* accent, focus ring */
+  --c-celadon: #A9C2A6;
+  --c-ink: #1F1A16;       /* text */
+  --c-ink-soft: #5A5048;  /* secondary text */
+  --c-ember: #E8793A;     /* glow, live dot */
+
+  --background: var(--c-slip);
+  --foreground: var(--c-ink);
+
+  /* Legacy names kept so older classes keep resolving */
+  --accent: var(--c-iron);
+  --accent-light: var(--c-iron);
+  --steel: var(--c-raw);
+  --navy: var(--c-bisque);
+  --midnight: var(--c-slip);
+  --ice: var(--c-ink);
+  --slate: #DDD0B9;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  
-  --color-gold: #F2552C;
-  --color-gold-light: #FF8A5C;
-  --color-gold-bronze: #2E4A7A;
-  --color-leather-charcoal: #132038;
-  --color-obsidian: #070D1A;
-  --color-ivory: #E6ECF5;
-  --color-ash: #1F2F4F;
 
-  /* Union Era semantic aliases (gold/leather names above kept for legacy classes) */
-  --color-accent: #F2552C;
-  --color-accent-light: #FF8A5C;
-  --color-steel: #2E4A7A;
-  --color-navy: #132038;
-  --color-midnight: #070D1A;
-  --color-ice: #E6ECF5;
+  --color-slip: #F6F0E6;
+  --color-bisque: #EADFCC;
+  --color-raw: #C9B79C;
+  --color-paper: #FCF9F3;
+  --color-iron: #9A3F22;
+  --color-iron-deep: #7A2F17;
+  --color-cobalt: #2A45B0;
+  --color-celadon: #A9C2A6;
+  --color-ink: #1F1A16;
+  --color-ink-soft: #5A5048;
+  --color-ember: #E8793A;
 
-  --font-serif: var(--font-display), sans-serif;
-  --font-serif-italic: var(--font-display), sans-serif;
-  --font-sans: var(--font-body), sans-serif;
+  /* Legacy aliases */
+  --color-gold: #9A3F22;
+  --color-gold-light: #9A3F22;
+  --color-gold-bronze: #C9B79C;
+  --color-leather-charcoal: #EADFCC;
+  --color-obsidian: #F6F0E6;
+  --color-ivory: #1F1A16;
+  --color-ash: #DDD0B9;
+  --color-accent: #9A3F22;
+  --color-accent-light: #9A3F22;
+  --color-steel: #C9B79C;
+  --color-navy: #EADFCC;
+  --color-midnight: #F6F0E6;
+  --color-ice: #1F1A16;
+
+  --font-serif: var(--font-display), ui-sans-serif, sans-serif;
+  --font-serif-italic: var(--font-accent), Georgia, serif;
+  --font-sans: var(--font-display), ui-sans-serif, sans-serif;
+  --font-accent: var(--font-accent), Georgia, serif;
+  --font-mono: var(--font-label), ui-monospace, monospace;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-body), sans-serif;
+  font-family: var(--font-display), sans-serif;
   overflow-x: hidden;
 }
 
@@ -62,36 +90,25 @@ body {
               border-color 0.3s ease;
 }
 
-.btn-union::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -120%;
-  width: 70%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.28) 50%,
-    transparent 100%
-  );
-  transform: skewX(-25deg);
-  transition: left 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-  pointer-events: none;
+/* Kilnhouse-style trailing arrow that nudges forward on hover */
+.btn-arrow {
+  display: inline-block;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.btn-union:hover::after {
-  left: 160%;
+.btn-union:hover .btn-arrow,
+.group:hover .btn-arrow {
+  transform: translateX(4px);
 }
 
 .btn-union:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 30px rgba(242,85,44, 0.42);
+  box-shadow: 0 10px 24px rgba(122, 47, 23, 0.18);
 }
 
 .btn-union:active {
   transform: translateY(1px) scale(0.98);
-  box-shadow: 0 4px 14px rgba(242,85,44, 0.25);
+  box-shadow: 0 4px 14px rgba(154,63,34, 0.25);
 }
 
 /* Scroll-Triggered Reveal: Blur / Fade / Slide-Up Animation
@@ -144,19 +161,19 @@ body {
   width: 3px;
 }
 .custom-gold-scrollbar::-webkit-scrollbar-track {
-  background: #0D1628;
+  background: #FCF9F3;
   border-radius: 9999px;
 }
 .custom-gold-scrollbar::-webkit-scrollbar-thumb {
-  background: #2E4A7A;
+  background: #C9B79C;
   border-radius: 9999px;
 }
 .custom-gold-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #F2552C;
+  background: #9A3F22;
 }
 .custom-gold-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: #2E4A7A #0D1628;
+  scrollbar-color: #C9B79C #FCF9F3;
 }
 
 /* Category Dropdown & Staggered Micro Animations */
@@ -191,3 +208,82 @@ body {
   animation: unionItemStagger 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+
+/* ------------------------------------------------------------------
+   Kilnhouse type system
+   Unlayered rules so they sit above Tailwind utilities on purpose:
+   headings drop the old condensed all-caps treatment for big grotesque
+   type, italics become Newsreader serif accents, and small uppercase
+   tracked labels (eyebrows, nav, buttons) set in Martian Mono.
+   ------------------------------------------------------------------ */
+.font-serif {
+  font-family: var(--font-display), ui-sans-serif, sans-serif;
+  text-transform: none;
+  letter-spacing: -0.025em;
+}
+
+h1.font-serif,
+h1 .font-serif,
+h2.font-serif {
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+
+.font-serif.italic,
+h1 .italic,
+h2 .italic,
+h3 .italic,
+.font-accent {
+  font-family: var(--font-accent), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+
+.uppercase:not(.font-serif)[class*="tracking-[0."],
+.font-label {
+  font-family: var(--font-label), ui-monospace, monospace;
+  letter-spacing: 0.04em;
+  font-weight: 500;
+}
+
+::selection {
+  background: var(--c-iron);
+  color: var(--c-paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--c-cobalt);
+  outline-offset: 3px;
+}
+
+/* Organic image masks (Kilnhouse "kh-mask"), border-radius only */
+.mask-pebble { border-radius: 58% 42% 46% 54% / 46% 52% 48% 54%; }
+.mask-vessel { border-radius: 42% 42% 30% 30% / 30% 30% 22% 22%; }
+.mask-arch   { border-radius: 999px 999px 28px 28px; }
+.mask-stone  { border-radius: 36% 64% 52% 48% / 58% 44% 56% 42%; }
+
+/* Pulsing ember dot used for "live" states */
+@keyframes emberPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(232, 121, 58, 0.55); }
+  50%      { box-shadow: 0 0 0 6px rgba(232, 121, 58, 0); }
+}
+.ember-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--c-ember);
+  animation: emberPulse 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ember-dot { animation: none; }
+  .btn-arrow { transition: none; }
+}
+
+/* Every hand-built action button follows the Kilnhouse pill shape */
+.btn-union {
+  border-radius: 9999px;
+}

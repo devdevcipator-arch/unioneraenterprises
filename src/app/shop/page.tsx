@@ -205,7 +205,7 @@ export default function ShopPage() {
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#070D1A] text-[#E6ECF5]">
+    <div className="min-h-screen flex flex-col bg-[#F6F0E6] text-[#1F1A16]">
       {/* Header with activePath set to shop */}
       <Header activePath="/shop" />
 
@@ -219,10 +219,10 @@ export default function ShopPage() {
         <div
           data-reveal
           className="text-center mb-10 sm:mb-12">
-            <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-[0.1em] text-[#FF8A5C]">
+            <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-[0.1em] text-[#1F1A16]">
               Our Collection
             </h1>
-            <div className="w-14 sm:w-16 h-[2.5px] bg-[#F2552C] mx-auto mt-3.5 shadow-[0_0_10px_rgba(242,85,44,0.5)]" />
+            <div className="w-14 sm:w-16 h-[2.5px] bg-[#9A3F22] mx-auto mt-3.5 shadow-[0_0_10px_rgba(154,63,34,0.5)]" />
           </div>
 
           {/* Filter Pills Enclosure & Search Bar Container (Categories on Left, Search Bar on Right) */}
@@ -244,8 +244,8 @@ export default function ShopPage() {
                       }}
                       className={`flex-shrink-0 whitespace-nowrap px-4 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-[13px] font-medium transition-all duration-200 cursor-pointer ${
                         isActive
-                          ? "border border-transparent bg-[#F2552C] text-[#0D1628] font-semibold shadow-[0_0_14px_rgba(242,85,44,0.35)]"
-                          : "border border-[#2E4A7A]/45 bg-[#101A2E]/70 text-[#E6ECF5] hover:border-[#F2552C] hover:text-[#FF8A5C]"
+                          ? "border border-transparent bg-[#9A3F22] text-[#FCF9F3] font-semibold shadow-[0_0_14px_rgba(154,63,34,0.35)]"
+                          : "border border-[#C9B79C]/45 bg-[#FCF9F3]/70 text-[#1F1A16] hover:border-[#9A3F22] hover:text-[#9A3F22]"
                       }`}
                     >
                       {category}
@@ -261,8 +261,8 @@ export default function ShopPage() {
                     onClick={() => setDropdownOpen(!dropdownOpen)}
                     className={`flex-shrink-0 whitespace-nowrap flex items-center gap-1.5 px-4 sm:px-5 py-1.5 sm:py-2 rounded-full text-xs sm:text-[13px] font-medium transition-all duration-200 cursor-pointer ${
                       isRemainingCategorySelected
-                        ? "border border-transparent bg-[#F2552C] text-[#0D1628] font-semibold shadow-[0_0_14px_rgba(242,85,44,0.35)]"
-                        : "border border-[#2E4A7A]/45 bg-[#101A2E]/70 text-[#E6ECF5] hover:border-[#F2552C] hover:text-[#FF8A5C]"
+                        ? "border border-transparent bg-[#9A3F22] text-[#FCF9F3] font-semibold shadow-[0_0_14px_rgba(154,63,34,0.35)]"
+                        : "border border-[#C9B79C]/45 bg-[#FCF9F3]/70 text-[#1F1A16] hover:border-[#9A3F22] hover:text-[#9A3F22]"
                     }`}
                   >
                     <span>
@@ -277,12 +277,12 @@ export default function ShopPage() {
 
                   {/* Dropdown Menu of Remaining Categories with Fluid Animation — anchored right so it never overflows the viewport; scrollable list with fully hidden scrollbar */}
                   {dropdownOpen && (
-                    <div className="animate-union-dropdown no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden absolute right-0 left-auto top-full mt-2.5 w-56 sm:w-60 max-w-[calc(100vw-3rem)] rounded-2xl border border-[#2E4A7A]/60 bg-[#0D1628] py-2 px-1.5 shadow-[0_20px_50px_rgba(0,0,0,0.95),0_0_20px_rgba(242,85,44,0.12)] z-50 backdrop-blur-md">
-                      <div className="px-3 py-1.5 flex items-center justify-between border-b border-[#2E4A7A]/25 mb-1">
-                        <span className="text-[10px] uppercase font-bold tracking-[0.2em] text-[#F2552C]">
+                    <div className="animate-union-dropdown no-scrollbar [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden absolute right-0 left-auto top-full mt-2.5 w-56 sm:w-60 max-w-[calc(100vw-3rem)] rounded-2xl border border-[#C9B79C]/60 bg-[#FCF9F3] py-2 px-1.5 shadow-[0_20px_50px_rgba(60,40,25,0.10),0_0_20px_rgba(154,63,34,0.12)] z-50 backdrop-blur-md">
+                      <div className="px-3 py-1.5 flex items-center justify-between border-b border-[#C9B79C]/25 mb-1">
+                        <span className="text-[10px] uppercase font-bold tracking-[0.2em] text-[#9A3F22]">
                           More Categories
                         </span>
-                        <span className="text-[9px] uppercase tracking-[0.1em] text-[#E6ECF5]/40 font-mono">
+                        <span className="text-[9px] uppercase tracking-[0.1em] text-[#1F1A16]/40 font-mono">
                           {remainingCategories.length} Items
                         </span>
                       </div>
@@ -300,13 +300,13 @@ export default function ShopPage() {
                               }}
                               className={`animate-union-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs sm:text-[13px] text-left transition-all duration-200 cursor-pointer ${
                                 isSelected
-                                  ? "text-[#FF8A5C] bg-[#162440] font-semibold border border-[#F2552C]/40 shadow-[0_0_12px_rgba(242,85,44,0.2)]"
-                                  : "text-[#E6ECF5]/85 hover:text-[#FF8A5C] hover:bg-[#132038] hover:translate-x-1"
+                                  ? "text-[#9A3F22] bg-[#EADFCC] font-semibold border border-[#9A3F22]/40 shadow-[0_0_12px_rgba(154,63,34,0.2)]"
+                                  : "text-[#1F1A16]/85 hover:text-[#9A3F22] hover:bg-[#EADFCC] hover:translate-x-1"
                               }`}
                             >
                               <span className="tracking-wide">{category}</span>
                               {isSelected && (
-                                <Check className="w-3.5 h-3.5 text-[#F2552C]" />
+                                <Check className="w-3.5 h-3.5 text-[#9A3F22]" />
                               )}
                             </button>
                           );
@@ -319,20 +319,20 @@ export default function ShopPage() {
 
             {/* Matching Search Capsule (Right side on wide screens, centered on its own row below the categories on tablets/mobile) */}
             <div className="w-full lg:flex-1 flex justify-start md:justify-center lg:justify-end min-w-0">
-              <div className="relative flex items-center rounded-full border border-[#2E4A7A]/55 bg-[#0D1628] px-4 sm:px-5 py-2 sm:py-2.5 shadow-[0_4px_25px_rgba(0,0,0,0.7)] w-full max-w-full md:min-w-[240px] md:max-w-sm">
-                <Search className="w-4 h-4 text-[#F2552C] flex-shrink-0 mr-2.5" />
+              <div className="relative flex items-center rounded-full border border-[#C9B79C]/55 bg-[#FCF9F3] px-4 sm:px-5 py-2 sm:py-2.5 shadow-[0_4px_25px_rgba(60,40,25,0.10)] w-full max-w-full md:min-w-[240px] md:max-w-sm">
+                <Search className="w-4 h-4 text-[#9A3F22] flex-shrink-0 mr-2.5" />
                 <input
                   type="text"
                   placeholder="Search collection..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full min-w-0 bg-transparent text-xs sm:text-[13px] text-[#E6ECF5] placeholder-[#E6ECF5]/40 focus:outline-none"
+                  className="w-full min-w-0 bg-transparent text-xs sm:text-[13px] text-[#1F1A16] placeholder-[#1F1A16]/40 focus:outline-none"
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     onClick={() => setSearchQuery("")}
-                    className="text-[#E6ECF5]/50 hover:text-[#FF8A5C] text-xs px-1 cursor-pointer"
+                    className="text-[#1F1A16]/50 hover:text-[#9A3F22] text-xs px-1 cursor-pointer"
                   >
                     ×
                   </button>
@@ -349,20 +349,20 @@ export default function ShopPage() {
               {[0, 1, 2, 3, 4, 5].map((i) => (
                 <div
                   key={i}
-                  className="animate-pulse border border-[#2E4A7A]/25 bg-[#0D1628] overflow-hidden"
+                  className="animate-pulse border border-[#C9B79C]/25 bg-[#FCF9F3] overflow-hidden"
                 >
-                  <div className="aspect-[4/5] sm:aspect-square md:aspect-[3/4] lg:aspect-[4/5] md:max-h-[420px] lg:max-h-[380px] w-full bg-[#162440]/80" />
+                  <div className="aspect-[4/5] sm:aspect-square md:aspect-[3/4] lg:aspect-[4/5] md:max-h-[420px] lg:max-h-[380px] w-full bg-[#EADFCC]/80" />
                   <div className="p-6 lg:p-5 flex flex-col items-center gap-4">
-                    <div className="h-4 w-3/4 rounded bg-[#1F2F4F]" />
-                    <div className="h-3 w-full rounded bg-[#162440]" />
-                    <div className="h-3 w-5/6 rounded bg-[#162440]" />
-                    <div className="h-10 w-full rounded mt-2 bg-[#1F2F4F]/70" />
+                    <div className="h-4 w-3/4 rounded bg-[#DDD0B9]" />
+                    <div className="h-3 w-full rounded bg-[#EADFCC]" />
+                    <div className="h-3 w-5/6 rounded bg-[#EADFCC]" />
+                    <div className="h-10 w-full rounded mt-2 bg-[#DDD0B9]/70" />
                   </div>
                 </div>
               ))}
             </div>
           ) : filteredProducts.length === 0 ? (
-            <div className="text-center py-20 text-[#E6ECF5]/60 text-sm">
+            <div className="text-center py-20 text-[#1F1A16]/60 text-sm">
               No products found in this category. Try adjusting your search.
             </div>
           ) : (
@@ -371,10 +371,10 @@ export default function ShopPage() {
                 <div
                   key={product.id}
                   data-reveal
-                  className="group flex flex-col justify-between border border-[#2E4A7A]/35 bg-[#0D1628] overflow-hidden transition-all duration-300 hover:border-[#F2552C]/80 hover:shadow-[0_12px_35px_rgba(0,0,0,0.85)]"
+                  className="group flex flex-col justify-between rounded-[22px] border border-[#C9B79C]/60 bg-[#FCF9F3] overflow-hidden transition-all duration-300 hover:border-[#9A3F22]/80 hover:shadow-[0_12px_35px_rgba(60,40,25,0.10)]"
                 >
                   {/* Image Container with Badges */}
-                  <div className="relative aspect-[4/5] sm:aspect-square md:aspect-[3/4] lg:aspect-[4/5] md:max-h-[420px] lg:max-h-[380px] w-full overflow-hidden bg-[#0A1222]">
+                  <div className="relative aspect-[4/5] sm:aspect-square md:aspect-[3/4] lg:aspect-[4/5] md:max-h-[420px] lg:max-h-[380px] w-full overflow-hidden bg-[#EADFCC]">
                     {product.image ? (
                       <Image
                         src={product.image}
@@ -392,23 +392,23 @@ export default function ShopPage() {
                     {/* Top-Left Badge */}
                     {product.badge && (
                       <div className="absolute top-4 left-4 z-10">
-                        <span className="px-3 py-1 bg-[#F2552C] text-[#0D1628] text-[10px] font-bold uppercase tracking-[0.2em] shadow-md">
+                        <span className="px-3 py-1 bg-[#9A3F22] text-[#FCF9F3] text-[10px] font-bold uppercase tracking-[0.2em] shadow-md">
                           {product.badge}
                         </span>
                       </div>
                     )}
 
                     {/* Dark gradient shadow */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0D1628] via-transparent to-transparent opacity-60" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#FCF9F3] via-transparent to-transparent opacity-60" />
                   </div>
 
                   {/* Product Details & Action */}
                   <div className="p-6 lg:p-5 flex flex-col items-center text-center flex-1 justify-between">
                     <div>
-                      <h3 className="font-serif text-base sm:text-lg font-bold uppercase tracking-[0.12em] text-[#FF8A5C] group-hover:text-[#FFB08F] transition-colors">
+                      <h3 className="font-serif text-base sm:text-lg font-bold uppercase tracking-[0.12em] text-[#1F1A16] group-hover:text-[#9A3F22] transition-colors">
                         {product.name}
                       </h3>
-                      <p className="mt-2 text-xs sm:text-[13px] text-[#E6ECF5]/70 font-light italic leading-relaxed">
+                      <p className="mt-2 text-xs sm:text-[13px] text-[#1F1A16]/70 font-light italic leading-relaxed">
                         {product.description}
                       </p>
                     </div>
@@ -419,7 +419,7 @@ export default function ShopPage() {
                         href={getWhatsAppLink(product)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="btn-union w-full py-3.5 bg-gradient-to-r from-[#F2552C] to-[#FF8A5C] text-[#132038] font-bold text-xs uppercase tracking-[0.22em] shadow-[0_6px_20px_rgba(242,85,44,0.3)] hover:brightness-105 flex items-center justify-center gap-2"
+                        className="btn-union w-full py-3.5 bg-gradient-to-r from-[#9A3F22] to-[#9A3F22] text-[#FCF9F3] font-bold text-xs uppercase tracking-[0.22em] shadow-[0_6px_20px_rgba(154,63,34,0.3)] hover:brightness-105 flex items-center justify-center gap-2"
                       >
                         <span>Shop</span>
                         <svg
@@ -440,7 +440,7 @@ export default function ShopPage() {
           {/* Bulk Orders & B2B Partnerships Banner */}
           <div
             data-reveal
-            className="relative overflow-hidden rounded-2xl md:rounded-[22px] border border-[#2E4A7A]/35 bg-[#08101E] px-6 py-10 sm:px-10 sm:py-12 md:px-12 md:py-14 lg:px-14 lg:py-14 mt-16 sm:mt-24 shadow-[0_20px_50px_rgba(0,0,0,0.85)]"
+            className="relative overflow-hidden rounded-2xl md:rounded-[22px] border border-[#C9B79C]/35 bg-[#F6F0E6] px-6 py-10 sm:px-10 sm:py-12 md:px-12 md:py-14 lg:px-14 lg:py-14 mt-16 sm:mt-24 shadow-[0_20px_50px_rgba(60,40,25,0.10)]"
           >
             {/* Background Image & Gradient */}
             <div className="absolute inset-0 z-0">
@@ -452,20 +452,20 @@ export default function ShopPage() {
                 sizes="100vw"
                 className="object-cover object-center select-none"
               />
-              <div className="absolute inset-0 bg-black/60 backdrop-blur-[0.5px]" />
-              <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/80" />
+              <div className="absolute inset-0 bg-[#F6F0E6]/70 backdrop-blur-[0.5px]" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#F6F0E6]/95 via-[#F6F0E6]/75 to-[#F6F0E6]/60" />
             </div>
 
             {/* Banner Content Grid */}
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
               {/* Left Column: Headline, Copy & WhatsApp CTA */}
               <div className="lg:col-span-8 flex flex-col items-start text-left">
-                <h2 className="font-serif text-2xl sm:text-3xl lg:text-[34px] xl:text-[38px] font-normal uppercase tracking-[0.08em] sm:tracking-[0.1em] text-[#F46A3D] leading-tight sm:leading-snug">
+                <h2 className="font-serif text-2xl sm:text-3xl lg:text-[34px] xl:text-[38px] font-normal uppercase tracking-[0.08em] sm:tracking-[0.1em] text-[#1F1A16] leading-tight sm:leading-snug">
                   Bulk Orders & B2B <br />
                   Partnerships
                 </h2>
 
-                <p className="max-w-xl text-xs sm:text-[13px] md:text-sm text-[#9EAAC0] leading-relaxed font-light mt-3 sm:mt-4">
+                <p className="max-w-xl text-xs sm:text-[13px] md:text-sm text-[#5A5048] leading-relaxed font-light mt-3 sm:mt-4">
                   Kitting out a league, launching an activewear label or stocking
                   your store? We offer wholesale pricing, free mockups and full
                   private-label branding.
@@ -491,27 +491,27 @@ export default function ShopPage() {
               </div>
 
               {/* Right Column: Statistics with Vertical Gold Accent Bar */}
-              <div className="lg:col-span-4 flex items-center lg:justify-end pt-6 lg:pt-0 border-t border-[#2E4A7A]/30 lg:border-t-0">
+              <div className="lg:col-span-4 flex items-center lg:justify-end pt-6 lg:pt-0 border-t border-[#C9B79C]/30 lg:border-t-0">
                 <div className="flex items-center gap-5 sm:gap-6">
                   {/* Slender Vertical Gold Divider Line */}
-                  <div className="w-[1.5px] h-[105px] sm:h-[120px] bg-gradient-to-b from-[#F2552C]/30 via-[#F2552C] to-[#F2552C]/30 flex-shrink-0" />
+                  <div className="w-[1.5px] h-[105px] sm:h-[120px] bg-gradient-to-b from-[#9A3F22]/30 via-[#9A3F22] to-[#9A3F22]/30 flex-shrink-0" />
 
                   {/* Two Left-Aligned Stats */}
                   <div className="flex flex-col justify-between py-0.5 space-y-5 sm:space-y-6 text-left">
                     <div>
-                      <div className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-normal text-[#F46A3D] leading-none">
+                      <div className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-normal text-[#9A3F22] leading-none">
                         25+
                       </div>
-                      <div className="text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#8390A8] font-medium mt-1.5">
+                      <div className="text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#5A5048] font-medium mt-1.5">
                         Pieces MOQ
                       </div>
                     </div>
 
                     <div>
-                      <div className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-normal text-[#F46A3D] leading-none">
+                      <div className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-normal text-[#9A3F22] leading-none">
                         6
                       </div>
-                      <div className="text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#8390A8] font-medium mt-1.5">
+                      <div className="text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#5A5048] font-medium mt-1.5">
                         Decoration Methods
                       </div>
                     </div>

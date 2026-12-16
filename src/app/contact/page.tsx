@@ -37,7 +37,7 @@ export default function ContactPage() {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#070D1A] text-[#E6ECF5]">
+    <div className="min-h-screen flex flex-col bg-[#F6F0E6] text-[#1F1A16]">
       {/* Header with activePath set to /contact */}
       <Header activePath="/contact" />
 
@@ -50,11 +50,11 @@ export default function ContactPage() {
         <div
           data-reveal
           className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-            <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal uppercase tracking-[0.25em] text-[#F46A3D]">
+            <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal uppercase tracking-[0.25em] text-[#1F1A16]">
               Contact Us
             </h1>
-            <div className="w-14 sm:w-16 h-[3px] bg-[#F2552C] mx-auto mt-4 mb-6 shadow-[0_0_12px_rgba(242,85,44,0.5)]" />
-            <p className="text-xs sm:text-sm lg:text-[15px] text-[#9EAAC0] leading-relaxed font-light">
+            <div className="w-14 sm:w-16 h-[3px] bg-[#9A3F22] mx-auto mt-4 mb-6 shadow-[0_0_12px_rgba(154,63,34,0.5)]" />
+            <p className="text-xs sm:text-sm lg:text-[15px] text-[#5A5048] leading-relaxed font-light">
               Whether you need team uniforms, a private-label activewear line or a wholesale
               quotation, send us your requirements and our team will get back to you fast.
             </p>
@@ -63,7 +63,7 @@ export default function ContactPage() {
           {/* Main 2-Column Luxury Contact Card Container */}
           <div
             data-reveal
-            className="max-w-6xl mx-auto overflow-hidden rounded-2xl md:rounded-[24px] border border-[#2E4A7A]/35 bg-[#0D1628] shadow-[0_25px_60px_rgba(0,0,0,0.95)]"
+            className="max-w-6xl mx-auto overflow-hidden rounded-2xl md:rounded-[24px] border border-[#C9B79C]/35 bg-[#FCF9F3] shadow-[0_25px_60px_rgba(60,40,25,0.10)]"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
               {/* Left Column: Workshop Atmosphere & Contact Information (5.5 or 6 Cols) */}
@@ -79,20 +79,20 @@ export default function ContactPage() {
                     className="object-cover object-center select-none"
                   />
                   {/* Dark moody overlays */}
-                  <div className="absolute inset-0 bg-[#070D1A]/80 backdrop-blur-[0.5px]" />
-                  <div className="absolute inset-0 bg-gradient-to-r from-[#070D1A] via-[#070D1A]/85 to-[#070D1A]/60" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#070D1A] via-transparent to-[#070D1A]/50" />
+                  <div className="absolute inset-0 bg-[#F6F0E6]/80 backdrop-blur-[0.5px]" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-[#F6F0E6] via-[#F6F0E6]/85 to-[#F6F0E6]/60" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#F6F0E6] via-transparent to-[#F6F0E6]/50" />
                 </div>
 
                 {/* Left Column Content */}
                 <div className="relative z-10 space-y-7 sm:space-y-8">
                   {/* Section Title */}
                   <div>
-                    <h2 className="font-serif text-2xl sm:text-3xl font-normal uppercase tracking-[0.08em] text-[#F46A3D] leading-snug">
+                    <h2 className="font-serif text-2xl sm:text-3xl font-normal uppercase tracking-[0.08em] text-[#1F1A16] leading-snug">
                       Manufacturing & <br />
                       Partnerships
                     </h2>
-                    <p className="mt-3.5 text-xs sm:text-[13px] text-[#9EAAC0] leading-relaxed font-light max-w-md">
+                    <p className="mt-3.5 text-xs sm:text-[13px] text-[#5A5048] leading-relaxed font-light max-w-md">
                       From a single team kit to full private-label collections, {BRAND.shortName} handles
                       design, sampling, decoration and bulk production for clubs, brands and
                       wholesalers worldwide.
@@ -103,14 +103,14 @@ export default function ContactPage() {
                   <div className="space-y-5 pt-2">
                     {/* Headquarters */}
                     <div className="flex items-start gap-3.5">
-                      <div className="mt-0.5 text-[#F46A3D] flex-shrink-0">
-                        <MapPin className="w-4 h-4 text-[#F2552C]" />
+                      <div className="mt-0.5 text-[#9A3F22] flex-shrink-0">
+                        <MapPin className="w-4 h-4 text-[#9A3F22]" />
                       </div>
                       <div>
-                        <span className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-[#F46A3D]">
+                        <span className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-[#9A3F22]">
                           Headquarters
                         </span>
-                        <span className="text-xs sm:text-[13px] text-[#9EAAC0] font-light">
+                        <span className="text-xs sm:text-[13px] text-[#5A5048] font-light">
                           {BRAND.address}
                         </span>
                       </div>
@@ -118,16 +118,16 @@ export default function ContactPage() {
 
                     {/* Direct Line */}
                     <div className="flex items-start gap-3.5">
-                      <div className="mt-0.5 text-[#F46A3D] flex-shrink-0">
-                        <Phone className="w-4 h-4 text-[#F2552C]" />
+                      <div className="mt-0.5 text-[#9A3F22] flex-shrink-0">
+                        <Phone className="w-4 h-4 text-[#9A3F22]" />
                       </div>
                       <div>
-                        <span className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-[#F46A3D]">
+                        <span className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-[#9A3F22]">
                           Direct Line
                         </span>
                         <a
                           href={BRAND.phoneHref}
-                          className="text-xs sm:text-[13px] text-[#9EAAC0] font-light hover:text-[#F46A3D] transition-colors"
+                          className="text-xs sm:text-[13px] text-[#5A5048] font-light hover:text-[#9A3F22] transition-colors"
                         >
                           {BRAND.phoneDisplay}
                         </a>
@@ -136,16 +136,16 @@ export default function ContactPage() {
 
                     {/* Email */}
                     <div className="flex items-start gap-3.5">
-                      <div className="mt-0.5 text-[#F46A3D] flex-shrink-0">
-                        <Mail className="w-4 h-4 text-[#F2552C]" />
+                      <div className="mt-0.5 text-[#9A3F22] flex-shrink-0">
+                        <Mail className="w-4 h-4 text-[#9A3F22]" />
                       </div>
                       <div>
-                        <span className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-[#F46A3D]">
+                        <span className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-[#9A3F22]">
                           Email
                         </span>
                         <a
                           href={`mailto:${BRAND.email}`}
-                          className="text-xs sm:text-[13px] text-[#9EAAC0] font-light hover:text-[#F46A3D] transition-colors"
+                          className="text-xs sm:text-[13px] text-[#5A5048] font-light hover:text-[#9A3F22] transition-colors"
                         >
                           {BRAND.email}
                         </a>
@@ -175,14 +175,14 @@ export default function ContactPage() {
               </div>
 
               {/* Right Column: Contact Message Form (6 Cols) */}
-              <div className="lg:col-span-6 bg-[#0D1628] p-8 sm:p-10 lg:p-12 border-t lg:border-t-0 lg:border-l border-[#2E4A7A]/25 flex flex-col justify-center">
+              <div className="lg:col-span-6 bg-[#FCF9F3] p-8 sm:p-10 lg:p-12 border-t lg:border-t-0 lg:border-l border-[#C9B79C]/25 flex flex-col justify-center">
                 {submitted ? (
                   <div className="text-center py-12 px-4 space-y-4">
-                    <CheckCircle2 className="w-12 h-12 text-[#F46A3D] mx-auto animate-bounce" />
-                    <h3 className="font-serif text-xl sm:text-2xl font-normal text-[#F46A3D] uppercase tracking-wider">
+                    <CheckCircle2 className="w-12 h-12 text-[#9A3F22] mx-auto animate-bounce" />
+                    <h3 className="font-serif text-xl sm:text-2xl font-normal text-[#1F1A16] uppercase tracking-wider">
                       Message Transmitted
                     </h3>
-                    <p className="text-xs sm:text-sm text-[#9EAAC0] max-w-md mx-auto leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#5A5048] max-w-md mx-auto leading-relaxed">
                       Thank you. Your inquiry has been received by our team. We will review
                       your specifications and reach out promptly.
                     </p>
@@ -192,7 +192,7 @@ export default function ContactPage() {
                         setSubmitted(false);
                         setFormData({ fullName: "", email: "", subject: "", message: "" });
                       }}
-                      className="mt-4 px-6 py-2.5 border border-[#2E4A7A] text-[#F46A3D] text-xs uppercase tracking-[0.2em] rounded hover:border-[#F46A3D] hover:text-[#FF8A5C] transition-colors"
+                      className="mt-4 px-6 py-2.5 border border-[#C9B79C] text-[#9A3F22] text-xs uppercase tracking-[0.2em] rounded hover:border-[#9A3F22] hover:text-[#9A3F22] transition-colors"
                     >
                       Send Another Message
                     </button>
@@ -204,7 +204,7 @@ export default function ContactPage() {
                       <div>
                         <label
                           htmlFor="fullName"
-                          className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-[#F46A3D] mb-2"
+                          className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-[#9A3F22] mb-2"
                         >
                           Full Name
                         </label>
@@ -215,14 +215,14 @@ export default function ContactPage() {
                           value={formData.fullName}
                           onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
                           placeholder="Your name"
-                          className="w-full rounded-md bg-[#08101E] border border-[#1F2F4F] focus:border-[#F2552C] px-4 py-3.5 text-xs sm:text-[13px] text-[#E6ECF5] placeholder-[#E6ECF5]/30 outline-none transition-colors"
+                          className="w-full rounded-md bg-[#F6F0E6] border border-[#DDD0B9] focus:border-[#9A3F22] px-4 py-3.5 text-xs sm:text-[13px] text-[#1F1A16] placeholder-[#1F1A16]/30 outline-none transition-colors"
                         />
                       </div>
 
                       <div>
                         <label
                           htmlFor="email"
-                          className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-[#F46A3D] mb-2"
+                          className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-[#9A3F22] mb-2"
                         >
                           Email Address
                         </label>
@@ -233,7 +233,7 @@ export default function ContactPage() {
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                           placeholder="you@company.com"
-                          className="w-full rounded-md bg-[#08101E] border border-[#1F2F4F] focus:border-[#F2552C] px-4 py-3.5 text-xs sm:text-[13px] text-[#E6ECF5] placeholder-[#E6ECF5]/30 outline-none transition-colors"
+                          className="w-full rounded-md bg-[#F6F0E6] border border-[#DDD0B9] focus:border-[#9A3F22] px-4 py-3.5 text-xs sm:text-[13px] text-[#1F1A16] placeholder-[#1F1A16]/30 outline-none transition-colors"
                         />
                       </div>
                     </div>
@@ -242,7 +242,7 @@ export default function ContactPage() {
                     <div>
                       <label
                         htmlFor="subject"
-                        className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-[#F46A3D] mb-2"
+                        className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-[#9A3F22] mb-2"
                       >
                         Subject
                       </label>
@@ -252,7 +252,7 @@ export default function ContactPage() {
                         value={formData.subject}
                         onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                         placeholder="Team uniform quote"
-                        className="w-full rounded-md bg-[#08101E] border border-[#1F2F4F] focus:border-[#F2552C] px-4 py-3.5 text-xs sm:text-[13px] text-[#E6ECF5] placeholder-[#E6ECF5]/30 outline-none transition-colors"
+                        className="w-full rounded-md bg-[#F6F0E6] border border-[#DDD0B9] focus:border-[#9A3F22] px-4 py-3.5 text-xs sm:text-[13px] text-[#1F1A16] placeholder-[#1F1A16]/30 outline-none transition-colors"
                       />
                     </div>
 
@@ -260,7 +260,7 @@ export default function ContactPage() {
                     <div>
                       <label
                         htmlFor="message"
-                        className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-[#F46A3D] mb-2"
+                        className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-[#9A3F22] mb-2"
                       >
                         Your Message
                       </label>
@@ -271,7 +271,7 @@ export default function ContactPage() {
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                         placeholder="Describe your requirement in detail..."
-                        className="w-full rounded-md bg-[#08101E] border border-[#1F2F4F] focus:border-[#F2552C] px-4 py-3.5 text-xs sm:text-[13px] text-[#E6ECF5] placeholder-[#E6ECF5]/30 outline-none transition-colors resize-none leading-relaxed"
+                        className="w-full rounded-md bg-[#F6F0E6] border border-[#DDD0B9] focus:border-[#9A3F22] px-4 py-3.5 text-xs sm:text-[13px] text-[#1F1A16] placeholder-[#1F1A16]/30 outline-none transition-colors resize-none leading-relaxed"
                       />
                     </div>
 
@@ -279,7 +279,7 @@ export default function ContactPage() {
                     <div className="pt-2">
                       <button
                         type="submit"
-                        className="btn-union w-full py-4 rounded-md bg-gradient-to-r from-[#F2552C] via-[#FF7046] to-[#FF8A5C] text-[#0D1628] font-bold text-xs sm:text-[13px] uppercase tracking-[0.22em] shadow-[0_8px_25px_rgba(242,85,44,0.3)] hover:brightness-105 transition-all cursor-pointer"
+                        className="btn-union w-full py-4 rounded-md bg-gradient-to-r from-[#9A3F22] via-[#8A3820] to-[#9A3F22] text-[#FCF9F3] font-bold text-xs sm:text-[13px] uppercase tracking-[0.22em] shadow-[0_8px_25px_rgba(154,63,34,0.3)] hover:brightness-105 transition-all cursor-pointer"
                       >
                         Send Message
                       </button>
@@ -296,12 +296,12 @@ export default function ContactPage() {
               <div
                 key={stat.label}
                 data-reveal
-                className="border border-[#2E4A7A]/30 bg-[#0D1628] p-6 sm:p-8 text-center rounded-xl transition-all duration-300 hover:border-[#F2552C]/60 hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(0,0,0,0.7)]"
+                className="border border-[#C9B79C]/30 bg-[#FCF9F3] p-6 sm:p-8 text-center rounded-xl transition-all duration-300 hover:border-[#9A3F22]/60 hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(60,40,25,0.10)]"
               >
-                <div className="font-serif text-2xl sm:text-3xl lg:text-[34px] font-normal text-[#F46A3D] mb-1.5 leading-none">
+                <div className="font-serif text-2xl sm:text-3xl lg:text-[34px] font-normal text-[#9A3F22] mb-1.5 leading-none">
                   {stat.value}
                 </div>
-                <div className="text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#8390A8] font-medium">
+                <div className="text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#5A5048] font-medium">
                   {stat.label}
                 </div>
               </div>

@@ -30,17 +30,17 @@ export default async function AdminPage() {
 
   if (!user) {
     return (
-      <div className="flex min-h-[100dvh] flex-col items-center justify-center gap-5 bg-[#070D1A] px-6 text-center text-[#E6ECF5]">
-        <h1 className="font-serif text-xl uppercase tracking-[0.22em] text-[#F46A3D]">
+      <div className="flex min-h-[100dvh] flex-col items-center justify-center gap-5 bg-[#F6F0E6] px-6 text-center text-[#1F1A16]">
+        <h1 className="font-serif text-xl uppercase tracking-[0.22em] text-[#1F1A16]">
           Portal Access Required
         </h1>
-        <p className="max-w-sm text-xs font-light leading-relaxed text-[#9EAAC0]">
+        <p className="max-w-sm text-xs font-light leading-relaxed text-[#5A5048]">
           Your session has expired or you are not signed in. Please authenticate to manage the
           product catalogue.
         </p>
         <Link
           href="/login?next=/admin"
-          className="rounded bg-gradient-to-r from-[#F2552C] via-[#FF7046] to-[#F2552C] px-6 py-3 font-serif text-[11px] font-bold uppercase tracking-[0.2em] text-[#0D1628] shadow-[0_8px_25px_rgba(242,85,44,0.3)] transition-all hover:brightness-105"
+          className="rounded bg-gradient-to-r from-[#9A3F22] via-[#8A3820] to-[#9A3F22] px-6 py-3 font-serif text-[11px] font-bold uppercase tracking-[0.2em] text-[#FCF9F3] shadow-[0_8px_25px_rgba(154,63,34,0.3)] transition-all hover:brightness-105"
         >
           Sign In
         </Link>
@@ -49,7 +49,7 @@ export default async function AdminPage() {
   }
 
   return (
-    <div className="flex min-h-[100dvh] bg-[#070D1A] text-[#E6ECF5]">
+    <div className="flex min-h-[100dvh] bg-[#F6F0E6] text-[#1F1A16]">
       <AdminSidebar />
       <AdminProductManagement />
     </div>

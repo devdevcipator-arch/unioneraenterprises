@@ -61,15 +61,15 @@ export default function AuthGuard({
     // Render the luxury dark shell while the session is being verified —
     // private dashboard content is never shown to unauthenticated visitors.
     return (
-      <div className="relative min-h-screen w-full flex flex-col items-center justify-center bg-[#070D1A] text-[#E6ECF5]">
+      <div className="relative min-h-screen w-full flex flex-col items-center justify-center bg-[#F6F0E6] text-[#1F1A16]">
         <BrandCrest
           size={44}
-          className="w-11 h-11 object-contain drop-shadow-[0_0_12px_rgba(244,106,61,0.35)] select-none"
+          className="w-11 h-11 object-contain drop-shadow-[0_0_12px_rgba(154,63,34,0.35)] select-none"
         />
-        <p className="mt-5 text-[10px] font-medium uppercase tracking-[0.28em] text-[#F46A3D]/90">
+        <p className="mt-5 text-[10px] font-medium uppercase tracking-[0.28em] text-[#9A3F22]/90">
           Verifying Portal Access
         </p>
-        <Loader2 className="mt-4 w-5 h-5 animate-spin text-[#F2552C]" />
+        <Loader2 className="mt-4 w-5 h-5 animate-spin text-[#9A3F22]" />
       </div>
     );
   }

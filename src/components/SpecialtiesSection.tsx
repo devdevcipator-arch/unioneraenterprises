@@ -8,25 +8,25 @@ export default function SpecialtiesSection() {
   const mainSpecialties = [
     {
       id: "team-uniforms",
-      title: "TEAM UNIFORMS",
+      title: "Team uniforms",
       image: "/images/placeholders/team-uniforms.svg",
       href: "/shop?category=Team%20Uniforms",
     },
     {
       id: "activewear",
-      title: "ACTIVEWEAR",
+      title: "Activewear",
       image: "/images/placeholders/activewear.svg",
       href: "/shop?category=Activewear",
     },
     {
       id: "streetwear",
-      title: "STREETWEAR",
+      title: "Streetwear",
       image: "/images/placeholders/streetwear.svg",
       href: "/shop?category=Streetwear",
     },
     {
       id: "gloves",
-      title: "SPORTS GLOVES",
+      title: "Sports gloves",
       image: "/images/placeholders/sports-gloves.svg",
       href: "/shop?category=Sports%20Gloves",
     },
@@ -35,19 +35,19 @@ export default function SpecialtiesSection() {
   const supportingSpecialties = [
     {
       id: "sublimation",
-      title: "SUBLIMATION",
+      title: "Sublimation",
       subtitle: "Full-colour, fade-proof prints",
       href: "/contact?inquiry=sublimation",
     },
     {
       id: "screen-printing",
-      title: "SCREEN PRINTING",
+      title: "Screen printing",
       subtitle: "Bold, durable bulk branding",
       href: "/contact?inquiry=screen-printing",
     },
     {
       id: "embroidery",
-      title: "EMBROIDERY",
+      title: "Embroidery",
       subtitle: "Logos, crests & chenille patches",
       href: "/contact?inquiry=embroidery",
     },
@@ -59,7 +59,7 @@ export default function SpecialtiesSection() {
     },
     {
       id: "private-label",
-      title: "PRIVATE LABEL",
+      title: "Private label",
       subtitle: "Your tags, packaging & branding",
       href: "/contact?inquiry=private-label",
     },
@@ -69,10 +69,10 @@ export default function SpecialtiesSection() {
     <div className="w-full px-6 sm:px-8 md:px-[48px] py-16 sm:py-20 lg:py-24">
       {/* Section Header */}
       <div className="space-y-1 sm:space-y-1.5 mb-8 sm:mb-12">
-        <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold uppercase tracking-[0.06em] text-[#FF8A5C]">
+        <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold uppercase tracking-[0.06em] text-[#1F1A16]">
           What We Make
         </h2>
-        <p className="text-[10px] sm:text-xs uppercase tracking-[0.25em] text-[#F2552C]/85 font-medium">
+        <p className="text-[10px] sm:text-xs uppercase tracking-[0.25em] text-[#9A3F22]/85 font-medium">
           Custom apparel & decoration for clubs and brands
         </p>
       </div>
@@ -84,7 +84,7 @@ export default function SpecialtiesSection() {
             key={item.id}
             href={item.href}
             data-reveal
-            className="group relative aspect-[4/5] sm:aspect-square lg:aspect-[4/5] overflow-hidden border border-[#2E4A7A]/35 bg-[#0D1628] transition-all duration-300 hover:border-[#F2552C]/80 hover:shadow-[0_10px_30px_rgba(0,0,0,0.8)]"
+            className="group relative mask-arch aspect-[4/5] sm:aspect-square lg:aspect-[4/5] overflow-hidden border border-[#C9B79C]/35 bg-[#FCF9F3] transition-all duration-300 hover:border-[#9A3F22]/80 hover:shadow-[0_10px_30px_rgba(60,40,25,0.10)]"
           >
             {/* Background Image */}
             <Image
@@ -96,14 +96,14 @@ export default function SpecialtiesSection() {
             />
 
             {/* Dark Bottom Gradient for Typography Clarity */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#070D1A]/95 via-[#070D1A]/40 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#F6F0E6]/95 via-[#F6F0E6]/40 to-transparent" />
 
             {/* Subtle Gold Hover Sheen */}
-            <div className="absolute inset-0 opacity-0 group-hover:opacity-100 bg-[#F2552C]/5 transition-opacity duration-300 pointer-events-none" />
+            <div className="absolute inset-0 opacity-0 group-hover:opacity-100 bg-[#9A3F22]/5 transition-opacity duration-300 pointer-events-none" />
 
             {/* Overlay Title at Bottom */}
             <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-6">
-              <span className="font-serif text-base sm:text-lg lg:text-xl font-bold tracking-[0.1em] uppercase text-[#FF8A5C] group-hover:text-[#FFB08F] transition-colors drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
+              <span className="font-serif text-base sm:text-lg lg:text-xl font-bold tracking-[0.1em] uppercase text-[#1F1A16] group-hover:text-[#9A3F22] transition-colors drop-shadow-[0_2px_8px_rgba(60,40,25,0.10)]">
                 {item.title}
               </span>
             </div>
@@ -118,19 +118,19 @@ export default function SpecialtiesSection() {
             key={item.id}
             href={item.href}
             data-reveal
-            className="group flex flex-col justify-between p-5 sm:p-6 border border-[#1F2F4F] bg-[#0D1628] transition-all duration-300 hover:border-[#2E4A7A] hover:bg-[#132038] hover:shadow-[0_8px_20px_rgba(0,0,0,0.6)] min-h-[140px] sm:min-h-[155px]"
+            className="group flex flex-col justify-between rounded-[22px] p-5 sm:p-6 border border-[#DDD0B9] bg-[#FCF9F3] transition-all duration-300 hover:border-[#C9B79C] hover:bg-[#EADFCC] hover:shadow-[0_8px_20px_rgba(60,40,25,0.10)] min-h-[140px] sm:min-h-[155px]"
           >
             <div>
-              <h3 className="font-serif text-sm sm:text-base font-semibold uppercase tracking-[0.14em] text-[#FF8A5C] group-hover:text-[#FFB08F] transition-colors">
+              <h3 className="font-serif text-sm sm:text-base font-semibold uppercase tracking-[0.14em] text-[#1F1A16] group-hover:text-[#9A3F22] transition-colors">
                 {item.title}
               </h3>
-              <p className="text-xs text-[#E6ECF5]/65 font-light mt-1.5 transition-colors group-hover:text-[#E6ECF5]/85">
+              <p className="text-xs text-[#1F1A16]/65 font-light mt-1.5 transition-colors group-hover:text-[#1F1A16]/85">
                 {item.subtitle}
               </p>
             </div>
 
             <div className="pt-4 flex items-center">
-              <ArrowRight className="w-4 h-4 text-[#F2552C] transition-transform duration-300 group-hover:translate-x-2 group-hover:text-[#FF8A5C]" />
+              <ArrowRight className="w-4 h-4 text-[#9A3F22] transition-transform duration-300 group-hover:translate-x-2 group-hover:text-[#9A3F22]" />
             </div>
           </Link>
         ))}

@@ -10,6 +10,10 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   children: React.ReactNode;
 }
 
+/**
+ * Kilnhouse-style pill button: mono label, solid iron-oxide primary,
+ * ghost outline secondary, and a trailing arrow that nudges on hover.
+ */
 export default function Button({
   href,
   variant = "primary",
@@ -18,32 +22,42 @@ export default function Button({
   ...props
 }: ButtonProps) {
   const baseStyles =
-    "btn-union font-bold text-xs sm:text-[13px] uppercase tracking-[0.22em] rounded-none";
+    "btn-union gap-2.5 font-label text-[11px] sm:text-xs uppercase rounded-full px-6 py-3.5 sm:px-7 sm:py-4";
 
   const variants = {
     primary:
-      "bg-gradient-to-r from-[#F2552C] to-[#FF8A5C] text-[#132038] px-8 py-4 sm:px-9 sm:py-4 shadow-[0_8px_25px_rgba(242,85,44,0.3)] hover:brightness-105",
+      "bg-[#9A3F22] text-[#FCF9F3] border border-[#9A3F22] hover:bg-[#7A2F17] hover:border-[#7A2F17]",
     secondary:
-      "bg-[#132038] text-[#FF8A5C] border border-[#2E4A7A] px-7 py-3.5 sm:px-8 sm:py-4 hover:border-[#FF8A5C] hover:text-[#FFB08F]",
+      "bg-[#EADFCC] text-[#1F1A16] border border-[#C9B79C] hover:bg-[#FCF9F3] hover:border-[#1F1A16]",
     outline:
-      "bg-transparent text-[#FF8A5C] border border-[#F2552C]/60 px-7 py-3.5 sm:px-8 sm:py-4 hover:border-[#FF8A5C] hover:bg-[#132038]/40",
+      "bg-transparent text-[#1F1A16] border border-[#1F1A16] hover:bg-[#1F1A16] hover:text-[#F6F0E6]",
     whatsapp:
-      "bg-gradient-to-r from-[#1E5E3A] via-[#25D366] to-[#1E5E3A] text-white px-7 py-3.5 sm:px-8 sm:py-4 shadow-[0_8px_25px_rgba(37,211,102,0.25)] hover:shadow-[0_12px_32px_rgba(37,211,102,0.4)]",
+      "bg-[#25D366] text-[#0B2E1A] border border-[#25D366] hover:bg-[#20bd5a] hover:border-[#20bd5a]",
   };
 
   const combinedClasses = `${baseStyles} ${variants[variant]} ${className}`;
+  const content = (
+    <>
+      <span>{children}</span>
+      {variant !== "whatsapp" && (
+        <span aria-hidden="true" className="btn-arrow">
+          →
+        </span>
+      )}
+    </>
+  );
 
   if (href) {
     return (
       <Link href={href} className={combinedClasses}>
-        {children}
+        {content}
       </Link>
     );
   }
 
   return (
     <button className={combinedClasses} {...props}>
-      {children}
+      {content}
     </button>
   );
 }

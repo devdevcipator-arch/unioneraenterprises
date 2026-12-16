@@ -40,11 +40,11 @@ export default function AdminSidebar() {
   };
 
   return (
-    <aside className="fixed inset-y-0 left-0 z-40 hidden h-screen w-[248px] flex-col border-r border-[#2E4A7A] bg-[#132038] lg:flex">
+    <aside className="fixed inset-y-0 left-0 z-40 hidden h-screen w-[248px] flex-col border-r border-[#C9B79C] bg-[#EADFCC] lg:flex">
       {/* Brand lockup — same crest and typography as the main platform header */}
-      <div className="flex h-[136px] shrink-0 flex-col items-center justify-center border-b border-[#1F3358] px-8 text-center">
+      <div className="flex h-[136px] shrink-0 flex-col items-center justify-center border-b border-[#D6C7AE] px-8 text-center">
         <BrandCrest size={44} className="h-11 w-11 object-contain" />
-        <span className="mt-[10px] font-serif text-[15px] font-bold uppercase leading-none tracking-[0.18em] text-[#FF8A5C] select-none">
+        <span className="mt-[10px] font-serif text-[15px] font-bold uppercase leading-none tracking-[0.18em] text-[#9A3F22] select-none">
           Union Era Enterprises
         </span>
       </div>
@@ -56,19 +56,19 @@ export default function AdminSidebar() {
             key={name}
             href={href}
             aria-current="page"
-            className="relative flex h-[52px] items-center gap-[11px] bg-gradient-to-r from-[#18264A] to-[#132038] px-8"
+            className="relative flex h-[52px] items-center gap-[11px] bg-gradient-to-r from-[#E2D5BF] to-[#EADFCC] px-8"
           >
             {/* Active rail accent */}
             <span
               aria-hidden="true"
-              className="absolute inset-y-0 right-0 w-[3px] bg-[#F2552C]"
+              className="absolute inset-y-0 right-0 w-[3px] bg-[#9A3F22]"
             />
             <Icon
               aria-hidden="true"
-              className="h-4 w-4 shrink-0 text-[#F2552C]"
+              className="h-4 w-4 shrink-0 text-[#9A3F22]"
               strokeWidth={2}
             />
-            <span className="select-none text-[14px] font-medium text-[#F2552C]">
+            <span className="select-none text-[14px] font-medium text-[#9A3F22]">
               {name}
             </span>
           </Link>
@@ -76,14 +76,14 @@ export default function AdminSidebar() {
       </nav>
 
       {/* Signed-in identity */}
-      <div className="mt-auto shrink-0 px-4 py-3 border-t border-[#1F3358]">
+      <div className="mt-auto shrink-0 px-4 py-3 border-t border-[#D6C7AE]">
         <div className="flex items-start justify-center gap-2 text-center">
-          <ShieldCheck aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#F2552C]" />
-          <span className="break-all text-[10px] uppercase tracking-[0.14em] text-[#8390A8]">
+          <ShieldCheck aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#9A3F22]" />
+          <span className="break-all text-[10px] uppercase tracking-[0.14em] text-[#5A5048]">
             {adminEmail ? (
               <>
                 Signed in as{" "}
-                <span className="font-bold text-[#FF8A5C] normal-case tracking-normal">{adminEmail}</span>
+                <span className="font-bold text-[#9A3F22] normal-case tracking-normal">{adminEmail}</span>
               </>
             ) : (
               "Verifying session…"
@@ -93,20 +93,20 @@ export default function AdminSidebar() {
       </div>
 
       {/* Sign out */}
-      <div className="flex h-[93px] shrink-0 items-center justify-center border-t border-[#1F3358]">
+      <div className="flex h-[93px] shrink-0 items-center justify-center border-t border-[#D6C7AE]">
         <button
           type="button"
           onClick={handleSignOut}
           disabled={signingOut}
           aria-label="Sign out"
-          className="flex h-9 w-9 cursor-pointer items-center justify-center rounded transition-colors hover:bg-[#1A2946] disabled:cursor-not-allowed disabled:opacity-60"
+          className="flex h-9 w-9 cursor-pointer items-center justify-center rounded transition-colors hover:bg-[#E2D5BF] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {signingOut ? (
-            <Loader2 aria-hidden="true" className="h-[18px] w-[18px] animate-spin text-[#8390A8]" />
+            <Loader2 aria-hidden="true" className="h-[18px] w-[18px] animate-spin text-[#5A5048]" />
           ) : (
             <LogOut
               aria-hidden="true"
-              className="h-[18px] w-[18px] text-[#606C84]"
+              className="h-[18px] w-[18px] text-[#6E6359]"
             />
           )}
         </button>

@@ -9,7 +9,7 @@ import SectionReveal from "@/components/ui/SectionReveal";
 
 export default function Home() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#070D1A] text-[#E6ECF5]">
+    <div className="min-h-screen flex flex-col bg-[#F6F0E6] text-[#1F1A16]">
       <Header activePath="/" />
       
       <main className="flex-1 flex flex-col">

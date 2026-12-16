@@ -42,7 +42,7 @@ export default function AboutPage() {
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#070D1A] text-[#E6ECF5]">
+    <div className="min-h-screen flex flex-col bg-[#F6F0E6] text-[#1F1A16]">
       {/* Header with activePath set to /about */}
       <Header activePath="/about" />
 
@@ -65,34 +65,34 @@ export default function AboutPage() {
 
               {/* Seamless Dark Vignette / Gradient Overlays */}
               {/* Deep obsidian fade on left where text sits */}
-              <div className="absolute inset-0 bg-gradient-to-r from-[#070D1A] via-[#070D1A]/85 md:via-[#070D1A]/60 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#F6F0E6] via-[#F6F0E6]/85 md:via-[#F6F0E6]/60 to-transparent" />
               {/* Top & bottom subtle transitions */}
-              <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#070D1A] via-[#070D1A]/40 to-transparent pointer-events-none" />
-              <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#070D1A] via-[#070D1A]/50 to-transparent pointer-events-none" />
+              <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#F6F0E6] via-[#F6F0E6]/40 to-transparent pointer-events-none" />
+              <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#F6F0E6] via-[#F6F0E6]/50 to-transparent pointer-events-none" />
             </div>
 
             {/* Content Container (Left-aligned) */}
             <div className="relative z-10 w-full px-6 sm:px-8 md:px-[48px] max-w-7xl mx-auto">
               <div className="max-w-2xl">
                 {/* Subtle Gold Accent Bar */}
-                <div className="w-14 h-[3.5px] bg-[#F2552C] mb-6 sm:mb-8 shadow-[0_0_12px_rgba(242,85,44,0.5)]" />
+                <div className="w-14 h-[3.5px] bg-[#9A3F22] mb-6 sm:mb-8 shadow-[0_0_12px_rgba(154,63,34,0.5)]" />
 
                 {/* Main Headline — typography standardized to the Home hero
                     (HeroSection.tsx): bold condensed display + italic accent */}
                 <h1 className="flex flex-col select-none break-words max-w-full mb-6 sm:mb-7">
-                  <span className="font-serif font-bold text-2xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-[68px] tracking-wide sm:tracking-[0.04em] text-[#FF8A5C] leading-[1.15] sm:leading-[1.08] uppercase drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]">
+                  <span className="font-serif font-bold text-2xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-[68px] tracking-wide sm:tracking-[0.04em] text-[#9A3F22] leading-[1.15] sm:leading-[1.08] uppercase drop-shadow-[0_2px_12px_rgba(60,40,25,0.10)]">
                     Made in Sialkot,
                   </span>
                   <span
-                    style={{ fontFamily: "var(--font-display), serif" }}
-                    className="italic font-normal text-2xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-[70px] text-[#FF8A5C] leading-[1.15] sm:leading-[1.12] mt-1 break-words drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]"
+                    style={{ fontFamily: "var(--font-accent), serif" }}
+                    className="italic font-normal text-2xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-[70px] text-[#9A3F22] leading-[1.15] sm:leading-[1.12] mt-1 break-words drop-shadow-[0_2px_12px_rgba(60,40,25,0.10)]"
                   >
                     Worn Worldwide
                   </span>
                 </h1>
 
                 {/* Paragraph Copy — body typography standardized to the Home hero */}
-                <p className="mt-6 sm:mt-8 max-w-xl text-sm sm:text-base md:text-[17px] text-[#E6ECF5]/85 leading-relaxed font-light drop-shadow-[0_1px_4px_rgba(0,0,0,0.7)]">
+                <p className="mt-6 sm:mt-8 max-w-xl text-sm sm:text-base md:text-[17px] text-[#1F1A16]/85 leading-relaxed font-light drop-shadow-[0_1px_4px_rgba(60,40,25,0.10)]">
                   {BRAND.name} is a Sialkot-based manufacturer and exporter of
                   custom sportswear, fitness apparel, casual clothing and sports goods.
                   For over a decade we have partnered with clubs, wholesalers and retail
@@ -110,10 +110,10 @@ export default function AboutPage() {
           <div className="w-full px-6 sm:px-8 md:px-[48px] max-w-7xl mx-auto py-16 sm:py-24 lg:py-28">
             {/* Centered Eyebrow & Main Title */}
             <div className="text-center mb-12 sm:mb-16">
-              <span className="text-[10px] sm:text-xs uppercase font-bold tracking-[0.25em] sm:tracking-[0.3em] text-[#F2552C] mb-3 block">
+              <span className="text-[10px] sm:text-xs uppercase font-bold tracking-[0.25em] sm:tracking-[0.3em] text-[#9A3F22] mb-3 block">
                 OUR STANDARD OF EXCELLENCE
               </span>
-              <h2 className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-normal text-[#F46A3D] tracking-[0.04em]">
+              <h2 className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-normal text-[#1F1A16] tracking-[0.04em]">
                 How We Deliver Quality
               </h2>
             </div>
@@ -126,20 +126,20 @@ export default function AboutPage() {
                   <div
                     key={pillar.title}
                     data-reveal
-                    className="group border border-[#2E4A7A]/35 bg-[#0D1628] p-7 sm:p-8 flex flex-col justify-start transition-all duration-300 hover:border-[#F2552C]/80 hover:-translate-y-1 hover:shadow-[0_16px_35px_rgba(0,0,0,0.85)]"
+                    className="group rounded-[22px] border border-[#C9B79C]/60 bg-[#FCF9F3] p-7 sm:p-8 flex flex-col justify-start transition-all duration-300 hover:border-[#9A3F22]/80 hover:-translate-y-1 hover:shadow-[0_16px_35px_rgba(60,40,25,0.10)]"
                   >
                     {/* Gold Circular Icon Container */}
-                    <div className="w-12 h-12 rounded-full border border-[#F2552C]/50 bg-[#132038] flex items-center justify-center text-[#F46A3D] mb-6 sm:mb-7 transition-transform duration-300 group-hover:scale-105 group-hover:border-[#FF8A5C]">
-                      <IconComponent className="w-5 h-5 text-[#F46A3D] group-hover:text-[#FFB08F] transition-colors" />
+                    <div className="w-12 h-12 rounded-full border border-[#9A3F22]/50 bg-[#EADFCC] flex items-center justify-center text-[#9A3F22] mb-6 sm:mb-7 transition-transform duration-300 group-hover:scale-105 group-hover:border-[#9A3F22]">
+                      <IconComponent className="w-5 h-5 text-[#9A3F22] group-hover:text-[#7A2F17] transition-colors" />
                     </div>
 
                     {/* Pillar Title */}
-                    <h3 className="font-serif text-base sm:text-lg lg:text-xl font-normal text-[#F46A3D] mb-3 leading-snug">
+                    <h3 className="font-serif text-base sm:text-lg lg:text-xl font-normal text-[#1F1A16] mb-3 leading-snug">
                       {pillar.title}
                     </h3>
 
                     {/* Pillar Description */}
-                    <p className="text-xs sm:text-[13px] text-[#9EAAC0] leading-relaxed font-light">
+                    <p className="text-xs sm:text-[13px] text-[#5A5048] leading-relaxed font-light">
                       {pillar.description}
                     </p>
                   </div>
@@ -164,19 +164,19 @@ export default function AboutPage() {
                 className="object-cover object-center select-none"
               />
               {/* Atmospheric Dark Overlays */}
-              <div className="absolute inset-0 bg-[#070D1A]/70" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#070D1A] via-transparent to-[#070D1A]" />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#070D1A] via-transparent to-[#070D1A]" />
+              <div className="absolute inset-0 bg-[#F6F0E6]/70" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#F6F0E6] via-transparent to-[#F6F0E6]" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#F6F0E6] via-transparent to-[#F6F0E6]" />
             </div>
 
             {/* Central Callout Card */}
-            <div className="relative z-10 max-w-4xl mx-auto border border-[#2E4A7A]/50 bg-[#08101E]/92 backdrop-blur-md px-6 py-12 sm:px-14 sm:py-16 md:px-20 md:py-20 text-center shadow-[0_25px_60px_rgba(0,0,0,0.95)]">
-              <h2 className="font-serif text-2xl sm:text-3xl lg:text-[42px] font-normal text-[#F46A3D] leading-tight sm:leading-snug mb-4 sm:mb-5">
+            <div className="relative z-10 max-w-4xl mx-auto rounded-[28px] border border-[#C9B79C]/50 bg-[#FCF9F3]/92 backdrop-blur-md px-6 py-12 sm:px-14 sm:py-16 md:px-20 md:py-20 text-center shadow-[0_25px_60px_rgba(60,40,25,0.10)]">
+              <h2 className="font-serif text-2xl sm:text-3xl lg:text-[42px] font-normal text-[#1F1A16] leading-tight sm:leading-snug mb-4 sm:mb-5">
                 Ready to Build <br />
                 Your Next Kit?
               </h2>
 
-              <p className="max-w-xl mx-auto text-xs sm:text-[14px] text-[#9EAAC0] leading-relaxed font-light mb-8 sm:mb-10">
+              <p className="max-w-xl mx-auto text-xs sm:text-[14px] text-[#5A5048] leading-relaxed font-light mb-8 sm:mb-10">
                 Browse our catalogue of uniforms, activewear and streetwear, or send us your
                 design for a free mockup and quotation.
               </p>
@@ -185,7 +185,7 @@ export default function AboutPage() {
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
                 <Link
                   href="/shop"
-                  className="btn-union inline-flex items-center justify-center w-full sm:w-auto px-8 sm:px-9 py-3.5 sm:py-4 bg-gradient-to-r from-[#F2552C] to-[#FF8A5C] text-[#132038] font-bold text-xs sm:text-[13px] uppercase tracking-[0.22em] shadow-[0_8px_25px_rgba(242,85,44,0.3)] hover:brightness-105 transition-all cursor-pointer"
+                  className="btn-union inline-flex items-center justify-center w-full sm:w-auto px-8 sm:px-9 py-3.5 sm:py-4 bg-gradient-to-r from-[#9A3F22] to-[#9A3F22] text-[#FCF9F3] font-bold text-xs sm:text-[13px] uppercase tracking-[0.22em] shadow-[0_8px_25px_rgba(154,63,34,0.3)] hover:brightness-105 transition-all cursor-pointer"
                 >
                   VIEW CATALOGUE
                 </Link>

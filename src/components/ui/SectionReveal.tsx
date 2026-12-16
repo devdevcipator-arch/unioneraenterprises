@@ -28,7 +28,7 @@ export default function SectionReveal({
       {withDivider && (
         <div className="w-full flex items-center justify-center py-4">
           <div className="w-full max-w-7xl mx-auto px-6 md:px-[48px]">
-            <div className="h-px w-full bg-gradient-to-r from-transparent via-[#2E4A7A]/35 to-transparent" />
+            <div className="h-px w-full bg-gradient-to-r from-transparent via-[#C9B79C]/35 to-transparent" />
           </div>
         </div>
       )}

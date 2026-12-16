@@ -45,10 +45,10 @@ export default function FaqSection() {
   };
 
   return (
-    <div className="w-full px-6 sm:px-8 md:px-[48px] py-20 sm:py-28 bg-[#070D1A]">
+    <div className="w-full px-6 sm:px-8 md:px-[48px] py-20 sm:py-28 bg-[#F6F0E6]">
       {/* Section Header */}
       <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-        <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-[0.06em] text-[#FF8A5C]">
+        <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-[0.06em] text-[#1F1A16]">
           Frequently Asked Questions
         </h2>
       </div>
@@ -63,8 +63,8 @@ export default function FaqSection() {
               data-reveal
               className={`border transition-all duration-300 ${
                 isOpen
-                  ? "border-[#2E4A7A] bg-[#0D1628] shadow-[0_4px_25px_rgba(0,0,0,0.5)]"
-                  : "border-[#1F2F4F]/80 bg-[#0D1628]/70 hover:border-[#2E4A7A]/60 hover:bg-[#0D1628]"
+                  ? "border-[#C9B79C] bg-[#FCF9F3] shadow-[0_4px_25px_rgba(60,40,25,0.10)]"
+                  : "border-[#DDD0B9]/80 bg-[#FCF9F3]/70 hover:border-[#C9B79C]/60 hover:bg-[#FCF9F3]"
               }`}
             >
               {/* Question Toggle Header */}
@@ -77,18 +77,18 @@ export default function FaqSection() {
                 <span
                   className={`font-serif text-sm sm:text-base font-semibold uppercase tracking-[0.12em] transition-colors pr-4 ${
                     isOpen
-                      ? "text-[#FF8A5C]"
-                      : "text-[#E6ECF5]/85 group-hover:text-[#FF8A5C]"
+                      ? "text-[#9A3F22]"
+                      : "text-[#1F1A16]/85 group-hover:text-[#9A3F22]"
                   }`}
                 >
                   {faq.question}
                 </span>
 
-                <div className="flex-shrink-0 text-[#FF8A5C]">
+                <div className="flex-shrink-0 text-[#9A3F22]">
                   {isOpen ? (
-                    <Minus className="w-5 h-5 text-[#FF8A5C] transition-transform duration-200" />
+                    <Minus className="w-5 h-5 text-[#9A3F22] transition-transform duration-200" />
                   ) : (
-                    <Plus className="w-5 h-5 text-[#FF8A5C]/90 group-hover:text-[#FF8A5C] transition-transform duration-200" />
+                    <Plus className="w-5 h-5 text-[#9A3F22]/90 group-hover:text-[#9A3F22] transition-transform duration-200" />
                   )}
                 </div>
               </button>
@@ -103,7 +103,7 @@ export default function FaqSection() {
               >
                 <div className="overflow-hidden">
                   <div className="px-6 pb-6 pt-0 sm:px-8 sm:pb-7">
-                    <p className="text-xs sm:text-sm text-[#E6ECF5]/75 leading-relaxed font-light">
+                    <p className="text-xs sm:text-sm text-[#1F1A16]/75 leading-relaxed font-light">
                       {faq.answer}
                     </p>
                   </div>

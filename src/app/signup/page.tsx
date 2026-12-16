@@ -97,7 +97,7 @@ export default function SignUpPage() {
   };
 
   return (
-    <div className="relative min-h-screen w-full flex flex-col items-center justify-center bg-[#070D1A] text-[#E6ECF5] selection:bg-[#F2552C] selection:text-black py-12 px-4 sm:px-6">
+    <div className="relative min-h-screen w-full flex flex-col items-center justify-center bg-[#F6F0E6] text-[#1F1A16] selection:bg-[#9A3F22] selection:text-[#FCF9F3] py-12 px-4 sm:px-6">
       {/* Branded background (placeholder) */}
       <div 
         className="fixed inset-0 z-0 pointer-events-none opacity-90"
@@ -110,39 +110,39 @@ export default function SignUpPage() {
       />
 
       {/* Atmospheric Dark Vignette Gradient Overlays */}
-      <div className="fixed inset-0 z-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,_transparent_20%,_rgba(5,5,5,0.75)_70%,_#050505_100%)]" />
-      <div className="fixed inset-0 z-0 pointer-events-none bg-gradient-to-t from-[#070D1A] via-transparent to-[#070D1A]/80" />
+      <div className="fixed inset-0 z-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,_transparent_20%,_rgba(234,223,204,0.55)_70%,_#EADFCC_100%)]" />
+      <div className="fixed inset-0 z-0 pointer-events-none bg-gradient-to-t from-[#F6F0E6] via-transparent to-[#F6F0E6]/80" />
 
       {/* Top Brand Access Link */}
       <div className="relative z-10 mb-6 flex items-center justify-center">
         <Link 
           href="/" 
-          className="group flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-[#2E4A7A]/30 bg-[#0D1628]/80 backdrop-blur-md text-[11px] font-medium uppercase tracking-[0.24em] text-[#F46A3D]/90 hover:text-[#FF8A5C] hover:border-[#F46A3D]/60 hover:bg-[#132038] transition-all duration-300 shadow-[0_4px_16px_rgba(0,0,0,0.6)]"
+          className="group flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-[#C9B79C]/30 bg-[#FCF9F3]/80 backdrop-blur-md text-[11px] font-medium uppercase tracking-[0.24em] text-[#9A3F22]/90 hover:text-[#9A3F22] hover:border-[#9A3F22]/60 hover:bg-[#EADFCC] transition-all duration-300 shadow-[0_4px_16px_rgba(60,40,25,0.10)]"
         >
-          <span className="text-[#F2552C] transition-transform group-hover:-translate-x-1">←</span>
+          <span className="text-[#9A3F22] transition-transform group-hover:-translate-x-1">←</span>
           <span>Union Era Enterprises</span>
         </Link>
       </div>
 
       {/* Centered Sign-Up Card */}
-      <div className="relative z-10 w-full max-w-[520px] rounded-lg border border-[#2E4A7A]/45 bg-[#101A2E]/95 backdrop-blur-md px-7 sm:px-11 py-9 sm:py-12 shadow-[0_25px_70px_rgba(0,0,0,0.95),_0_0_50px_rgba(242,85,44,0.06)] ring-1 ring-white/5">
+      <div className="relative z-10 w-full max-w-[520px] rounded-lg border border-[#C9B79C]/45 bg-[#FCF9F3]/95 backdrop-blur-md px-7 sm:px-11 py-9 sm:py-12 shadow-[0_25px_70px_rgba(60,40,25,0.10),_0_0_50px_rgba(154,63,34,0.06)] ring-1 ring-[#C9B79C]/30">
         
         {/* Card Header: Brand Crest Emblem */}
         <div className="flex flex-col items-center text-center">
           <div className="relative flex items-center justify-center mb-4">
             <BrandCrest
               size={48}
-              className="w-12 h-12 object-contain drop-shadow-[0_0_12px_rgba(244,106,61,0.35)] select-none"
+              className="w-12 h-12 object-contain drop-shadow-[0_0_12px_rgba(154,63,34,0.35)] select-none"
             />
           </div>
 
           {/* Main Title */}
-          <h1 className="font-serif text-2xl sm:text-[28px] font-normal uppercase tracking-[0.26em] text-[#F46A3D] leading-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
+          <h1 className="font-serif text-2xl sm:text-[28px] font-normal uppercase tracking-[0.26em] text-[#1F1A16] leading-tight drop-shadow-[0_2px_8px_rgba(60,40,25,0.10)]">
             Join The Portal
           </h1>
 
           {/* Subtitle */}
-          <p className="mt-2 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.26em] text-[#8390A8]">
+          <p className="mt-2 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.26em] text-[#5A5048]">
             Request Administrative Credentials
           </p>
         </div>
@@ -150,19 +150,19 @@ export default function SignUpPage() {
         {/* Success View */}
         {isSuccess ? (
           <div className="mt-8 text-center py-6 px-3 space-y-4 animate-fadeIn">
-            <div className="w-14 h-14 mx-auto rounded-full bg-[#132038] border border-[#F46A3D]/50 flex items-center justify-center text-[#F46A3D] shadow-[0_0_20px_rgba(244,106,61,0.25)]">
+            <div className="w-14 h-14 mx-auto rounded-full bg-[#EADFCC] border border-[#9A3F22]/50 flex items-center justify-center text-[#9A3F22] shadow-[0_0_20px_rgba(154,63,34,0.25)]">
               <CheckCircle2 className="w-8 h-8" />
             </div>
-            <h2 className="font-serif text-xl uppercase tracking-[0.18em] text-[#F46A3D]">
+            <h2 className="font-serif text-xl uppercase tracking-[0.18em] text-[#1F1A16]">
               Credentials Requested
             </h2>
-            <p className="text-xs text-[#9EAAC0] leading-relaxed max-w-sm mx-auto font-light">
-              Your administrative enrollment request for <strong className="text-[#E6ECF5]">{successEmail}</strong> has been sent to our team. Please check your inbox to verify your credentials before attempting secure login.
+            <p className="text-xs text-[#5A5048] leading-relaxed max-w-sm mx-auto font-light">
+              Your administrative enrollment request for <strong className="text-[#1F1A16]">{successEmail}</strong> has been sent to our team. Please check your inbox to verify your credentials before attempting secure login.
             </p>
             <div className="pt-4">
               <Link
                 href="/login"
-                className="btn-union inline-flex items-center justify-center gap-2 w-full py-3.5 rounded bg-gradient-to-r from-[#F2552C] via-[#FF7046] to-[#F2552C] text-[#0D1628] font-serif font-bold text-xs uppercase tracking-[0.2em] shadow-[0_8px_25px_rgba(242,85,44,0.3)] hover:brightness-105 transition-all"
+                className="btn-union inline-flex items-center justify-center gap-2 w-full py-3.5 rounded bg-gradient-to-r from-[#9A3F22] via-[#8A3820] to-[#9A3F22] text-[#FCF9F3] font-serif font-bold text-xs uppercase tracking-[0.2em] shadow-[0_8px_25px_rgba(154,63,34,0.3)] hover:brightness-105 transition-all"
               >
                 Proceed to Secure Login <ArrowRight className="w-4 h-4 ml-1" />
               </Link>
@@ -185,12 +185,12 @@ export default function SignUpPage() {
               <div>
                 <label 
                   htmlFor="fullName" 
-                  className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-[#F46A3D] mb-2"
+                  className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-[#9A3F22] mb-2"
                 >
                   Full Name
                 </label>
                 <div className="relative flex items-center">
-                  <User className="absolute left-3.5 w-4 h-4 text-[#6F7C95] pointer-events-none" />
+                  <User className="absolute left-3.5 w-4 h-4 text-[#6E6359] pointer-events-none" />
                   <input
                     id="fullName"
                     type="text"
@@ -199,7 +199,7 @@ export default function SignUpPage() {
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="Alexander Great"
                     disabled={loading}
-                    className="w-full bg-[#1A2946] text-[#E6ECF5] text-xs sm:text-[13px] placeholder-[#56627A] pl-10 pr-3.5 py-3.5 rounded border border-[#2A3D60] focus:border-[#F2552C] focus:ring-1 focus:ring-[#F2552C]/40 focus:bg-[#1F2F4F] outline-none transition-all duration-200"
+                    className="w-full bg-[#E2D5BF] text-[#1F1A16] text-xs sm:text-[13px] placeholder-[#7D7166] pl-10 pr-3.5 py-3.5 rounded border border-[#C9B79C] focus:border-[#9A3F22] focus:ring-1 focus:ring-[#9A3F22]/40 focus:bg-[#DDD0B9] outline-none transition-all duration-200"
                   />
                 </div>
               </div>
@@ -208,12 +208,12 @@ export default function SignUpPage() {
               <div>
                 <label 
                   htmlFor="email" 
-                  className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-[#F46A3D] mb-2"
+                  className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-[#9A3F22] mb-2"
                 >
                   Email Address
                 </label>
                 <div className="relative flex items-center">
-                  <Mail className="absolute left-3.5 w-4 h-4 text-[#6F7C95] pointer-events-none" />
+                  <Mail className="absolute left-3.5 w-4 h-4 text-[#6E6359] pointer-events-none" />
                   <input
                     id="email"
                     type="email"
@@ -222,7 +222,7 @@ export default function SignUpPage() {
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="admin@unioneraenterprises.com"
                     disabled={loading}
-                    className="w-full bg-[#1A2946] text-[#E6ECF5] text-xs sm:text-[13px] placeholder-[#56627A] pl-10 pr-3.5 py-3.5 rounded border border-[#2A3D60] focus:border-[#F2552C] focus:ring-1 focus:ring-[#F2552C]/40 focus:bg-[#1F2F4F] outline-none transition-all duration-200"
+                    className="w-full bg-[#E2D5BF] text-[#1F1A16] text-xs sm:text-[13px] placeholder-[#7D7166] pl-10 pr-3.5 py-3.5 rounded border border-[#C9B79C] focus:border-[#9A3F22] focus:ring-1 focus:ring-[#9A3F22]/40 focus:bg-[#DDD0B9] outline-none transition-all duration-200"
                   />
                 </div>
               </div>
@@ -232,12 +232,12 @@ export default function SignUpPage() {
             <div>
               <label 
                 htmlFor="password" 
-                className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-[#F46A3D] mb-2"
+                className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-[#9A3F22] mb-2"
               >
                 Secure Password
               </label>
               <div className="relative flex items-center">
-                <KeyRound className="absolute left-3.5 w-4 h-4 text-[#6F7C95] pointer-events-none" />
+                <KeyRound className="absolute left-3.5 w-4 h-4 text-[#6E6359] pointer-events-none" />
                 <input
                   id="password"
                   type={showPassword ? "text" : "password"}
@@ -246,13 +246,13 @@ export default function SignUpPage() {
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••••••"
                   disabled={loading}
-                  className="w-full bg-[#1A2946] text-[#E6ECF5] text-xs sm:text-[13px] placeholder-[#56627A] pl-10 pr-11 py-3.5 rounded border border-[#2A3D60] focus:border-[#F2552C] focus:ring-1 focus:ring-[#F2552C]/40 focus:bg-[#1F2F4F] outline-none transition-all duration-200"
+                  className="w-full bg-[#E2D5BF] text-[#1F1A16] text-xs sm:text-[13px] placeholder-[#7D7166] pl-10 pr-11 py-3.5 rounded border border-[#C9B79C] focus:border-[#9A3F22] focus:ring-1 focus:ring-[#9A3F22]/40 focus:bg-[#DDD0B9] outline-none transition-all duration-200"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
                   aria-label={showPassword ? "Hide password" : "Show password"}
-                  className="absolute right-3.5 p-1 text-[#6F7C95] hover:text-[#F46A3D] transition-colors focus:outline-none"
+                  className="absolute right-3.5 p-1 text-[#6E6359] hover:text-[#9A3F22] transition-colors focus:outline-none"
                 >
                   {showPassword ? (
                     <EyeOff className="w-4 h-4" />
@@ -267,12 +267,12 @@ export default function SignUpPage() {
             <div>
               <label 
                 htmlFor="confirmPassword" 
-                className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-[#F46A3D] mb-2"
+                className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-[#9A3F22] mb-2"
               >
                 Confirm Password
               </label>
               <div className="relative flex items-center">
-                <HelpCircle className="absolute left-3.5 w-4 h-4 text-[#6F7C95] pointer-events-none" />
+                <HelpCircle className="absolute left-3.5 w-4 h-4 text-[#6E6359] pointer-events-none" />
                 <input
                   id="confirmPassword"
                   type={showConfirmPassword ? "text" : "password"}
@@ -281,13 +281,13 @@ export default function SignUpPage() {
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="••••••••••••"
                   disabled={loading}
-                  className="w-full bg-[#1A2946] text-[#E6ECF5] text-xs sm:text-[13px] placeholder-[#56627A] pl-10 pr-11 py-3.5 rounded border border-[#2A3D60] focus:border-[#F2552C] focus:ring-1 focus:ring-[#F2552C]/40 focus:bg-[#1F2F4F] outline-none transition-all duration-200"
+                  className="w-full bg-[#E2D5BF] text-[#1F1A16] text-xs sm:text-[13px] placeholder-[#7D7166] pl-10 pr-11 py-3.5 rounded border border-[#C9B79C] focus:border-[#9A3F22] focus:ring-1 focus:ring-[#9A3F22]/40 focus:bg-[#DDD0B9] outline-none transition-all duration-200"
                 />
                 <button
                   type="button"
                   onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                   aria-label={showConfirmPassword ? "Hide confirm password" : "Show confirm password"}
-                  className="absolute right-3.5 p-1 text-[#6F7C95] hover:text-[#F46A3D] transition-colors focus:outline-none"
+                  className="absolute right-3.5 p-1 text-[#6E6359] hover:text-[#9A3F22] transition-colors focus:outline-none"
                 >
                   {showConfirmPassword ? (
                     <EyeOff className="w-4 h-4" />
@@ -303,11 +303,11 @@ export default function SignUpPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="btn-union group w-full py-4 rounded bg-gradient-to-r from-[#F2552C] via-[#FF7046] to-[#F2552C] text-[#0D1628] font-serif font-bold text-xs sm:text-[13px] uppercase tracking-[0.22em] shadow-[0_8px_25px_rgba(242,85,44,0.32)] hover:shadow-[0_12px_32px_rgba(242,85,44,0.5)] active:translate-y-0.5 transition-all cursor-pointer flex items-center justify-center gap-2"
+                className="btn-union group w-full py-4 rounded bg-gradient-to-r from-[#9A3F22] via-[#8A3820] to-[#9A3F22] text-[#FCF9F3] font-serif font-bold text-xs sm:text-[13px] uppercase tracking-[0.22em] shadow-[0_8px_25px_rgba(154,63,34,0.32)] hover:shadow-[0_12px_32px_rgba(154,63,34,0.5)] active:translate-y-0.5 transition-all cursor-pointer flex items-center justify-center gap-2"
               >
                 {loading ? (
                   <>
-                    <Loader2 className="w-4 h-4 animate-spin text-[#0D1628]" />
+                    <Loader2 className="w-4 h-4 animate-spin text-[#FCF9F3]" />
                     <span>Processing Credentials...</span>
                   </>
                 ) : (
@@ -320,14 +320,14 @@ export default function SignUpPage() {
             </div>
 
             {/* Divider Rule */}
-            <div className="w-full h-[1px] bg-[#1F2F4F] mt-7 mb-6" />
+            <div className="w-full h-[1px] bg-[#DDD0B9] mt-7 mb-6" />
 
             {/* Footer Navigation Link */}
             <div className="text-center text-xs tracking-[0.18em] uppercase font-medium">
-              <span className="text-[#8390A8]">Already have an account?</span>{" "}
+              <span className="text-[#5A5048]">Already have an account?</span>{" "}
               <Link 
                 href="/login" 
-                className="text-[#F46A3D] font-bold hover:text-[#FF8A5C] hover:underline transition-colors ml-1"
+                className="text-[#9A3F22] font-bold hover:text-[#9A3F22] hover:underline transition-colors ml-1"
               >
                 Secure Login
               </Link>

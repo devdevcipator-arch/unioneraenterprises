@@ -6,13 +6,13 @@ import { supabase } from "@/lib/supabase";
 import type { Product } from "./product-types";
 
 const labelClasses =
-  "text-[10px] font-semibold uppercase leading-none tracking-[0.08em] text-[#5B6780] select-none";
+  "text-[10px] font-semibold uppercase leading-none tracking-[0.08em] text-[#7D7166] select-none";
 
 const SECTION_LABEL =
-  "text-[13px] font-semibold leading-none text-[#C9D2E0] select-none";
+  "text-[13px] font-semibold leading-none text-[#2E2620] select-none";
 
 const inputClasses =
-  "h-[46px] w-full rounded-[4px] border border-[#1F3358] bg-[#0D1628] px-4 text-[13px] text-[#E6ECF5] placeholder-[#5B6780] transition-colors focus:border-[#F2552C]/60 focus:outline-none";
+  "h-[46px] w-full rounded-[4px] border border-[#D6C7AE] bg-[#FCF9F3] px-4 text-[13px] text-[#1F1A16] placeholder-[#7D7166] transition-colors focus:border-[#9A3F22]/60 focus:outline-none";
 
 /** Compact view length when the footer toggle collapses the list. */
 const COLLAPSED_COUNT = 5;
@@ -197,7 +197,7 @@ export default function ManageCategoriesModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#1F1A16]/45 p-4 backdrop-blur-[2px]"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
@@ -205,17 +205,17 @@ export default function ManageCategoriesModal({
       aria-modal="true"
       aria-labelledby="manage-categories-title"
     >
-      <div className="max-h-[92vh] w-full max-w-[520px] overflow-y-auto rounded-xl border border-[#1F3358] bg-[#132038] shadow-[0_40px_120px_rgba(0,0,0,0.75),0_10px_36px_rgba(0,0,0,0.6)]">
+      <div className="max-h-[92vh] w-full max-w-[520px] overflow-y-auto rounded-xl border border-[#D6C7AE] bg-[#EADFCC] shadow-[0_40px_120px_rgba(60,40,25,0.10),0_10px_36px_rgba(60,40,25,0.10)]">
         {/* Header */}
         <div className="flex items-start justify-between px-8 pb-5 pt-6">
           <div>
             <h2
               id="manage-categories-title"
-              className="bg-gradient-to-b from-[#FF7046] to-[#C7431F] bg-clip-text font-serif text-[19px] uppercase leading-none tracking-[0.11em] text-transparent select-none"
+              className="bg-gradient-to-b from-[#8A3820] to-[#7A2F17] bg-clip-text font-serif text-[19px] uppercase leading-none tracking-[0.11em] text-transparent select-none"
             >
               Manage Categories
             </h2>
-            <p className="mt-[9px] text-[9px] uppercase leading-none tracking-[0.14em] text-[#5B6780] select-none">
+            <p className="mt-[9px] text-[9px] uppercase leading-none tracking-[0.14em] text-[#7D7166] select-none">
               Union Era Enterprises • Admin Dashboard
             </p>
           </div>
@@ -223,14 +223,14 @@ export default function ManageCategoriesModal({
             type="button"
             aria-label="Close dialog"
             onClick={onClose}
-            className="-mr-1 flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded transition-colors hover:bg-[#1A2946]"
+            className="-mr-1 flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded transition-colors hover:bg-[#E2D5BF]"
           >
-            <X aria-hidden="true" className="h-[18px] w-[18px] text-[#606C84]" />
+            <X aria-hidden="true" className="h-[18px] w-[18px] text-[#6E6359]" />
           </button>
         </div>
 
         {/* Divider between header and body */}
-        <div className="border-b border-[#1F3358]" />
+        <div className="border-b border-[#D6C7AE]" />
 
         <div className="px-8 py-6">
           {/* Add new category */}
@@ -255,7 +255,7 @@ export default function ManageCategoriesModal({
               <button
                 type="submit"
                 disabled={adding}
-                className="inline-flex h-[46px] shrink-0 cursor-pointer items-center justify-center gap-2 rounded-[4px] bg-[radial-gradient(ellipse_at_center,#FF7046_0%,#D5B255_92%)] px-7 text-[12px] font-bold uppercase tracking-[0.08em] text-[#0D1628] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex h-[46px] shrink-0 cursor-pointer items-center justify-center gap-2 rounded-[4px] bg-[radial-gradient(ellipse_at_center,#8A3820_0%,#D5B255_92%)] px-7 text-[12px] font-bold uppercase tracking-[0.08em] text-[#FCF9F3] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {adding && <Loader2 aria-hidden="true" className="h-3.5 w-3.5 animate-spin" />}
                 <span>{adding ? "Adding..." : "Add"}</span>
@@ -278,7 +278,7 @@ export default function ManageCategoriesModal({
               ).map((category) => (
                 <li
                   key={category}
-                  className="flex h-[44px] items-center rounded-full border border-[#1F3358] bg-[#0D1628] pl-[18px] pr-[10px] transition-colors hover:bg-[#101A2E]"
+                  className="flex h-[44px] items-center rounded-full border border-[#D6C7AE] bg-[#FCF9F3] pl-[18px] pr-[10px] transition-colors hover:bg-[#FCF9F3]"
                 >
                   {renamingCategory === category ? (
                     /* Inline rename editor — reuses the platform input styling */
@@ -296,7 +296,7 @@ export default function ManageCategoriesModal({
                         }}
                         aria-label={`Rename ${category}`}
                         disabled={renaming}
-                        className="mr-2 h-[32px] min-w-0 flex-1 rounded-[4px] border border-[#F2552C]/50 bg-[#0D1628] px-3 text-[13px] text-[#E6ECF5] focus:outline-none"
+                        className="mr-2 h-[32px] min-w-0 flex-1 rounded-[4px] border border-[#9A3F22]/50 bg-[#FCF9F3] px-3 text-[13px] text-[#1F1A16] focus:outline-none"
                       />
                       <span className="flex shrink-0 items-center gap-[4px] pr-[2px]">
                         <button
@@ -304,7 +304,7 @@ export default function ManageCategoriesModal({
                           aria-label={`Confirm renaming ${category}`}
                           onClick={() => void submitRename()}
                           disabled={renaming}
-                          className="flex h-8 w-8 cursor-pointer items-center justify-center rounded text-[#F2552C] transition-colors hover:bg-[#1A2946] hover:text-[#FF8A5C] disabled:cursor-not-allowed disabled:opacity-50"
+                          className="flex h-8 w-8 cursor-pointer items-center justify-center rounded text-[#9A3F22] transition-colors hover:bg-[#E2D5BF] hover:text-[#9A3F22] disabled:cursor-not-allowed disabled:opacity-50"
                         >
                           {renaming ? (
                             <Loader2 aria-hidden="true" className="h-[13px] w-[13px] animate-spin" />
@@ -317,7 +317,7 @@ export default function ManageCategoriesModal({
                           aria-label={`Cancel renaming ${category}`}
                           onClick={cancelRename}
                           disabled={renaming}
-                          className="flex h-8 w-8 cursor-pointer items-center justify-center rounded text-[#5B6780] transition-colors hover:bg-[#1A2946] hover:text-[#FF8A5C] disabled:cursor-not-allowed disabled:opacity-50"
+                          className="flex h-8 w-8 cursor-pointer items-center justify-center rounded text-[#7D7166] transition-colors hover:bg-[#E2D5BF] hover:text-[#9A3F22] disabled:cursor-not-allowed disabled:opacity-50"
                         >
                           <X aria-hidden="true" className="h-[13px] w-[13px]" />
                         </button>
@@ -329,9 +329,9 @@ export default function ManageCategoriesModal({
                       <span className="flex min-w-0 flex-1 items-center gap-[13px]">
                         <span
                           aria-hidden="true"
-                          className="h-[6px] w-[6px] shrink-0 rounded-full bg-[#F2552C]"
+                          className="h-[6px] w-[6px] shrink-0 rounded-full bg-[#9A3F22]"
                         />
-                        <span className="truncate text-[13px] text-[#E6ECF5] select-none">
+                        <span className="truncate text-[13px] text-[#1F1A16] select-none">
                           {category}
                         </span>
                       </span>
@@ -343,7 +343,7 @@ export default function ManageCategoriesModal({
                           aria-label={`Rename ${category}`}
                           onClick={() => beginRename(category)}
                           disabled={renaming || removing !== null || adding}
-                          className="flex h-8 w-8 cursor-pointer items-center justify-center rounded text-[#5B6780] transition-colors hover:bg-[#1A2946] hover:text-[#F2552C] disabled:cursor-not-allowed disabled:opacity-50"
+                          className="flex h-8 w-8 cursor-pointer items-center justify-center rounded text-[#7D7166] transition-colors hover:bg-[#E2D5BF] hover:text-[#9A3F22] disabled:cursor-not-allowed disabled:opacity-50"
                         >
                           <SquarePen
                             aria-hidden="true"
@@ -356,7 +356,7 @@ export default function ManageCategoriesModal({
                           aria-label={`Delete ${category}`}
                           onClick={() => void handleRemove(category)}
                           disabled={renaming || removing !== null || adding}
-                          className="flex h-8 w-8 cursor-pointer items-center justify-center rounded text-[#5B6780] transition-colors hover:bg-[#1A2946] hover:text-[#F2552C] disabled:cursor-not-allowed disabled:opacity-50"
+                          className="flex h-8 w-8 cursor-pointer items-center justify-center rounded text-[#7D7166] transition-colors hover:bg-[#E2D5BF] hover:text-[#9A3F22] disabled:cursor-not-allowed disabled:opacity-50"
                         >
                           {removing === category ? (
                             <Loader2
@@ -378,7 +378,7 @@ export default function ManageCategoriesModal({
               ))}
             </ul>
             {!listExpanded && categories.length > COLLAPSED_COUNT && (
-              <p className="pt-[10px] text-center text-[10px] uppercase tracking-[0.14em] text-[#5B6780] select-none">
+              <p className="pt-[10px] text-center text-[10px] uppercase tracking-[0.14em] text-[#7D7166] select-none">
                 …and {categories.length - COLLAPSED_COUNT} more
               </p>
             )}
@@ -386,14 +386,14 @@ export default function ManageCategoriesModal({
         </div>
 
         {/* Divider between category list and footer */}
-        <div className="border-t border-[#1F3358]" />
+        <div className="border-t border-[#D6C7AE]" />
 
         {/* Footer action — toggles the list between compact and full view */}
         <div className="flex items-center justify-center px-8 py-5">
           <button
             type="button"
             onClick={() => setListExpanded((prev) => !prev)}
-            className="cursor-pointer text-[11px] font-bold uppercase tracking-[0.1em] text-[#F2552C] transition-colors hover:text-[#FF8A5C] select-none"
+            className="cursor-pointer text-[11px] font-bold uppercase tracking-[0.1em] text-[#9A3F22] transition-colors hover:text-[#9A3F22] select-none"
           >
             {listExpanded
               ? `Collapse Categories (${categories.length})`

@@ -11,11 +11,11 @@ interface BrandCrestProps {
 }
 
 /**
- * The Union Era Enterprises logo mark (UE shield).
+ * The Union Era Enterprises logo (distressed sewing-machine crest).
  *
- * Sourced from /public/brand/logo-mark.svg. Keeping the mark in one place means
+ * Sourced from /public/brand/logo.png (dark ink, transparent). Keeping the mark in one place means
  * the header, footer, auth pages and admin can never drift apart.
- * Placeholder mark: swap the SVG for the final logo when it is ready.
+ * A white copy for dark backgrounds lives at /public/brand/logo-white.png.
  */
 export default function BrandCrest({
   size = 48,
@@ -25,7 +25,7 @@ export default function BrandCrest({
 }: BrandCrestProps) {
   return (
     <Image
-      src="/brand/logo-mark.svg"
+      src="/brand/logo.png"
       alt={alt}
       width={size}
       height={size}

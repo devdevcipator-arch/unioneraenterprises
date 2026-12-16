@@ -7,10 +7,10 @@ import Button from "@/components/ui/Button";
 export default function HeroSection() {
   return (
     <section className="relative w-full min-h-[calc(100vh-72px)] sm:min-h-[calc(100vh-80px)] flex items-center overflow-hidden bg-[#F6F0E6]">
-      {/* Background image (placeholder: replace with sportswear photography) */}
+      {/* Background art: stitched jersey, spool, fabric rolls and tape in the site palette */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/images/placeholders/hero.svg"
+          src="/images/hero-atelier.svg"
           alt="Union Era Enterprises sportswear"
           fill
           priority
@@ -18,8 +18,8 @@ export default function HeroSection() {
           className="object-cover object-right md:object-center select-none"
         />
         {/* Cinematic Gradient Overlays to preserve deep contrast on left while keeping the right side vivid */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#F6F0E6] via-[#F6F0E6]/85 to-transparent sm:via-[#F6F0E6]/70" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#F6F0E6] via-transparent to-[#F6F0E6]/50" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#F6F0E6] from-20% via-[#F6F0E6]/80 via-45% to-transparent to-70% md:via-[#F6F0E6]/40" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#F6F0E6] via-transparent via-25% to-transparent" />
       </div>
 
       {/* Content Container aligned with exact 48px padding */}
@@ -50,16 +50,16 @@ export default function HeroSection() {
             Sialkot. Sublimation, screen printing, embroidery and private-label
             finishing, shipped worldwide.
           </p>
+        </div>
 
-          {/* CTA Buttons */}
-          <div className="mt-8 sm:mt-10 flex flex-wrap gap-3 sm:gap-4">
-            <Button href="/shop" variant="primary">
-              EXPLORE CATALOGUE
-            </Button>
-            <Button href="/contact" variant="outline">
-              REQUEST A QUOTE
-            </Button>
-          </div>
+        {/* CTA Buttons: right-aligned from tablet up, left on phones */}
+        <div className="mt-8 sm:mt-10 flex flex-wrap gap-3 sm:gap-4 md:justify-end">
+          <Button href="/shop" variant="primary">
+            EXPLORE CATALOGUE
+          </Button>
+          <Button href="/contact" variant="outline">
+            REQUEST A QUOTE
+          </Button>
         </div>
       </div>
     </section>

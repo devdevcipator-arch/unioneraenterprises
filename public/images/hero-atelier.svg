@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F6F0E6"/>
+      <stop offset="0.55" stop-color="#F3EBDD"/>
+      <stop offset="1" stop-color="#E4D6BF"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.74" cy="0.42" r="0.42">
+      <stop offset="0" stop-color="#E8793A" stop-opacity="0.22"/>
+      <stop offset="0.55" stop-color="#9A3F22" stop-opacity="0.07"/>
+      <stop offset="1" stop-color="#9A3F22" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fadeRight" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0.35" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="0.75" stop-color="#fff" stop-opacity="1"/>
+    </linearGradient>
+    <mask id="rightOnly"><rect width="1920" height="1080" fill="url(#fadeRight)"/></mask>
+
+    <!-- Fine twill weave -->
+    <pattern id="weave" width="14" height="14" patternUnits="userSpaceOnUse">
+      <path d="M0 14 L14 0 M-3.5 3.5 L3.5 -3.5 M10.5 17.5 L17.5 10.5" stroke="#9A3F22" stroke-width="1" opacity="0.5"/>
+    </pattern>
+
+    <!-- Paper grain -->
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 0.12  0 0 0 0 0.10  0 0 0 0 0.08  0 0 0 0.55 0"/>
+    </filter>
+
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="14"/>
+      <feOffset dy="18"/>
+      <feColorMatrix values="0 0 0 0 0.24  0 0 0 0 0.16  0 0 0 0 0.10  0 0 0 0.22 0"/>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+
+    <linearGradient id="jersey" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#B04A28"/>
+      <stop offset="1" stop-color="#7A2F17"/>
+    </linearGradient>
+    <linearGradient id="rollInk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3A322B"/><stop offset="1" stop-color="#1F1A16"/>
+    </linearGradient>
+    <linearGradient id="rollRaw" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D8C8AE"/><stop offset="1" stop-color="#B9A585"/>
+    </linearGradient>
+    <linearGradient id="rollIron" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#A9472A"/><stop offset="1" stop-color="#7A2F17"/>
+    </linearGradient>
+
+    <path id="ringText" d="M1450 520 m-372 0 a372 372 0 1 1 744 0 a372 372 0 1 1 -744 0"/>
+  </defs>
+
+  <!-- Base -->
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <rect width="1920" height="1080" fill="url(#weave)" opacity="0.10" mask="url(#rightOnly)"/>
+  <rect width="1920" height="1080" fill="url(#glow)"/>
+
+  <!-- Crest ring (echoes the logo badge) -->
+  <g fill="none" stroke="#9A3F22">
+    <circle cx="1450" cy="520" r="405" stroke-width="2" opacity="0.16"/>
+    <circle cx="1450" cy="520" r="340" stroke-width="2.5" stroke-dasharray="12 12" opacity="0.28"/>
+  </g>
+  <text font-family="Arial Narrow, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="9" fill="#9A3F22" opacity="0.38">
+    <textPath xlink:href="#ringText" startOffset="0">APPAREL MANUFACTURING · SIALKOT · PAKISTAN · CUT · SEW · STITCH · SHIP WORLDWIDE ·</textPath>
+  </text>
+
+  <!-- Laurel sprigs flanking the ring -->
+  <g fill="#9A3F22" opacity="0.22">
+    <g transform="translate(1020 600) rotate(-12)">
+      <path d="M0 0 C-10 -60 -10 -130 10 -200" fill="none" stroke="#9A3F22" stroke-width="5"/>
+      <ellipse cx="-14" cy="-40" rx="10" ry="24" transform="rotate(-30 -14 -40)"/>
+      <ellipse cx="12" cy="-70" rx="10" ry="24" transform="rotate(30 12 -70)"/>
+      <ellipse cx="-12" cy="-105" rx="10" ry="24" transform="rotate(-30 -12 -105)"/>
+      <ellipse cx="14" cy="-135" rx="10" ry="24" transform="rotate(30 14 -135)"/>
+      <ellipse cx="-4" cy="-172" rx="9" ry="22" transform="rotate(-20 -4 -172)"/>
+    </g>
+    <g transform="translate(1862 600) rotate(12) scale(-1 1)">
+      <path d="M0 0 C-10 -60 -10 -130 10 -200" fill="none" stroke="#9A3F22" stroke-width="5"/>
+      <ellipse cx="-14" cy="-40" rx="10" ry="24" transform="rotate(-30 -14 -40)"/>
+      <ellipse cx="12" cy="-70" rx="10" ry="24" transform="rotate(30 12 -70)"/>
+      <ellipse cx="-12" cy="-105" rx="10" ry="24" transform="rotate(-30 -12 -105)"/>
+      <ellipse cx="14" cy="-135" rx="10" ry="24" transform="rotate(30 14 -135)"/>
+      <ellipse cx="-4" cy="-172" rx="9" ry="22" transform="rotate(-20 -4 -172)"/>
+    </g>
+  </g>
+
+  <!-- Thread running from the spool up to the hanger -->
+  <path d="M1128 590 C1150 470 1230 360 1300 300 S1420 200 1450 165" fill="none" stroke="#9A3F22" stroke-width="2.5" stroke-dasharray="3 7" opacity="0.55"/>
+
+  <!-- Jersey on hanger -->
+  <g transform="translate(1150 175) scale(1.5)" filter="url(#soft)">
+    <!-- hanger -->
+    <path d="M200 52 L200 30 C200 12 222 10 224 26" fill="none" stroke="#1F1A16" stroke-width="4" stroke-linecap="round"/>
+    <path d="M118 74 L200 50 L282 74" fill="none" stroke="#1F1A16" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- body -->
+    <path d="M140 60 L100 75 L40 130 L80 185 L115 160 L115 340 L285 340 L285 160 L320 185 L360 130 L300 75 L260 60 C250 90 225 105 200 105 C175 105 150 90 140 60 Z" fill="url(#jersey)"/>
+    <!-- collar band -->
+    <path d="M140 60 C150 90 175 105 200 105 C225 105 250 90 260 60 L250 57 C240 84 222 95 200 95 C178 95 160 84 150 57 Z" fill="#1F1A16" opacity="0.85"/>
+    <!-- sleeve stripes -->
+    <path d="M52 146 L90 177 M60 136 L97 168" stroke="#F6F0E6" stroke-width="5" opacity="0.9"/>
+    <path d="M348 146 L310 177 M340 136 L303 168" stroke="#F6F0E6" stroke-width="5" opacity="0.9"/>
+    <!-- side panels -->
+    <path d="M115 175 L135 175 L135 340 L115 340 Z M265 175 L285 175 L285 340 L265 340 Z" fill="#1F1A16" opacity="0.18"/>
+    <!-- stitching -->
+    <g fill="none" stroke="#F6F0E6" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.75">
+      <path d="M121 330 L279 330"/>
+      <path d="M48 128 L106 80 M352 128 L294 80"/>
+      <path d="M122 168 L122 330 M278 168 L278 330"/>
+      <path d="M146 64 C156 96 178 111 200 111 C222 111 244 96 254 64"/>
+    </g>
+    <!-- chest mark + number -->
+    <text x="200" y="152" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-weight="700" letter-spacing="3" fill="#F6F0E6" opacity="0.9">UNION ERA</text>
+    <text x="200" y="265" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="104" font-weight="700" fill="#F6F0E6" opacity="0.92">07</text>
+    <!-- hang tag -->
+    <path d="M276 72 L292 110" stroke="#1F1A16" stroke-width="1.5"/>
+    <g transform="translate(282 108) rotate(-14)">
+      <rect x="0" y="0" width="34" height="50" rx="4" fill="#FCF9F3" stroke="#C9B79C"/>
+      <circle cx="17" cy="8" r="3" fill="#C9B79C"/>
+      <path d="M7 22 H27 M7 30 H23 M7 38 H25" stroke="#9A3F22" stroke-width="2"/>
+    </g>
+  </g>
+
+  <!-- Thread spool -->
+  <g transform="translate(1070 585)" filter="url(#soft)">
+    <rect x="0" y="0" width="120" height="20" rx="6" fill="#C9B79C"/>
+    <rect x="12" y="20" width="96" height="120" fill="#9A3F22"/>
+    <g stroke="#7A2F17" stroke-width="2" opacity="0.7">
+      <path d="M12 34 H108 M12 48 H108 M12 62 H108 M12 76 H108 M12 90 H108 M12 104 H108 M12 118 H108 M12 132 H108"/>
+    </g>
+    <rect x="12" y="20" width="22" height="120" fill="#FCF9F3" opacity="0.14"/>
+    <rect x="0" y="140" width="120" height="20" rx="6" fill="#B9A585"/>
+    <!-- needle -->
+    <g transform="translate(140 40) rotate(28)">
+      <path d="M0 0 L5 0 L3.5 120 L1.5 120 Z" fill="#5A5048"/>
+      <ellipse cx="2.5" cy="10" rx="1.4" ry="4" fill="#F3EBDD"/>
+    </g>
+  </g>
+
+  <!-- Fabric rolls -->
+  <g transform="translate(1640 520) scale(0.82)" filter="url(#soft)">
+    <g>
+      <rect x="0" y="120" width="250" height="78" rx="6" fill="url(#rollInk)"/>
+      <ellipse cx="0" cy="159" rx="20" ry="39" fill="#3A322B"/>
+      <g fill="none" stroke="#5A5048" stroke-width="2"><ellipse cx="0" cy="159" rx="14" ry="28"/><ellipse cx="0" cy="159" rx="8" ry="16"/></g>
+    </g>
+    <g>
+      <rect x="22" y="44" width="230" height="78" rx="6" fill="url(#rollIron)"/>
+      <ellipse cx="22" cy="83" rx="20" ry="39" fill="#B04A28"/>
+      <g fill="none" stroke="#7A2F17" stroke-width="2"><ellipse cx="22" cy="83" rx="14" ry="28"/><ellipse cx="22" cy="83" rx="8" ry="16"/></g>
+    </g>
+    <g>
+      <rect x="60" y="-30" width="200" height="76" rx="6" fill="url(#rollRaw)"/>
+      <ellipse cx="60" cy="8" rx="19" ry="38" fill="#E4D6BF"/>
+      <g fill="none" stroke="#B9A585" stroke-width="2"><ellipse cx="60" cy="8" rx="13" ry="27"/><ellipse cx="60" cy="8" rx="7" ry="15"/></g>
+    </g>
+  </g>
+
+  <!-- Measuring tape across the lower edge -->
+  <g>
+    <path d="M900 1010 C1150 930 1380 905 1600 925 S1880 975 1960 950" fill="none" stroke="#E9D9A8" stroke-width="34" stroke-linecap="round" opacity="0.9"/>
+    <path d="M900 1010 C1150 930 1380 905 1600 925 S1880 975 1960 950" fill="none" stroke="#1F1A16" stroke-width="14" stroke-dasharray="1.6 11" transform="translate(0 -8)" opacity="0.55"/>
+    <path d="M900 1010 C1150 930 1380 905 1600 925 S1880 975 1960 950" fill="none" stroke="#1F1A16" stroke-width="22" stroke-dasharray="2 62" transform="translate(0 -4)" opacity="0.6"/>
+  </g>
+
+  <!-- Scattered cross-stitch marks -->
+  <g stroke="#9A3F22" stroke-width="2.5" stroke-linecap="round" opacity="0.35">
+    <path d="M985 250 l14 14 M999 250 l-14 14"/>
+    <path d="M1890 330 l12 12 M1902 330 l-12 12"/>
+    <path d="M1580 120 l10 10 M1590 120 l-10 10"/>
+    <path d="M1090 860 l12 12 M1102 860 l-12 12"/>
+  </g>
+
+  <!-- Grain over everything -->
+  <rect width="1920" height="1080" filter="url(#grain)" opacity="0.18"/>
+</svg>

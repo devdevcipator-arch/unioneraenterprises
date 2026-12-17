@@ -217,6 +217,11 @@ export default function ShopPage() {
             reach the 15% IntersectionObserver threshold on mobile (tall
             single-column grid), which left the whole page permanently hidden.
             Each block below reveals independently instead. */}
+        {/* What We Manufacture — expanding image panels */}
+        <div data-reveal className="mb-16 sm:mb-24">
+          <ManufactureAccordion />
+        </div>
+
         {/* Page Title */}
         <div
           data-reveal
@@ -438,11 +443,6 @@ export default function ShopPage() {
               ))}
             </div>
           )}
-
-          {/* What We Manufacture — expanding image panels */}
-          <div data-reveal className="mt-16 sm:mt-24">
-            <ManufactureAccordion />
-          </div>
 
           {/* Bulk Orders & B2B Partnerships Banner */}
           <div

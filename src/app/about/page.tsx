@@ -112,7 +112,7 @@ export default function AboutPage() {
         {/* SECTION 2: WHAT WE MANUFACTURE (IMAGE ACCORDION) */}
         {/* ======================================================== */}
         <SectionReveal>
-          <div className="w-full px-6 sm:px-8 md:px-[48px] max-w-7xl mx-auto pt-16 sm:pt-24 lg:pt-28">
+          <div className="w-full px-6 sm:px-8 md:px-[48px] max-w-7xl mx-auto pt-10 sm:pt-16 lg:pt-24">
             <ManufactureAccordion />
           </div>
         </SectionReveal>
@@ -121,41 +121,43 @@ export default function AboutPage() {
         {/* SECTION 3: THE PILLARS OF OUR CRAFT (4 CARDS) */}
         {/* ======================================================== */}
         <SectionReveal withDivider={false}>
-          <div className="w-full px-6 sm:px-8 md:px-[48px] max-w-7xl mx-auto py-16 sm:py-24 lg:py-28">
+          <div className="w-full px-6 sm:px-8 md:px-[48px] max-w-7xl mx-auto pt-14 pb-4 sm:pt-20 sm:pb-6 lg:pt-28 lg:pb-10">
             {/* Centered Eyebrow & Main Title */}
-            <div className="text-center mb-12 sm:mb-16">
-              <span className="text-[10px] sm:text-xs uppercase font-bold tracking-[0.25em] sm:tracking-[0.3em] text-[#9A3F22] mb-3 block">
+            <div className="text-center mb-8 sm:mb-12 lg:mb-16">
+              <span className="text-[11px] sm:text-xs uppercase font-bold tracking-[0.25em] sm:tracking-[0.3em] text-[#9A3F22] mb-3 block">
                 OUR STANDARD OF EXCELLENCE
               </span>
-              <h2 className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-normal text-[#1F1A16] tracking-[0.04em]">
+              <h2 className="font-serif text-[28px] min-[375px]:text-3xl sm:text-4xl lg:text-[42px] font-normal text-[#1F1A16] tracking-[0.04em]">
                 How We Deliver Quality
               </h2>
             </div>
 
             {/* 4 Pillars Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-6 lg:gap-7">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-5 xl:gap-7">
               {pillars.map((pillar) => {
                 const IconComponent = pillar.icon;
                 return (
                   <div
                     key={pillar.title}
                     data-reveal
-                    className="group rounded-[22px] border border-[#C9B79C]/60 bg-[#FCF9F3] p-7 sm:p-8 flex flex-col justify-start transition-all duration-300 hover:border-[#9A3F22]/80 hover:-translate-y-1 hover:shadow-[0_16px_35px_rgba(60,40,25,0.10)]"
+                    className="group rounded-[22px] border border-[#C9B79C]/60 bg-[#FCF9F3] p-5 sm:p-7 lg:p-6 xl:p-8 flex items-start gap-4 sm:flex-col sm:gap-0 transition-all duration-300 hover:border-[#9A3F22]/80 hover:-translate-y-1 hover:shadow-[0_16px_35px_rgba(60,40,25,0.10)]"
                   >
-                    {/* Gold Circular Icon Container */}
-                    <div className="w-12 h-12 rounded-full border border-[#9A3F22]/50 bg-[#EADFCC] flex items-center justify-center text-[#9A3F22] mb-6 sm:mb-7 transition-transform duration-300 group-hover:scale-105 group-hover:border-[#9A3F22]">
+                    {/* Gold Circular Icon Container (beside the text on phones, above it from sm) */}
+                    <div className="w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-full border border-[#9A3F22]/50 bg-[#EADFCC] flex items-center justify-center text-[#9A3F22] sm:mb-6 transition-transform duration-300 group-hover:scale-105 group-hover:border-[#9A3F22]">
                       <IconComponent className="w-5 h-5 text-[#9A3F22] group-hover:text-[#7A2F17] transition-colors" />
                     </div>
 
-                    {/* Pillar Title */}
-                    <h3 className="font-serif text-base sm:text-lg lg:text-xl font-normal text-[#1F1A16] mb-3 leading-snug">
-                      {pillar.title}
-                    </h3>
+                    <div className="min-w-0">
+                      {/* Pillar Title */}
+                      <h3 className="font-serif text-lg xl:text-xl font-normal text-[#1F1A16] mb-1.5 sm:mb-3 leading-snug">
+                        {pillar.title}
+                      </h3>
 
-                    {/* Pillar Description */}
-                    <p className="text-xs sm:text-[13px] text-[#5A5048] leading-relaxed font-light">
-                      {pillar.description}
-                    </p>
+                      {/* Pillar Description */}
+                      <p className="text-sm text-[#5A5048] leading-relaxed font-light">
+                        {pillar.description}
+                      </p>
+                    </div>
                   </div>
                 );
               })}
@@ -167,7 +169,7 @@ export default function AboutPage() {
         {/* SECTION 4: CTA - START YOUR ORDER */}
         {/* ======================================================== */}
         <SectionReveal withDivider={false}>
-          <div className="relative w-full py-20 sm:py-28 lg:py-32 px-6 sm:px-8 md:px-[48px] overflow-hidden">
+          <div className="relative w-full py-12 sm:py-16 lg:py-24 px-6 sm:px-8 md:px-[48px] overflow-hidden">
             {/* Background Workshop Image with Dark Atmospheric Overlay */}
             <div className="absolute inset-0 z-0">
               <Image
@@ -184,22 +186,22 @@ export default function AboutPage() {
             </div>
 
             {/* Central Callout Card */}
-            <div className="relative z-10 max-w-4xl mx-auto rounded-[28px] border border-[#C9B79C]/50 bg-[#FCF9F3]/92 backdrop-blur-md px-6 py-12 sm:px-14 sm:py-16 md:px-20 md:py-20 text-center shadow-[0_25px_60px_rgba(60,40,25,0.10)]">
-              <h2 className="font-serif text-2xl sm:text-3xl lg:text-[42px] font-normal text-[#1F1A16] leading-tight sm:leading-snug mb-4 sm:mb-5">
+            <div className="relative z-10 max-w-4xl mx-auto rounded-[28px] border border-[#C9B79C]/50 bg-[#FCF9F3]/92 backdrop-blur-md px-5 py-10 sm:px-8 sm:py-14 lg:px-20 lg:py-20 text-center shadow-[0_25px_60px_rgba(60,40,25,0.10)]">
+              <h2 className="font-serif text-[28px] sm:text-4xl lg:text-[42px] font-normal text-[#1F1A16] leading-tight sm:leading-snug mb-4 sm:mb-5">
                 Ready to Build <br />
                 Your Next Kit?
               </h2>
 
-              <p className="max-w-xl mx-auto text-xs sm:text-[14px] text-[#5A5048] leading-relaxed font-light mb-8 sm:mb-10">
+              <p className="max-w-xl mx-auto text-sm sm:text-[15px] text-[#5A5048] leading-relaxed font-light mb-8 sm:mb-10">
                 Browse our catalogue of uniforms, activewear and streetwear, or send us your
                 design for a free mockup and quotation.
               </p>
 
-              {/* Action Buttons: Accent VIEW CATALOGUE & Green INQUIRE VIA WHATSAPP */}
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
+              {/* Action Buttons: stacked at equal width until both labels fit on one line (md) */}
+              <div className="flex flex-col md:flex-row items-center justify-center gap-3 sm:gap-4 lg:gap-6">
                 <Link
                   href="/shop"
-                  className="btn-union inline-flex items-center justify-center w-full sm:w-auto px-8 sm:px-9 py-3.5 sm:py-4 bg-gradient-to-r from-[#9A3F22] to-[#9A3F22] text-[#FCF9F3] font-bold text-xs sm:text-[13px] uppercase tracking-[0.22em] shadow-[0_8px_25px_rgba(154,63,34,0.3)] hover:brightness-105 transition-all cursor-pointer"
+                  className="btn-union inline-flex items-center justify-center w-full max-w-[340px] md:w-auto px-3 sm:px-8 py-4 whitespace-nowrap bg-gradient-to-r from-[#9A3F22] to-[#9A3F22] text-[#FCF9F3] font-bold text-xs sm:text-[13px] uppercase tracking-[0.22em] shadow-[0_8px_25px_rgba(154,63,34,0.3)] hover:brightness-105 transition-all cursor-pointer"
                 >
                   VIEW CATALOGUE
                 </Link>
@@ -208,7 +210,7 @@ export default function AboutPage() {
                   href={customOrderWhatsAppUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-union inline-flex items-center justify-center gap-2.5 w-full sm:w-auto px-8 py-3.5 sm:px-9 sm:py-4 rounded-md sm:rounded-lg bg-[#25D366] text-white font-bold text-xs sm:text-[13px] uppercase tracking-[0.18em] shadow-[0_8px_25px_rgba(37,211,102,0.3)] hover:bg-[#20bd5a] hover:shadow-[0_12px_32px_rgba(37,211,102,0.45)] transition-all cursor-pointer"
+                  className="btn-union inline-flex items-center justify-center gap-2 sm:gap-2.5 w-full max-w-[340px] md:w-auto px-3 sm:px-8 py-4 whitespace-nowrap rounded-md sm:rounded-lg bg-[#25D366] text-white font-bold text-xs sm:text-[13px] uppercase tracking-[0.18em] shadow-[0_8px_25px_rgba(37,211,102,0.3)] hover:bg-[#20bd5a] hover:shadow-[0_12px_32px_rgba(37,211,102,0.45)] transition-all cursor-pointer"
                 >
                   <svg
                     className="w-5 h-5 fill-current flex-shrink-0"

@@ -54,14 +54,14 @@ export default function ManufactureAccordion() {
   return (
     <div className="w-full">
       <div className="text-center mb-8 sm:mb-12">
-        <h2 className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#1F1A16]">
+        <h2 className="font-serif text-[28px] min-[375px]:text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#1F1A16]">
           What We Manufacture
         </h2>
         <div className="w-14 sm:w-16 h-[2.5px] bg-[#9A3F22] mx-auto mt-3.5 shadow-[0_0_10px_rgba(154,63,34,0.5)]" />
       </div>
 
       {/* Fixed height, so opening a panel never moves the rest of the page */}
-      <div className="flex flex-col lg:flex-row gap-2.5 lg:gap-3 h-[680px] lg:h-[460px]">
+      <div className="flex flex-col lg:flex-row gap-2.5 lg:gap-3 h-[600px] sm:h-[680px] lg:h-[460px]">
         {PANELS.map((panel) => {
           const isActive = active === panel.id;
           return (
@@ -129,9 +129,10 @@ export default function ManufactureAccordion() {
                 </div>
               </div>
 
+              {/* Tap hint: hidden only where panels open on hover */}
               <Plus
                 aria-hidden="true"
-                className={`lg:hidden pointer-events-none absolute right-4 top-4 w-5 h-5 text-[#FCF9F3] transition-transform duration-300 motion-reduce:transition-none ${
+                className={`lg:[@media(hover:hover)]:hidden pointer-events-none absolute right-4 top-4 w-5 h-5 text-[#FCF9F3] transition-transform duration-300 motion-reduce:transition-none ${
                   isActive ? "rotate-45" : ""
                 }`}
               />

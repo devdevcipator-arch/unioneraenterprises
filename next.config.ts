@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   // Marks this app as undergoing the agent-driven security upgrade
-  // (Next.js 16.4.0 → 16.4.3, published security advisory).
+  // (Next.js 16.4.3 → 16.4.6, published security advisories).
   experimental: {
     agentUpgrade: "security",
   },

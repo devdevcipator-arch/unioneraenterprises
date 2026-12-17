@@ -4,6 +4,7 @@ import React, { useState, useMemo, useRef, useEffect } from "react";
 import Image from "next/image";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import ManufactureAccordion from "@/components/ManufactureAccordion";
 import RevealObserver from "@/components/RevealObserver";
 import BrandCrest from "@/components/BrandCrest";
 import { Search, ChevronDown, Check } from "lucide-react";
@@ -437,6 +438,11 @@ export default function ShopPage() {
               ))}
             </div>
           )}
+
+          {/* What We Manufacture — expanding image panels */}
+          <div data-reveal className="mt-16 sm:mt-24">
+            <ManufactureAccordion />
+          </div>
 
           {/* Bulk Orders & B2B Partnerships Banner */}
           <div

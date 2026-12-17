@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import ManufactureAccordion from "@/components/ManufactureAccordion";
 import RevealObserver from "@/components/RevealObserver";
 import SectionReveal from "@/components/ui/SectionReveal";
 import { Shield, Zap, Globe, PenTool } from "lucide-react";
@@ -105,7 +106,16 @@ export default function AboutPage() {
         </SectionReveal>
 
         {/* ======================================================== */}
-        {/* SECTION 2: THE PILLARS OF OUR CRAFT (4 CARDS) */}
+        {/* SECTION 2: WHAT WE MANUFACTURE (IMAGE ACCORDION) */}
+        {/* ======================================================== */}
+        <SectionReveal>
+          <div className="w-full px-6 sm:px-8 md:px-[48px] max-w-7xl mx-auto pt-16 sm:pt-24 lg:pt-28">
+            <ManufactureAccordion />
+          </div>
+        </SectionReveal>
+
+        {/* ======================================================== */}
+        {/* SECTION 3: THE PILLARS OF OUR CRAFT (4 CARDS) */}
         {/* ======================================================== */}
         <SectionReveal withDivider={false}>
           <div className="w-full px-6 sm:px-8 md:px-[48px] max-w-7xl mx-auto py-16 sm:py-24 lg:py-28">
@@ -151,7 +161,7 @@ export default function AboutPage() {
         </SectionReveal>
 
         {/* ======================================================== */}
-        {/* SECTION 3: CTA - START YOUR ORDER */}
+        {/* SECTION 4: CTA - START YOUR ORDER */}
         {/* ======================================================== */}
         <SectionReveal withDivider={false}>
           <div className="relative w-full py-20 sm:py-28 lg:py-32 px-6 sm:px-8 md:px-[48px] overflow-hidden">

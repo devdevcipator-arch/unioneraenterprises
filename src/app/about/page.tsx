@@ -7,6 +7,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ManufactureAccordion from "@/components/ManufactureAccordion";
 import RevealObserver from "@/components/RevealObserver";
+import SewingMachineScene from "@/components/SewingMachineScene";
 import SectionReveal from "@/components/ui/SectionReveal";
 import { Shield, Zap, Globe, PenTool } from "lucide-react";
 import { BRAND, whatsappLink } from "@/lib/brand";
@@ -57,8 +58,8 @@ export default function AboutPage() {
             {/* Full-bleed background (placeholder image) */}
             <div className="absolute inset-0 z-0">
               <Image
-                src="/images/placeholders/hero.svg"
-                alt="Union Era Enterprises sportswear range"
+                src="/images/placeholders/hero-plain.svg"
+                alt=""
                 fill
                 priority
                 sizes="100vw"
@@ -73,8 +74,8 @@ export default function AboutPage() {
               <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#F6F0E6] via-[#F6F0E6]/50 to-transparent pointer-events-none" />
             </div>
 
-            {/* Content Container (Left-aligned) */}
-            <div className="relative z-10 w-full px-6 sm:px-8 md:px-[48px] max-w-7xl mx-auto">
+            {/* Copy on the left, sewing machine on the right (stacked below lg) */}
+            <div className="relative z-10 w-full px-6 sm:px-8 md:px-[48px] max-w-7xl mx-auto grid items-center gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-10">
               <div className="max-w-2xl">
                 {/* Subtle Gold Accent Bar */}
                 <div className="w-14 h-[3.5px] bg-[#9A3F22] mb-6 sm:mb-8 shadow-[0_0_12px_rgba(154,63,34,0.5)]" />
@@ -101,6 +102,7 @@ export default function AboutPage() {
                   brands to turn their designs into match-ready kit.
                 </p>
               </div>
+              <SewingMachineScene className="w-full h-auto max-w-[440px] lg:max-w-[600px] mx-auto" />
             </div>
           </div>
         </SectionReveal>

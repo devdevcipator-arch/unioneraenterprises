@@ -54,7 +54,7 @@ export default function AboutPage() {
         {/* SECTION 1: HERO - ABOUT UNION ERA */}
         {/* ======================================================== */}
         <SectionReveal>
-          <div className="relative w-full overflow-hidden min-h-[520px] sm:min-h-[580px] lg:min-h-[640px] flex items-center py-20 sm:py-28 lg:py-32">
+          <div className="relative w-full overflow-hidden lg:min-h-[min(640px,calc(100svh-81px))] flex items-center pt-10 pb-12 sm:py-12 lg:py-[clamp(48px,9vh,112px)]">
             {/* Full-bleed background (placeholder image) */}
             <div className="absolute inset-0 z-0">
               <Image
@@ -74,8 +74,8 @@ export default function AboutPage() {
               <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#F6F0E6] via-[#F6F0E6]/50 to-transparent pointer-events-none" />
             </div>
 
-            {/* Copy on the left, sewing machine on the right (stacked below lg) */}
-            <div className="relative z-10 w-full px-6 sm:px-8 md:px-[48px] max-w-7xl mx-auto grid items-center gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-10">
+            {/* Copy on the left, sewing machine on the right (stacked on phones, below sm) */}
+            <div className="relative z-10 w-full px-6 sm:px-8 md:px-[48px] max-w-7xl mx-auto grid items-center gap-8 sm:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] sm:gap-6 lg:gap-10">
               <div className="max-w-2xl">
                 {/* Subtle Gold Accent Bar */}
                 <div className="w-14 h-[3.5px] bg-[#9A3F22] mb-6 sm:mb-8 shadow-[0_0_12px_rgba(154,63,34,0.5)]" />
@@ -83,26 +83,27 @@ export default function AboutPage() {
                 {/* Main Headline — typography standardized to the Home hero
                     (HeroSection.tsx): bold condensed display + italic accent */}
                 <h1 className="flex flex-col select-none break-words max-w-full mb-6 sm:mb-7">
-                  <span className="font-serif font-bold text-2xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-[68px] tracking-wide sm:tracking-[0.04em] text-[#9A3F22] leading-[1.15] sm:leading-[1.08] uppercase drop-shadow-[0_2px_12px_rgba(60,40,25,0.10)]">
+                  <span className="font-serif font-bold text-[clamp(34px,10.5vw,44px)] sm:text-[clamp(34px,5.4vw,60px)] xl:text-[68px] tracking-wide sm:tracking-[0.04em] text-[#9A3F22] leading-[1.15] sm:leading-[1.08] uppercase drop-shadow-[0_2px_12px_rgba(60,40,25,0.10)]">
                     Made in Sialkot,
                   </span>
                   <span
                     style={{ fontFamily: "var(--font-accent), serif" }}
-                    className="italic font-normal text-2xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-[70px] text-[#9A3F22] leading-[1.15] sm:leading-[1.12] mt-1 break-words drop-shadow-[0_2px_12px_rgba(60,40,25,0.10)]"
+                    className="italic font-normal text-[clamp(34px,10.5vw,44px)] sm:text-[clamp(34px,5.4vw,60px)] xl:text-[70px] text-[#9A3F22] leading-[1.15] sm:leading-[1.12] mt-1 break-words drop-shadow-[0_2px_12px_rgba(60,40,25,0.10)]"
                   >
                     Worn Worldwide
                   </span>
                 </h1>
 
                 {/* Paragraph Copy — body typography standardized to the Home hero */}
-                <p className="mt-6 sm:mt-8 max-w-xl text-sm sm:text-base md:text-[17px] text-[#1F1A16]/85 leading-relaxed font-light drop-shadow-[0_1px_4px_rgba(60,40,25,0.10)]">
+                <p className="mt-5 lg:mt-8 max-w-xl text-[15px] lg:text-[17px] text-[#1F1A16]/85 leading-relaxed font-light drop-shadow-[0_1px_4px_rgba(60,40,25,0.10)]">
                   {BRAND.name} is a Sialkot-based manufacturer and exporter of
                   custom sportswear, fitness apparel, casual clothing and sports goods.
                   For over a decade we have partnered with clubs, wholesalers and retail
                   brands to turn their designs into match-ready kit.
                 </p>
               </div>
-              <SewingMachineScene className="w-full h-auto max-w-[440px] lg:max-w-[600px] mx-auto" />
+              {/* Width is also capped by viewport height so the square scene fits short screens */}
+              <SewingMachineScene className="w-full h-auto max-w-[320px] sm:max-w-[min(600px,max(260px,calc(100svh-260px)))] mx-auto" />
             </div>
           </div>
         </SectionReveal>

@@ -120,14 +120,15 @@ export default function HeroSection() {
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#F6F0E6] from-15% via-[#F6F0E6]/50 via-45% to-transparent to-75%" />
 
-        {/* Measuring tape pinned to the bottom-left edge (animated SVG) */}
-        <div className="pointer-events-none absolute bottom-0 left-0 w-[55vw] max-w-[1100px] aspect-[1060/60]">
+        {/* Measuring tape pinned to the bottom-left edge (animated SVG). The minimum
+            width keeps its numbers readable on phones; the section clips the rest. */}
+        <div className="pointer-events-none absolute bottom-0 left-0 w-[55vw] min-w-[640px] max-w-[1100px] aspect-[1060/60]">
           <Image
             src="/images/hero-tape.svg"
             alt=""
             aria-hidden
             fill
-            sizes="55vw"
+            sizes="(max-width: 1163px) 640px, 55vw"
             className="object-contain object-left-bottom select-none"
           />
         </div>

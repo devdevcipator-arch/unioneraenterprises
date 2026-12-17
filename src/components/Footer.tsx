@@ -22,8 +22,8 @@ const quickLinks = [
  */
 export default function Footer({ activePath = "/" }: FooterProps) {
   const socials = [
+    { label: "FB", name: "Facebook", href: BRAND.social.facebook },
     { label: "IG", name: "Instagram", href: BRAND.social.instagram },
-    { label: "IN", name: "LinkedIn", href: BRAND.social.linkedin },
     { label: "WA", name: "WhatsApp", href: whatsappLink() },
   ];
 

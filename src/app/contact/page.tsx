@@ -5,7 +5,7 @@ import Image from "next/image";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import RevealObserver from "@/components/RevealObserver";
-import { MapPin, Phone, Mail, CheckCircle2 } from "lucide-react";
+import { MapPin, Phone, Mail, Share2, CheckCircle2 } from "lucide-react";
 import { BRAND, whatsappLink } from "@/lib/brand";
 
 export default function ContactPage() {
@@ -150,6 +150,36 @@ export default function ContactPage() {
                         >
                           {BRAND.email}
                         </a>
+                      </div>
+                    </div>
+
+                    {/* Social */}
+                    <div className="flex items-start gap-3.5">
+                      <div className="mt-0.5 text-[#9A3F22] flex-shrink-0">
+                        <Share2 className="w-4 h-4 text-[#9A3F22]" />
+                      </div>
+                      <div>
+                        <span className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-[#9A3F22]">
+                          Follow Us
+                        </span>
+                        <div className="flex gap-5 text-xs sm:text-[13px] text-[#5A5048] font-light">
+                          <a
+                            href={BRAND.social.facebook}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="py-1 underline decoration-[#C9B79C] underline-offset-4 hover:text-[#9A3F22] transition-colors"
+                          >
+                            Facebook
+                          </a>
+                          <a
+                            href={BRAND.social.instagram}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="py-1 underline decoration-[#C9B79C] underline-offset-4 hover:text-[#9A3F22] transition-colors"
+                          >
+                            Instagram
+                          </a>
+                        </div>
                       </div>
                     </div>
                   </div>

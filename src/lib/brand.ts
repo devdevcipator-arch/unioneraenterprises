@@ -1,8 +1,8 @@
 /**
  * Union Era Enterprises — single source of truth for brand identity.
  *
- * ⚠️ PLACEHOLDER DATA: phone, WhatsApp, email, address and social links below
- * are dummy values. Replace them with the real company details before launch.
+ * ⚠️ PLACEHOLDER DATA: the address below is still a dummy value. Replace it
+ * with the real company address before launch.
  */
 export const BRAND = {
   name: "Union Era Enterprises",
@@ -13,18 +13,18 @@ export const BRAND = {
   description:
     "Sialkot-based manufacturer and exporter of custom sportswear, team uniforms, fitness apparel and streetwear for clubs, brands and wholesalers worldwide.",
 
-  // --- Contact (dummy) ---
+  // --- Contact ---
+  // TODO: dummy address
   address: "Plot 00, Small Industrial Estate, Sialkot, Punjab, Pakistan",
-  phoneDisplay: "+92 300 0000000",
-  phoneHref: "tel:+923000000000",
-  whatsappNumber: "923000000000",
+  phoneDisplay: "+92 324 6240224",
+  phoneHref: "tel:+923246240224",
+  whatsappNumber: "923246240224",
   email: "info@unioneraenterprises.com",
 
-  // --- Social (dummy) ---
+  // --- Social ---
   social: {
-    instagram: "https://www.instagram.com/",
-    linkedin: "https://www.linkedin.com/",
-    facebook: "https://www.facebook.com/",
+    facebook: "https://www.facebook.com/share/1AHN1z3ZUx/",
+    instagram: "https://www.instagram.com/unioneraenterprises",
   },
 } as const;
 

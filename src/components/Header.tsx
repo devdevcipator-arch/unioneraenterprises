@@ -67,7 +67,7 @@ export default function Header({ activePath = "/" }: HeaderProps) {
         {/* Desktop links */}
         <nav
           aria-label="Main"
-          className="hidden md:flex items-center gap-1 lg:gap-2"
+          className="hidden lg:flex items-center gap-2"
         >
           {navLinks.map((link) => {
             const isActive = activePath === link.href;
@@ -76,7 +76,7 @@ export default function Header({ activePath = "/" }: HeaderProps) {
                 key={link.href}
                 href={link.href}
                 aria-current={isActive ? "page" : undefined}
-                className={`relative inline-flex items-center gap-2 rounded-full px-3.5 lg:px-4 py-2 font-label text-[11px] lg:text-xs uppercase transition-colors duration-200 ${
+                className={`relative inline-flex items-center gap-2 rounded-full px-4 py-2 font-label text-xs uppercase transition-colors duration-200 ${
                   isActive
                     ? "bg-[#EADFCC] text-[#1F1A16]"
                     : "text-[#5A5048] hover:text-[#1F1A16] hover:bg-[#EADFCC]/60"
@@ -104,7 +104,7 @@ export default function Header({ activePath = "/" }: HeaderProps) {
           <button
             type="button"
             onClick={() => setMobileMenuOpen((open) => !open)}
-            className="md:hidden inline-flex items-center gap-2 rounded-full border border-[#1F1A16] px-4 py-2.5 font-label text-[11px] uppercase text-[#1F1A16] transition-colors hover:bg-[#1F1A16] hover:text-[#F6F0E6]"
+            className="lg:hidden inline-flex items-center gap-2 rounded-full border border-[#1F1A16] px-4 py-2.5 font-label text-[11px] uppercase text-[#1F1A16] transition-colors hover:bg-[#1F1A16] hover:text-[#F6F0E6]"
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-menu"
             aria-label="Toggle navigation menu"
@@ -126,7 +126,7 @@ export default function Header({ activePath = "/" }: HeaderProps) {
       {mobileMenuOpen && (
         <div
           id="mobile-menu"
-          className="md:hidden animate-union-dropdown border-t border-[#C9B79C]/70 bg-[#F6F0E6] px-5 sm:px-8 pt-4 pb-8"
+          className="lg:hidden animate-union-dropdown max-h-[calc(100dvh-72px)] sm:max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain border-t border-[#C9B79C]/70 bg-[#F6F0E6] px-5 sm:px-8 md:px-[48px] pt-4 pb-8"
         >
           <nav aria-label="Mobile" className="flex flex-col">
             {navLinks.map((link, i) => {

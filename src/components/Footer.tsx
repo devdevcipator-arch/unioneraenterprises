@@ -30,9 +30,9 @@ export default function Footer({ activePath = "/" }: FooterProps) {
   return (
     <footer className="w-full bg-[#EADFCC] border-t border-[#C9B79C] text-[#1F1A16]">
       <div className="w-full px-5 sm:px-8 md:px-[48px] pt-16 sm:pt-20 pb-12">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-16">
           {/* Brand block */}
-          <div className="md:col-span-5 space-y-6">
+          <div className="md:col-span-2 lg:col-span-5 space-y-6">
             <Link href="/" className="inline-flex items-center gap-3 group">
               <BrandCrest
                 size={40}
@@ -69,7 +69,7 @@ export default function Footer({ activePath = "/" }: FooterProps) {
           </div>
 
           {/* Quick links */}
-          <div className="md:col-span-3">
+          <div className="lg:col-span-3">
             <h3 className="font-label text-[11px] uppercase text-[#5A5048] pb-4 mb-4 border-b border-[#C9B79C]">
               Quick links
             </h3>
@@ -99,7 +99,7 @@ export default function Footer({ activePath = "/" }: FooterProps) {
           </div>
 
           {/* Contact */}
-          <div className="md:col-span-4">
+          <div className="lg:col-span-4">
             <h3 className="font-label text-[11px] uppercase text-[#5A5048] pb-4 mb-4 border-b border-[#C9B79C]">
               Contact
             </h3>

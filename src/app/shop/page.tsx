@@ -4,6 +4,7 @@ import React, { useState, useMemo, useRef, useEffect } from "react";
 import Image from "next/image";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import RevealObserver from "@/components/RevealObserver";
 import BrandCrest from "@/components/BrandCrest";
 import { Search, ChevronDown, Check } from "lucide-react";
 import { fetchCategories, fetchProducts } from "@/lib/catalog";
@@ -524,6 +525,7 @@ export default function ShopPage() {
 
       {/* Footer */}
       <Footer />
+      <RevealObserver />
     </div>
   );
 }

@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import RevealObserver from "@/components/RevealObserver";
 import { MapPin, Phone, Mail, CheckCircle2 } from "lucide-react";
 import { BRAND, whatsappLink } from "@/lib/brand";
 
@@ -311,6 +312,7 @@ export default function ContactPage() {
 
       {/* Footer with activePath set to /contact */}
       <Footer activePath="/contact" />
+      <RevealObserver />
     </div>
   );
 }

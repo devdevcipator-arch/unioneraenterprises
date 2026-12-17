@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Newsreader, Martian_Mono } from "next/font/google";
 import "./globals.css";
-import RevealObserver from "@/components/RevealObserver";
 import { BRAND } from "@/lib/brand";
 
 // Kilnhouse type system.
@@ -46,7 +45,6 @@ export default function RootLayout({
       className={`${grotesque.variable} ${accent.variable} ${label.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-[#F6F0E6] text-[#1F1A16]">
-        <RevealObserver />
         {children}
       </body>
     </html>

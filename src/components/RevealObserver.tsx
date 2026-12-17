@@ -6,7 +6,11 @@ import { usePathname } from "next/navigation";
 /**
  * RevealObserver
  *
- * Global scroll-triggered animation driver for every element marked with
+ * Scroll-triggered animation driver. Render it once inside each page that uses
+ * `data-reveal`, never in the root layout: the layout hydrates before the page,
+ * so changing page elements from there causes hydration mismatches.
+ *
+ * Drives every element marked with
  * `data-reveal`. Reveals with a blur / fade / slide-up transition:
  *
  * - Fires when 15% of the target is visible within a trigger zone raised

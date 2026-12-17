@@ -10,7 +10,7 @@ interface SectionRevealProps {
 /**
  * Marks a page section for the scroll-triggered reveal animation
  * (blur / fade / slide-up). Detection, staggering, and cleanup are
- * handled globally by <RevealObserver /> mounted in the root layout.
+ * handled by the <RevealObserver /> mounted in each page.
  */
 export default function SectionReveal({
   children,

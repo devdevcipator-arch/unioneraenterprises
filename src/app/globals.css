@@ -74,11 +74,28 @@ body {
   overflow-x: hidden;
 }
 
+/* Layered so display utilities (hidden, sm:inline-flex, flex) can override it;
+   unlayered rules always beat Tailwind utilities. */
+@layer components {
+  .btn-union {
+    display: inline-flex;
+  }
+}
+
+/* iOS Safari zooms the page when a focused field is under 16px. Unlayered on
+   purpose so it wins over the text-size utilities on touch devices. */
+@media (pointer: coarse) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
 /* Union Era signature Button Animation */
 .btn-union {
   position: relative;
   overflow: hidden;
-  display: inline-flex;
   align-items: center;
   justify-content: center;
   text-decoration: none;

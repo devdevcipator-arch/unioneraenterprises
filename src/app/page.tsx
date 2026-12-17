@@ -5,6 +5,7 @@ import WhyPartnerSection from "@/components/WhyPartnerSection";
 import FaqSection from "@/components/FaqSection";
 import PartnerCtaSection from "@/components/PartnerCtaSection";
 import Footer from "@/components/Footer";
+import RevealObserver from "@/components/RevealObserver";
 import SectionReveal from "@/components/ui/SectionReveal";
 
 export default function Home() {
@@ -35,6 +36,7 @@ export default function Home() {
       </main>
 
       <Footer />
+      <RevealObserver />
     </div>
   );
 }

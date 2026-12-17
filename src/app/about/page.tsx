@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import RevealObserver from "@/components/RevealObserver";
 import SectionReveal from "@/components/ui/SectionReveal";
 import { Shield, Zap, Globe, PenTool } from "lucide-react";
 import { BRAND, whatsappLink } from "@/lib/brand";
@@ -213,6 +214,7 @@ export default function AboutPage() {
 
       {/* Footer with activePath set to /about */}
       <Footer activePath="/about" />
+      <RevealObserver />
     </div>
   );
 }

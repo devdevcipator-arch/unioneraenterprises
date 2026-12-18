@@ -1,6 +1,6 @@
 import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
-import SpecialtiesSection from "@/components/SpecialtiesSection";
+import ManufactureAccordion from "@/components/ManufactureAccordion";
 import WhyPartnerSection from "@/components/WhyPartnerSection";
 import FaqSection from "@/components/FaqSection";
 import PartnerCtaSection from "@/components/PartnerCtaSection";
@@ -19,7 +19,9 @@ export default function Home() {
         </SectionReveal>
 
         <SectionReveal withDivider={true}>
-          <SpecialtiesSection />
+          <div className="w-full px-6 sm:px-8 md:px-[48px] py-16 sm:py-20 lg:py-24">
+            <ManufactureAccordion />
+          </div>
         </SectionReveal>
 
         <SectionReveal withDivider={true}>

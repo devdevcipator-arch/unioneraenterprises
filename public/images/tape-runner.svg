@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 60" width="1060" height="60">
-  <!-- A whole measuring tape (same look as hero-tape.svg) for the shop hero.
-       It only undulates here; ShopTapeRunner slides it across the screen.
+  <!-- A whole measuring tape (same look as hero-tape.svg) for the About hero.
+       It only undulates here; MeasuringTapeRunner slides it across the screen.
        Long ticks every 64 units, 0 at the brass tip on the left end. -->
   <style>
     .numbers { font: 700 14px Arial, Helvetica, sans-serif; fill: #1F1A16; fill-opacity: 0.72; text-anchor: end; text-rendering: geometricPrecision; }

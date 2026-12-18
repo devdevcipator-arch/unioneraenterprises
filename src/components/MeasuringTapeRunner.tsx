@@ -10,7 +10,7 @@ import Image from "next/image";
  * carries the tape from fully off one side to fully off the other.
  * Reduced motion: the tape rests in the middle of the screen.
  */
-export default function ShopTapeRunner({
+export default function MeasuringTapeRunner({
   direction,
   className = "",
 }: {
@@ -28,7 +28,7 @@ export default function ShopTapeRunner({
     >
       <div className="absolute right-full top-0 h-full w-[var(--tape-w)]">
         <Image
-          src="/images/shop-tape.svg"
+          src="/images/tape-runner.svg"
           alt=""
           fill
           sizes="(max-width: 1163px) 640px, 55vw"

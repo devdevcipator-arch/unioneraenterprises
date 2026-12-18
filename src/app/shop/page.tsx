@@ -6,7 +6,6 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ManufactureAccordion from "@/components/ManufactureAccordion";
 import RevealObserver from "@/components/RevealObserver";
-import ShopTapeRunner from "@/components/ShopTapeRunner";
 import BrandCrest from "@/components/BrandCrest";
 import { Search, ChevronDown, Check } from "lucide-react";
 import { fetchCategories, fetchProducts } from "@/lib/catalog";
@@ -218,18 +217,9 @@ export default function ShopPage() {
             reach the 15% IntersectionObserver threshold on mobile (tall
             single-column grid), which left the whole page permanently hidden.
             Each block below reveals independently instead. */}
-        {/* What We Manufacture — expanding image panels. Full-bleed band with
-            two measuring tapes: the top one runs left to right, the bottom one
-            right to left, each wrapping round to its starting edge. */}
-        <div
-          data-reveal
-          className="relative overflow-hidden -mx-6 sm:-mx-8 md:-mx-[48px] -mt-12 sm:-mt-16 mb-16 sm:mb-24 px-6 sm:px-8 md:px-[48px] pt-16 sm:pt-20 pb-14 sm:pb-16"
-        >
-          <ShopTapeRunner direction="ltr" className="top-2" />
-          <div className="relative z-10">
-            <ManufactureAccordion />
-          </div>
-          <ShopTapeRunner direction="rtl" className="bottom-1" />
+        {/* What We Manufacture — expanding image panels */}
+        <div data-reveal className="mb-16 sm:mb-24">
+          <ManufactureAccordion />
         </div>
 
         {/* Page Title */}

@@ -8,6 +8,7 @@ import Footer from "@/components/Footer";
 import ManufactureAccordion from "@/components/ManufactureAccordion";
 import RevealObserver from "@/components/RevealObserver";
 import SewingMachineScene from "@/components/SewingMachineScene";
+import MeasuringTapeRunner from "@/components/MeasuringTapeRunner";
 import SectionReveal from "@/components/ui/SectionReveal";
 import { Shield, Zap, Globe, PenTool } from "lucide-react";
 import { BRAND, whatsappLink } from "@/lib/brand";
@@ -54,7 +55,7 @@ export default function AboutPage() {
         {/* SECTION 1: HERO - ABOUT UNION ERA */}
         {/* ======================================================== */}
         <SectionReveal>
-          <div className="relative w-full overflow-hidden lg:min-h-[min(640px,calc(100svh-81px))] flex items-center pt-10 pb-12 sm:py-12 lg:py-[clamp(48px,9vh,112px)]">
+          <div className="relative w-full overflow-hidden lg:min-h-[min(640px,calc(100svh-81px))] flex items-center pt-16 pb-16 sm:py-16 lg:py-[clamp(64px,9vh,112px)]">
             {/* Full-bleed background (placeholder image) */}
             <div className="absolute inset-0 z-0">
               <Image
@@ -73,6 +74,11 @@ export default function AboutPage() {
               <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#F6F0E6] via-[#F6F0E6]/40 to-transparent pointer-events-none" />
               <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#F6F0E6] via-[#F6F0E6]/50 to-transparent pointer-events-none" />
             </div>
+
+            {/* Measuring tapes: the top one runs left to right, the bottom one
+                right to left, each wrapping round to its starting edge */}
+            <MeasuringTapeRunner direction="ltr" className="top-2" />
+            <MeasuringTapeRunner direction="rtl" className="bottom-1" />
 
             {/* Copy on the left, sewing machine on the right (stacked on phones, below sm) */}
             <div className="relative z-10 w-full px-6 sm:px-8 md:px-[48px] max-w-7xl mx-auto grid items-center gap-8 sm:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] sm:gap-6 lg:gap-10">

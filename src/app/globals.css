@@ -329,7 +329,7 @@ h3 .italic,
   }
 }
 
-/* Shop hero measuring tapes (ShopTapeRunner): each one crosses the screen and
+/* About hero measuring tapes (MeasuringTapeRunner): each one crosses the screen and
    wraps round to its starting edge. Size matches the home hero tape. */
 .shop-tape {
   --tape-w: clamp(640px, 55vw, 1000px);

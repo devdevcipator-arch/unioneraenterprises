@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 60" width="1060" height="60">
+  <!-- A whole measuring tape (same look as hero-tape.svg) for the shop hero.
+       It only undulates here; ShopTapeRunner slides it across the screen.
+       Long ticks every 64 units, 0 at the brass tip on the left end. -->
+  <style>
+    .numbers { font: 700 14px Arial, Helvetica, sans-serif; fill: #1F1A16; fill-opacity: 0.72; text-anchor: end; text-rendering: geometricPrecision; }
+  </style>
+  <path d="M8 32 C270 24 530 24 790 30 S1040 36 1052 32" fill="none" id="tape" stroke="#E9D9A8" stroke-width="38" opacity="0.95"><animate attributeName="d" dur="8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.33;0.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="M8 32 C270 24 530 24 790 30 S1040 36 1052 32;M8 28 C270 32 530 24 790 33 S1040 30 1052 28;M8 35 C270 24 530 28 790 27 S1040 38 1052 35;M8 32 C270 24 530 24 790 30 S1040 36 1052 32"/></path>
+  <path d="M8 32 C270 24 530 24 790 30 S1040 36 1052 32" fill="none" stroke="#1F1A16" stroke-width="12" stroke-dasharray="1.6 11.2" stroke-dashoffset="40" transform="translate(0 -13)" opacity="0.55"><animate attributeName="d" dur="8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.33;0.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="M8 32 C270 24 530 24 790 30 S1040 36 1052 32;M8 28 C270 32 530 24 790 33 S1040 30 1052 28;M8 35 C270 24 530 28 790 27 S1040 38 1052 35;M8 32 C270 24 530 24 790 30 S1040 36 1052 32"/></path>
+  <path d="M8 32 C270 24 530 24 790 30 S1040 36 1052 32" fill="none" stroke="#1F1A16" stroke-width="22" stroke-dasharray="2 62" stroke-dashoffset="40" transform="translate(0 -8)" opacity="0.6"><animate attributeName="d" dur="8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.33;0.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="M8 32 C270 24 530 24 790 30 S1040 36 1052 32;M8 28 C270 32 530 24 790 33 S1040 30 1052 28;M8 35 C270 24 530 28 790 27 S1040 38 1052 35;M8 32 C270 24 530 24 790 30 S1040 36 1052 32"/></path>
+  <path d="M8 32 C270 24 530 24 790 30 S1040 36 1052 32" fill="none" stroke="#A8874E" stroke-width="40" stroke-dasharray="14 3000"><animate attributeName="d" dur="8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.33;0.66;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="M8 32 C270 24 530 24 790 30 S1040 36 1052 32;M8 28 C270 32 530 24 790 33 S1040 30 1052 28;M8 35 C270 24 530 28 790 27 S1040 38 1052 35;M8 32 C270 24 530 24 790 30 S1040 36 1052 32"/></path>
+  <g class="numbers" transform="translate(0 6)">
+    <text><textPath href="#tape" startOffset="84">1</textPath></text>
+    <text><textPath href="#tape" startOffset="148">2</textPath></text>
+    <text><textPath href="#tape" startOffset="212">3</textPath></text>
+    <text><textPath href="#tape" startOffset="276">4</textPath></text>
+    <text><textPath href="#tape" startOffset="340">5</textPath></text>
+    <text><textPath href="#tape" startOffset="404">6</textPath></text>
+    <text><textPath href="#tape" startOffset="468">7</textPath></text>
+    <text><textPath href="#tape" startOffset="532">8</textPath></text>
+    <text><textPath href="#tape" startOffset="596">9</textPath></text>
+    <text><textPath href="#tape" startOffset="660">10</textPath></text>
+    <text><textPath href="#tape" startOffset="724">11</textPath></text>
+    <text><textPath href="#tape" startOffset="788">12</textPath></text>
+    <text><textPath href="#tape" startOffset="852">13</textPath></text>
+    <text><textPath href="#tape" startOffset="916">14</textPath></text>
+    <text><textPath href="#tape" startOffset="980">15</textPath></text>
+  </g>
+</svg>

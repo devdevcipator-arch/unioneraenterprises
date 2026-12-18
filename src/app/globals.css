@@ -328,3 +328,18 @@ h3 .italic,
     animation: none;
   }
 }
+
+/* Shop hero measuring tapes (ShopTapeRunner): each one crosses the screen and
+   wraps round to its starting edge. Size matches the home hero tape. */
+.shop-tape {
+  --tape-w: clamp(640px, 55vw, 1000px);
+  --tape-h: calc(var(--tape-w) * 60 / 1060);
+  will-change: transform;
+}
+.shop-tape-ltr { animation: shopTapeLtr 22s linear infinite; }
+.shop-tape-rtl { animation: shopTapeRtl 26s linear infinite -9s; }
+@keyframes shopTapeLtr { from { transform: translateX(0); } to { transform: translateX(100%); } }
+@keyframes shopTapeRtl { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .shop-tape-ltr, .shop-tape-rtl { animation: none; transform: translateX(50%); }
+}
